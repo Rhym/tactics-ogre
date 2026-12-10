@@ -187,13 +187,26 @@ async function people() {
 /**
  * Keys out the chroma green: alpha falls off with how much green dominates red/blue,
  * and the green channel is clamped so anti-aliased edges don't keep a green fringe.
+ * `erase` clears other art that falls inside the crop (rects in sheet coordinates).
  */
-async function chromaKey(src: string, rect: Rect): Promise<sharp.Sharp> {
+async function chromaKey(src: string, rect: Rect, erase: Rect[] = []): Promise<sharp.Sharp> {
   const { data, info } = await sharp(src)
     .extract(rect)
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true })
+  for (const e of erase) {
+    for (
+      let y = Math.max(e.top, rect.top);
+      y < Math.min(e.top + e.height, rect.top + rect.height);
+      y++
+    ) {
+      const row = (y - rect.top) * info.width
+      const x0 = Math.max(e.left, rect.left) - rect.left
+      const x1 = Math.min(e.left + e.width, rect.left + rect.width) - rect.left
+      if (x1 > x0) data.fill(0, (row + x0) * 4, (row + x1) * 4)
+    }
+  }
   for (let i = 0; i < data.length; i += 4) {
     const [r, g, b] = [data[i], data[i + 1], data[i + 2]]
     const rb = Math.max(r, b)
@@ -444,8 +457,12 @@ async function main() {
   await stoneTextures()
   await mottle()
 
-  // Gold blackletter wordmark from the title screen (without the PSP subtitle).
-  const logo = await chromaKey(path.join(SPRITES, 'title.png'), box(18, 448, 472, 552))
+  // Gold blackletter wordmark from the title screen, without the PSP subtitle. The tail of the
+  // "g" hangs down beside the subtitle (to y 573, from x 356), so the crop goes that low and the
+  // subtitle's rows to the left of the tail are erased.
+  const logo = await chromaKey(path.join(SPRITES, 'title.png'), box(18, 448, 472, 574), [
+    box(18, 564, 354, 574),
+  ])
   await sharp(await logo.png().toBuffer())
     .trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .avif({ quality: 65, effort: 9 })

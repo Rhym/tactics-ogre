@@ -39,12 +39,60 @@ function preloadFonts(): Plugin {
   }
 }
 
+/** The app's pages, for the sitemap. Keep in step with the routes in src/App.tsx. */
+const PAGES = ['/', '/roster', '/side-quests', '/credits']
+
+/**
+ * Fills in `%SITE_URL%` in index.html, and writes robots.txt and sitemap.xml. Link previews need
+ * absolute URLs, so the origin comes from the build environment: `SITE_URL` if set, else the one
+ * the host provides (Netlify's `URL`, Cloudflare Pages' `CF_PAGES_URL`). Without any, the image
+ * URLs stay relative, and there's no canonical URL, og:url or sitemap.
+ */
+function siteUrl(): Plugin {
+  const origin = (process.env.SITE_URL ?? process.env.URL ?? process.env.CF_PAGES_URL ?? '')
+    .trim()
+    .replace(/\/+$/, '')
+  return {
+    name: 'site-url',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) =>
+        origin
+          ? html.replaceAll('%SITE_URL%', origin)
+          : // A relative canonical or og:url is no use (and Vite would try to bundle the "/").
+            html
+              .replace(/\s*<(link|meta)\b[^>]*"%SITE_URL%\/"[^>]*>/g, '')
+              .replaceAll('%SITE_URL%', ''),
+    },
+    generateBundle() {
+      const robots = ['User-agent: *', 'Allow: /']
+      if (origin) {
+        robots.push(`Sitemap: ${origin}/sitemap.xml`)
+        const urls = PAGES.map((page) => `  <url><loc>${origin}${page}</loc></url>`)
+        this.emitFile({
+          type: 'asset',
+          fileName: 'sitemap.xml',
+          source: [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            ...urls,
+            '</urlset>',
+            '',
+          ].join('\n'),
+        })
+      }
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots.join('\n') + '\n' })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
     preloadFonts(),
+    siteUrl(),
     VitePWA({
       registerType: 'prompt',
       // Icons + head links come from pwa-assets.config.ts (`public/icon.svg`).

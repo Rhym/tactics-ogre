@@ -78,6 +78,8 @@ Every mode bakes the portrait's soft drop shadow into the file.
 
 Textures, tints and shadows are baked into these files on purpose: blend modes and filters at paint time make scrolling stutter on phones. The scripts take the theme colours from `scripts/color.ts`, so if you change a stone, slate or banner token in `src/index.css`, update it there too and rerun `npm run assets`.
 
+**Link preview** (`npm run og-image` → `public/og-image.jpg`) is the 1200 × 630 card shown when the site is shared. It uses the official _Reborn_ logo (`docs/reference/reborn-logo.jpg`, a JPEG on white that the script keys out), plus the generated art and portraits, so rerun it after `assets` or `portraits` if the map, stone or line-up changed. The lettering is Michroma, drawn from the font's glyph outlines by `scripts/font.ts`, because sharp's text rendering ignores font files on macOS.
+
 ## Deploy
 
 It's a static site: build command `npm run build`, output folder `dist`.
@@ -86,6 +88,8 @@ It's a static site: build command `npm run build`, output folder `dist`.
 - **Cloudflare Pages**: connect the repo or run `npx wrangler pages deploy dist`. SPA routing works automatically.
 
 Both hosts read `public/_headers` (long-lived caching for hashed assets, no-cache for `sw.js` and `index.html`).
+
+Link previews and the canonical URL need the site's address, which the build fills in from `SITE_URL`, or failing that the address Netlify (`URL`) or Cloudflare Pages (`CF_PAGES_URL`) provides. Set `SITE_URL` on Cloudflare Pages, since `CF_PAGES_URL` is the address of that one deployment rather than the site. The build also writes `robots.txt` and, when it knows the address, `sitemap.xml`.
 
 When you deploy a new version, the installed app downloads it in the background and switches to it the next time it is opened after being fully closed.
 

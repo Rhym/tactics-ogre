@@ -66,8 +66,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               src={artUrl('logo')}
               alt="Tactics Ogre"
               width={455}
-              height={105}
-              className="h-7 w-auto drop-shadow-[0_1px_1px_oklch(0_0_0/0.6)] sm:h-9"
+              height={127}
+              className="h-8.5 w-auto drop-shadow-[0_1px_1px_oklch(0_0_0/0.6)] sm:h-11"
             />
             <span className="mt-0.5 block font-heading text-[0.625rem] leading-tight tracking-wide uppercase [text-shadow:0_1px_0_oklch(0_0_0/0.55)] sm:text-[0.6875rem]">
               <span className="sr-only">: </span>

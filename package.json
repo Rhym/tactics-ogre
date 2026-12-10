@@ -15,7 +15,8 @@
     "format:check": "prettier --check .",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
     "portraits": "node scripts/portraits.ts",
-    "assets": "node scripts/assets.ts"
+    "assets": "node scripts/assets.ts",
+    "og-image": "node scripts/og-image.ts"
   },
   "dependencies": {
     "@fontsource-variable/source-sans-3": "^5.3.2",
