@@ -1,10 +1,30 @@
-@import 'tailwindcss';
+/* Only src/ is scanned for class names; otherwise words in the docs and scripts become CSS. */
+@import 'tailwindcss' source('.');
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource/michroma/400.css';
-@import '@fontsource-variable/source-sans-3';
 
 @custom-variant dark (&:is(.dark *));
+
+/*
+ * Fonts: the Latin files only. The app's copy never leaves that range, so the packages' other
+ * subsets (and the .woff fallbacks) would be dead weight in the build. vite.config.ts preloads
+ * both files, so they arrive with the JS instead of after the first render.
+ */
+@font-face {
+  font-family: 'Michroma';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/michroma/files/michroma-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3 Variable';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
 
 /*
  * Theme: Mori's recruitment-guide look — warm grey stone page, slate section
@@ -68,9 +88,9 @@
    * one tuned for the light stone surfaces, one for slate. No blend modes or filters at paint
    * time, which keeps scrolling cheap on phones.
    */
-  --stone-tex-light: url('/art/stone-light.webp');
-  --stone-tex-dark: url('/art/stone-dark.webp');
-  --mottle: url('/art/mottle.webp');
+  --stone-tex-light: url('./assets/art/stone-light.webp');
+  --stone-tex-dark: url('./assets/art/stone-dark.webp');
+  --mottle: url('./assets/art/mottle.avif');
 }
 
 @theme inline {

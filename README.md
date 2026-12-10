@@ -39,6 +39,7 @@ Stack: Vite 8 · React 19 · TypeScript 7 · Tailwind v4 · shadcn/ui (Radix) ·
 | `src/data/sideQuests.ts` | orbs, temples, PotD, marks (shared with the route)                     |
 | `src/store/progress.ts`  | persisted progress (checked task ids)                                  |
 | `src/index.css`          | theme tokens (see `DESIGN.md`)                                         |
+| `src/assets/`            | generated art and portraits (hashed by the build, see below)           |
 | `docs/reference/`        | Mori's original infographic, plus the LUCT sprite sheets in `sprites/` |
 
 Task ids are saved in your progress, so don't rename one without adding a migration in `src/store/progress.ts`.
@@ -50,7 +51,7 @@ The game art comes from the _Tactics Ogre: Let Us Cling Together_ (PSP) sheets o
 **Portraits** come from the avatar sheet (`avatars.png`), a 32×20 grid of 128px cells with transparent backgrounds. `avatarCells` in `scripts/portraits.ts` maps each unit to a `[row, col]` cell.
 
 ```sh
-npm run portraits -- avatars                    # write public/portraits from the avatar sheet
+npm run portraits -- avatars                    # write src/assets/portraits from the avatar sheet
 npm run portraits -- review /tmp/review.png     # guide portrait vs chosen cell vs look-alikes
 npm run portraits -- sheet /tmp/sheet.png '#ff00ff'  # contact sheet of the current portraits
 ```
@@ -64,13 +65,13 @@ There are two fallbacks:
 
 Every mode bakes the portrait's soft drop shadow into the file.
 
-**Flavour art** (`npm run assets` → `public/art/`) is cut from the other sheets by measured rectangles in `scripts/assets.ts`:
+**Flavour art** (`npm run assets` → `src/assets/art/`) is cut from the other sheets by measured rectangles in `scripts/assets.ts`:
 
 - the gold wordmark (title screen, with the chroma green keyed out),
-- the Valeria world map (Next Up banner), with its tint and fade baked into `map-banner.webp`,
+- the Valeria world map (Next Up banner), with its tint and fade baked into `map-banner.avif`,
 - the L / N / C alignment emblems (HUD sheet),
 - the stone texture tile, baked into two alpha overlays (`stone-light.webp` for the page and cards, `stone-dark.webp` for slate) that reproduce a soft-light blend over the theme colours,
-- the page mottle (`mottle.webp`), generated as tileable noise,
+- the page mottle (`mottle.avif`), generated as tileable noise,
 - the app icon `public/icon.svg`: Iuria mid-jump from her battle sprites (`iuria.png`), drawn as vector pixels. After changing it, run `npx pwa-assets-generator` to rebuild the favicon and touch/PWA icons.
 
 Textures, tints and shadows are baked into these files on purpose: blend modes and filters at paint time make scrolling stutter on phones. The scripts take the theme colours from `scripts/color.ts`, so if you change a stone, slate or banner token in `src/index.css`, update it there too and rerun `npm run assets`.

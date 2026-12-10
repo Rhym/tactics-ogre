@@ -3,10 +3,13 @@ import { registerSW } from 'virtual:pwa-register'
 
 const HOUR = 60 * 60 * 1000
 
-/** Registers the service worker. Toasts when a new version is ready, and once when the app can work offline. */
+/**
+ * Registers the service worker once the page has loaded, so its install (which downloads the whole
+ * app for offline use) doesn't compete with the first paint. Toasts when a new version is ready,
+ * and once when the app can work offline.
+ */
 export function registerServiceWorker() {
   const updateServiceWorker = registerSW({
-    immediate: true,
     onOfflineReady() {
       toast.success('Ready to work offline.')
     },

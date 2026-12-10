@@ -53,6 +53,12 @@ const recruitCardVariants = cva(
   { variants: { checked: { true: 'bg-stone-sunk/70' } } },
 )
 
+/** A recruited unit's name is struck out; the "Joined" label under the checkbox says why. */
+const recruitNameVariants = cva(
+  'text-emboss font-heading text-[0.9375rem] leading-tight text-ink uppercase sm:text-lg',
+  { variants: { checked: { true: 'line-through decoration-ink-muted' } } },
+)
+
 const noteCardVariants = cva('relative flex gap-3 p-3 transition-colors duration-200 sm:px-4', {
   variants: {
     tone: {
@@ -168,6 +174,7 @@ function RecruitCard({ task, checked, checkbox, labelFor }: CardProps) {
             key={u.id}
             unit={u}
             size="lg"
+            grayscale={checked}
             className={multi ? 'max-sm:w-12' : 'max-sm:w-14'}
           />
         ))}
@@ -175,7 +182,7 @@ function RecruitCard({ task, checked, checkbox, labelFor }: CardProps) {
 
       <div className="min-w-0 self-center sm:self-start">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <h4 className="text-emboss font-heading text-[0.9375rem] leading-tight text-ink uppercase sm:text-lg">
+          <h4 className={recruitNameVariants({ checked })}>
             <label htmlFor={labelFor} className="cursor-pointer">
               {names}
             </label>

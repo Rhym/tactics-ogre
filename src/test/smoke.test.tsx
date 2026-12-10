@@ -39,6 +39,19 @@ it('checking a recruit task updates the unit counter', () => {
   expect(unitCounter(1)).toBeInTheDocument()
 })
 
+it('strikes out a recruited unit and greys their portrait', () => {
+  renderAt('/')
+  const checkbox = screen.getByRole('checkbox', { name: /canopus/i })
+  const card = checkbox.closest('article')!
+  const name = card.querySelector('h4')!
+  const portrait = card.querySelector('img')!.parentElement!
+  expect(name).not.toHaveClass('line-through')
+  expect(portrait).not.toHaveClass('grayscale')
+  fireEvent.click(checkbox)
+  expect(name).toHaveClass('line-through')
+  expect(portrait).toHaveClass('grayscale')
+})
+
 it('renders the roster and side quests', () => {
   renderAt('/roster')
   expect(screen.getByRole('button', { name: /ozma/i })).toBeInTheDocument()

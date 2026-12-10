@@ -1,5 +1,5 @@
 /**
- * Portrait pipeline → public/portraits/<unitId>.webp
+ * Portrait pipeline → src/assets/portraits/<unitId>.avif
  *
  *   node scripts/portraits.ts avatars         Use the LUCT avatar sheet (default source); any unit
  *                                             missing from `avatarCells` falls back to the guide.
@@ -19,7 +19,7 @@ import { tokens } from './color.ts'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const GUIDE = path.join(ROOT, 'docs/reference/recruitment-guide-mori.jpeg')
-const OUT = path.join(ROOT, 'public/portraits')
+const OUT = path.join(ROOT, 'src/assets/portraits')
 const AVATARS = path.join(ROOT, 'docs/reference/sprites/avatars.png')
 /** The avatar sheet is a 32×20 grid of 128px cells, one portrait (~80×112, transparent) per cell. */
 const AVATAR_CELL = 128
@@ -256,8 +256,9 @@ async function writePortrait(input: sharp.Sharp, id: string, kernel: 'lanczos3' 
 
   await sharp(shadow)
     .composite([{ input: placed }])
-    .webp({ quality: 88, alphaQuality: 90, effort: 6 })
-    .toFile(path.join(OUT, `${id}.webp`))
+    // AVIF at 60 measures the same as WebP at 88 against the lossless render, at half the bytes.
+    .avif({ quality: 60, effort: 9 })
+    .toFile(path.join(OUT, `${id}.avif`))
 }
 
 /** The guide portrait for a unit, cut out to a transparent PNG (unscaled). */
@@ -417,12 +418,12 @@ async function fromDir(dir: string) {
 }
 
 async function contactSheet(out: string, background = '#cec5bb') {
-  const ids = Object.keys(guideFrames).filter((id) => existsSync(path.join(OUT, `${id}.webp`)))
+  const ids = Object.keys(guideFrames).filter((id) => existsSync(path.join(OUT, `${id}.avif`)))
   const cols = 10
   const [cw, ch] = [OUT_W / 2 + 12, OUT_H / 2 + 12]
   const tiles = await Promise.all(
     ids.map(async (id, i) => ({
-      input: await sharp(path.join(OUT, `${id}.webp`))
+      input: await sharp(path.join(OUT, `${id}.avif`))
         .resize(OUT_W / 2, OUT_H / 2)
         .toBuffer(),
       left: (i % cols) * cw + 6,

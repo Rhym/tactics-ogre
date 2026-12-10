@@ -181,6 +181,7 @@ function MapBackdrop() {
       width={1200}
       height={403}
       decoding="async"
+      fetchPriority="high"
       className="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-[50%_42%]"
     />
   )

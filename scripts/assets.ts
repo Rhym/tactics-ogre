@@ -1,5 +1,5 @@
 /**
- * Flavour art from the LUCT sprite sheets → public/art/
+ * Flavour art from the LUCT sprite sheets → src/assets/art/
  *
  *   node scripts/assets.ts
  *
@@ -8,6 +8,10 @@
  *
  * Sheets live in docs/reference/sprites/ (from The Spriters Resource). Every crop below is a
  * hand-measured rectangle; the title and world-map sheets sit on chroma green, which is keyed out.
+ *
+ * Formats: AVIF for the painted art (logo, map, mottle), where it's about a third smaller than
+ * WebP at the same quality. The emblems and stone tiles stay lossless WebP: they need exact
+ * pixels, and lossless AVIF comes out larger.
  */
 import { mkdirSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
@@ -17,7 +21,7 @@ import { softLight, tokens, type RGB } from './color.ts'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SPRITES = path.join(ROOT, 'docs/reference/sprites')
-const OUT = path.join(ROOT, 'public/art')
+const OUT = path.join(ROOT, 'src/assets/art')
 
 type Rect = { left: number; top: number; width: number; height: number }
 /** Inclusive pixel bounds → sharp extract rect. */
@@ -248,8 +252,8 @@ async function mottle() {
     out[i * 4 + 3] = Math.round(Math.min(255, Math.max(0, alpha)))
   }
   await sharp(out, { raw: { width: size, height: size, channels: 4 } })
-    .webp({ quality: 80, alphaQuality: 80, effort: 6 })
-    .toFile(path.join(OUT, 'mottle.webp'))
+    .avif({ quality: 80, effort: 9 })
+    .toFile(path.join(OUT, 'mottle.avif'))
 }
 
 /**
@@ -291,8 +295,8 @@ async function mapBanner() {
     }
   }
   await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } })
-    .webp({ quality: 62, alphaQuality: 100, effort: 6 })
-    .toFile(path.join(OUT, 'map-banner.webp'))
+    .avif({ quality: 46, effort: 9 })
+    .toFile(path.join(OUT, 'map-banner.avif'))
 }
 
 async function main() {
@@ -307,8 +311,8 @@ async function main() {
   const logo = await chromaKey(path.join(SPRITES, 'title.png'), box(18, 448, 472, 552))
   await sharp(await logo.png().toBuffer())
     .trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .webp({ quality: 90, alphaQuality: 95 })
-    .toFile(path.join(OUT, 'logo.webp'))
+    .avif({ quality: 65, effort: 9 })
+    .toFile(path.join(OUT, 'logo.avif'))
 
   await mapBanner()
   await appIcon()

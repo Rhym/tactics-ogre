@@ -90,8 +90,8 @@ describe('route', () => {
 
 describe('portraits', () => {
   it('exist for every unit', () => {
-    const files = Object.keys(import.meta.glob('/public/portraits/*.webp'))
-    const missing = units.filter((u) => !files.includes(`/public/portraits/${u.id}.webp`))
+    const files = Object.keys(import.meta.glob('/src/assets/portraits/*.avif'))
+    const missing = units.filter((u) => !files.includes(`/src/assets/portraits/${u.id}.avif`))
     expect(missing.map((u) => u.id)).toEqual([])
   })
 })
