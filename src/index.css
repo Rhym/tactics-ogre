@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource/michroma/400.css';
+@import '@fontsource-variable/source-sans-3';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Theme: Mori's recruitment-guide look — warm grey stone page, slate section
+ * bars with embossed cream lettering, pale stone cards, darker "banner" notes,
+ * gold bullets and red "Must survive" warnings. Light only, like the guide.
+ */
+:root {
+  /* Raw palette (sampled from the guide, nudged for contrast) */
+  --stone-page: oklch(0.82 0.015 62); /* #cec5bb */
+  --stone-card: oklch(0.855 0.013 62);
+  --stone-card-hi: oklch(0.9 0.01 62);
+  --stone-line: oklch(0.73 0.018 58);
+  --stone-sunk: oklch(0.78 0.016 60);
+  --banner: oklch(0.55 0.017 58); /* darker than #8e847b so white text passes AA */
+  --banner-ink: oklch(0.985 0.004 80);
+  --slate: oklch(0.37 0.008 48); /* #47423f section bars */
+  --slate-ink: oklch(0.93 0.035 88); /* cream lettering */
+  --ink: oklch(0.31 0.008 48);
+  --ink-muted: oklch(0.41 0.012 55);
+  --gold: oklch(0.79 0.15 85);
+  --gold-ink: oklch(0.36 0.07 75);
+  --blood: oklch(0.47 0.17 28);
+
+  /* shadcn semantic tokens */
+  --background: var(--stone-page);
+  --foreground: var(--ink);
+  --card: var(--stone-card);
+  --card-foreground: var(--ink);
+  --popover: var(--stone-card-hi);
+  --popover-foreground: var(--ink);
+  --primary: var(--slate);
+  --primary-foreground: var(--slate-ink);
+  --secondary: var(--banner);
+  --secondary-foreground: var(--banner-ink);
+  --muted: var(--stone-sunk);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--stone-sunk);
+  --accent-foreground: var(--ink);
+  --destructive: var(--blood);
+  --border: var(--stone-line);
+  --input: var(--stone-line);
+  --ring: var(--slate);
+  --radius: 0.5rem;
+
+  --chart-1: var(--gold);
+  --chart-2: var(--slate);
+  --chart-3: var(--banner);
+  --chart-4: var(--blood);
+  --chart-5: var(--ink-muted);
+  --sidebar: var(--stone-card);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--slate);
+  --sidebar-primary-foreground: var(--slate-ink);
+  --sidebar-accent: var(--stone-sunk);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--stone-line);
+  --sidebar-ring: var(--slate);
+
+  /* In-game stone tile (scripts/assets.ts): grey detail centred on 50%, soft-lit over colours. */
+  --stone-tex: url('/art/stone.webp');
+  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+
+@theme inline {
+  --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Michroma', 'Eurostile', ui-sans-serif, sans-serif;
+
+  --color-stone-page: var(--stone-page);
+  --color-stone-card: var(--stone-card);
+  --color-stone-card-hi: var(--stone-card-hi);
+  --color-stone-line: var(--stone-line);
+  --color-stone-sunk: var(--stone-sunk);
+  --color-banner: var(--banner);
+  --color-banner-ink: var(--banner-ink);
+  --color-slate: var(--slate);
+  --color-slate-ink: var(--slate-ink);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-blood: var(--blood);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: var(--mottle), var(--stone-tex);
+    background-size:
+      600px 600px,
+      256px 256px;
+    background-blend-mode: normal, soft-light;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Slate header bar with embossed cream lettering ("CHAPTER 2 LAW") */
+  .section-bar {
+    @apply rounded-md bg-slate px-4 py-2 font-heading text-sm tracking-wide text-slate-ink uppercase;
+    background-image: var(--stone-tex);
+    background-blend-mode: soft-light;
+    text-shadow:
+      0 1px 0 oklch(0 0 0 / 0.55),
+      0 -1px 0 oklch(1 0 0 / 0.08);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.08),
+      0 1px 2px oklch(0 0 0 / 0.18);
+  }
+
+  /* Pale stone card with a soft top highlight — unit / task cards */
+  .stone-card {
+    @apply rounded-lg border border-stone-line bg-stone-card;
+    background-image: var(--stone-tex);
+    background-blend-mode: soft-light;
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.55),
+      0 1px 2px oklch(0.2 0.01 50 / 0.12);
+  }
+
+  /* Darker translucent note band with white text ("Keep Cistina alive…") */
+  .banner-card {
+    @apply rounded-lg border border-stone-line/60 bg-banner text-banner-ink;
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.14),
+      0 1px 2px oklch(0.2 0.01 50 / 0.18);
+  }
+
+  /* Embossed ink on stone, used on unit names */
+  .text-emboss {
+    text-shadow: 0 1px 0 oklch(1 0 0 / 0.55);
+  }
+
+  /* Black pill like "LAW ROUTE ONLY" */
+  .route-pill {
+    @apply inline-flex items-center gap-1 rounded-sm bg-slate px-1.5 py-0.5 font-heading text-[0.625rem] leading-none tracking-wide text-slate-ink uppercase;
+  }
+}
+
+/* Michroma ships one weight; a hairline stroke gets it closer to the guide's bold caps. */
+.font-heading,
+.section-bar,
+.route-pill {
+  -webkit-text-stroke: 0.035em currentColor;
+  paint-order: stroke fill;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

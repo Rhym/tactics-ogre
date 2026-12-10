@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# SPA fallback (Cloudflare Pages does this automatically when there's no 404.html).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

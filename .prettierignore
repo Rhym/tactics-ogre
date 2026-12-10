@@ -1,0 +1,6 @@
+dist
+node_modules
+src/components/ui
+public
+docs/reference
+package-lock.json

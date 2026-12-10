@@ -1,0 +1,86 @@
+# Tactics Ogre: Reborn Recruitment Tracker
+
+An offline PWA checklist for recruiting every unique unit in _Tactics Ogre: Reborn_. It follows a 7-step route:
+
+1. Law route + CODA I (Princess-ending World anchor)
+2. World back for Lord marks
+3. Neutral route
+4. Chaos route
+5. Shrines & Palace of the Dead (Palace Guides)
+6. Beat the final boss
+7. All the CODAs
+
+There are three tabs:
+
+- **Route**: the step-by-step checklist, with a "Jump to it" button for the next task.
+- **Roster**: all 40 units, filterable by status and route.
+- **Side quests**: orbs for Deneb, the Wicce relic, Ancient Temples, Palace of the Dead and class marks.
+
+Progress is saved in the browser (localStorage). Use **Settings → Export backup** to save a JSON file, and **Import backup** to load it on another device.
+
+## Development
+
+```sh
+npm install
+npm run dev          # http://localhost:5173
+npm run check        # typecheck + lint + tests
+npm run build        # production build with service worker → dist/
+npm run preview      # serve dist/ (test PWA install + offline here)
+```
+
+Stack: Vite 8 · React 19 · TypeScript 7 · Tailwind v4 · shadcn/ui (Radix) · Zustand · React Router · vite-plugin-pwa · Vitest.
+
+### Where things live
+
+| Path                     | What                                                                   |
+| ------------------------ | ---------------------------------------------------------------------- |
+| `src/data/units.ts`      | every recruitable unit                                                 |
+| `src/data/route.ts`      | the 7 steps → sections → tasks                                         |
+| `src/data/sideQuests.ts` | orbs, temples, PotD, marks (shared with the route)                     |
+| `src/store/progress.ts`  | persisted progress (checked task ids)                                  |
+| `src/index.css`          | theme tokens (see `DESIGN.md`)                                         |
+| `docs/reference/`        | Mori's original infographic, plus the LUCT sprite sheets in `sprites/` |
+
+Task ids are saved in your progress, so don't rename one without adding a migration in `src/store/progress.ts`.
+
+## Portraits and art
+
+The game art comes from the _Tactics Ogre: Let Us Cling Together_ (PSP) sheets on The Spriters Resource, saved in `docs/reference/sprites/`.
+
+**Portraits** come from the avatar sheet (`avatars.png`), a 32×20 grid of 128px cells with transparent backgrounds. `avatarCells` in `scripts/portraits.ts` maps each unit to a `[row, col]` cell.
+
+```sh
+npm run portraits -- avatars                    # write public/portraits from the avatar sheet
+npm run portraits -- review /tmp/review.png     # guide portrait vs chosen cell vs look-alikes
+npm run portraits -- sheet /tmp/sheet.png '#ff00ff'  # contact sheet of the current portraits
+```
+
+The sheet repeats many faces in brown, red and blue tints. If a unit looks wrong, run `review`, pick the right cell and update `avatarCells`.
+
+There are two fallbacks:
+
+- `npm run portraits -- guide` cuts portraits out of Mori's guide instead. `avatars` already does this for any unit missing from `avatarCells`.
+- `npm run portraits -- import <dir>` takes `<unitId>.png` files from a folder.
+
+**Flavour art** (`npm run assets` → `public/art/`) is cut from the other sheets by measured rectangles in `scripts/assets.ts`:
+
+- the gold wordmark (title screen, with the chroma green keyed out),
+- the Valeria world map (Next Up banner),
+- the L / N / C alignment emblems (HUD sheet),
+- the stone texture tile, stored as neutral-grey detail and soft-lit over the theme colours in `src/index.css`,
+- the app icon `public/icon.svg`: Iuria mid-jump from her battle sprites (`iuria.png`), drawn as vector pixels. After changing it, run `npx pwa-assets-generator` to rebuild the favicon and touch/PWA icons.
+
+## Deploy
+
+It's a static site: build command `npm run build`, output folder `dist`.
+
+- **Netlify**: connect the repo or run `npx netlify deploy --prod`. `netlify.toml` sets the build and the SPA fallback.
+- **Cloudflare Pages**: connect the repo or run `npx wrangler pages deploy dist`. SPA routing works automatically.
+
+Both hosts read `public/_headers` (long-lived caching for hashed assets, no-cache for `sw.js` and `index.html`).
+
+When you deploy a new version, the installed app shows a "new version available" toast with a Reload button.
+
+## Credits
+
+Recruitment info comes from **Mori's** _Tactics Ogre Reborn Recruitment Guide_ (v1.1), plus community notes from Reddit, GameFAQs, Steam and TheGamer. Game art (portraits, logo, map, icons) © Square Enix, from sheets ripped and shared on The Spriters Resource. This is a personal, non-commercial fan tool.
