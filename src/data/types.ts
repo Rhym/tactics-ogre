@@ -16,8 +16,8 @@ export interface Unit {
   summary: string
   /** Extra caveats (e.g. "Only if Donnalto dies"). */
   note?: string
-  /** Optional/alternate recruit that doesn't count toward "all units". */
-  optional?: boolean
+  /** A named generic: shown on route tasks, but left off the roster and the unit count. */
+  generic?: boolean
 }
 
 export type TaskKind =

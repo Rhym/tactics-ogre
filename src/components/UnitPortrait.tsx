@@ -1,14 +1,17 @@
+import { cva, type VariantProps } from 'class-variance-authority'
 import { useState } from 'react'
 import { portraitUrl } from '@/lib/art'
 import { cn } from '@/lib/utils'
 import type { Unit } from '@/data'
 
-/** Widths; height follows the guide's 82:114 portrait shape. */
-const sizes = {
-  sm: 'w-9',
-  md: 'w-12',
-  lg: 'w-20',
-} as const
+/** Sizes are widths; height follows the guide's 82:114 portrait shape. */
+const portraitVariants = cva('relative aspect-[82/114] shrink-0', {
+  variants: {
+    size: { sm: 'w-9', md: 'w-12', lg: 'w-20' },
+    muted: { true: 'opacity-60 grayscale' },
+  },
+  defaultVariants: { size: 'md', muted: false },
+})
 
 /**
  * Portraits come from the game's avatar sheet (see scripts/portraits.ts), shown whole at
@@ -17,27 +20,18 @@ const sizes = {
  */
 export function UnitPortrait({
   unit,
-  size = 'md',
-  muted = false,
+  size,
+  muted,
   className,
-}: {
+}: VariantProps<typeof portraitVariants> & {
   unit: Unit
-  size?: keyof typeof sizes
-  muted?: boolean
   className?: string
 }) {
   const [failed, setFailed] = useState(false)
   const src = portraitUrl(unit.id)
 
   return (
-    <div
-      className={cn(
-        'relative aspect-[82/114] shrink-0',
-        sizes[size],
-        muted && 'opacity-60 grayscale',
-        className,
-      )}
-    >
+    <div className={cn(portraitVariants({ size, muted }), className)}>
       {failed ? (
         <span
           aria-hidden

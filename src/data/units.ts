@@ -30,8 +30,7 @@ export const units: Unit[] = [
     chapter: 1,
     routes: ['any'],
     summary: 'Joins only if Donnalto is killed during the Krysaro battle.',
-    note: 'A named generic, not a unique character. Getting her via World may cost you Donnalto.',
-    optional: true,
+    generic: true,
   },
   {
     id: 'voltare',

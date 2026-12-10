@@ -1,3 +1,4 @@
+import { cva } from 'class-variance-authority'
 import {
   CircleAlertIcon,
   FlagIcon,
@@ -16,7 +17,6 @@ import { memo, type ReactNode } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { getUnit, type Task, type TaskKind } from '@/data'
 import { taskDomId } from '@/lib/dom'
-import { cn } from '@/lib/utils'
 import { useIsChecked, useProgress } from '@/store/progress'
 import { RichText } from './RichText'
 import { RouteBadge } from './RouteBadge'
@@ -33,18 +33,95 @@ const kindMeta: Record<TaskKind, { icon: LucideIcon; label: string }> = {
   collect: { icon: GemIcon, label: 'Collect' },
 }
 
+/** The surface a task sits on: pale stone (recruits), dark slate (world jumps) or the banner colour. */
+type Tone = 'stone' | 'banner' | 'slate'
+
+const checkboxVariants = cva('size-6 rounded-md border-2 [&_svg]:size-4', {
+  variants: {
+    tone: {
+      stone: 'border-ink-muted/70 bg-stone-card-hi',
+      slate:
+        'border-slate-ink/70 data-checked:border-gold data-checked:bg-gold data-checked:text-slate',
+      banner:
+        'border-banner-ink/80 data-checked:border-gold data-checked:bg-gold data-checked:text-slate',
+    },
+  },
+})
+
+const recruitCardVariants = cva(
+  'stone-card grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3 p-3 transition-colors duration-200 sm:gap-x-4 sm:p-4',
+  { variants: { checked: { true: 'bg-stone-sunk/70' } } },
+)
+
+const noteCardVariants = cva('relative flex gap-3 p-3 transition-colors duration-200 sm:px-4', {
+  variants: {
+    tone: {
+      slate: 'rounded-lg text-slate-ink shadow-[inset_0_1px_0_oklch(1_0_0/0.08)]',
+      banner: 'banner-card',
+    },
+    checked: { true: null, false: null },
+  },
+  compoundVariants: [
+    { tone: 'slate', checked: false, class: 'bg-slate' },
+    { tone: 'slate', checked: true, class: 'bg-[oklch(0.29_0.008_48)]' },
+    { tone: 'banner', checked: true, class: 'bg-[oklch(0.45_0.014_55)]' },
+  ],
+})
+
+// The pieces of a task body only care whether they sit on pale stone or on a dark card.
+const prereqVariants = cva('flex items-start gap-1.5 text-sm', {
+  variants: { surface: { stone: 'text-ink', dark: 'text-banner-ink' } },
+})
+
+const sayVariants = cva('w-fit max-w-full rounded-md px-2.5 py-1 text-sm italic', {
+  variants: {
+    surface: {
+      stone: 'bg-slate text-slate-ink',
+      dark: 'bg-[oklch(0.2_0.01_50/0.35)] text-current shadow-[inset_0_0_0_1px_oklch(1_0_0/0.12)]',
+    },
+  },
+})
+
+const surviveVariants = cva('flex items-center gap-1.5 text-sm font-bold', {
+  variants: { surface: { stone: 'text-blood', dark: 'text-banner-ink' } },
+})
+
+const surviveIconVariants = cva('size-4 shrink-0', {
+  variants: { surface: { stone: null, dark: 'text-[oklch(0.82_0.13_35)]' } },
+})
+
+const tipVariants = cva('flex gap-2 rounded-md p-2.5 text-sm', {
+  variants: {
+    surface: {
+      stone: 'bg-banner text-banner-ink',
+      dark: 'bg-[oklch(0.2_0.01_50/0.3)] shadow-[inset_0_0_0_1px_oklch(1_0_0/0.1)]',
+    },
+  },
+})
+
+const verifyVariants = cva('flex items-start gap-1.5 text-xs', {
+  variants: { surface: { stone: 'text-ink-muted', dark: null } },
+})
+
+const optionalPillVariants = cva(
+  'rounded-sm px-1.5 py-0.5 text-[0.625rem] leading-none font-bold tracking-wide uppercase',
+  {
+    variants: {
+      dark: {
+        true: 'shadow-[inset_0_0_0_1px_oklch(1_0_0/0.45)]',
+        false: 'text-ink-muted shadow-[inset_0_0_0_1px_var(--ink-muted)]',
+      },
+    },
+  },
+)
+
 /** Memoised: pages re-render on every tick, but a card only needs to when its own state changes. */
-export const TaskItem = memo(function TaskItem({
-  task,
-  highlight = false,
-}: {
-  task: Task
-  highlight?: boolean
-}) {
+export const TaskItem = memo(function TaskItem({ task }: { task: Task }) {
   const checked = useIsChecked(task.id)
   const setChecked = useProgress((s) => s.setChecked)
   const checkboxId = `cb-${task.id}`
   const isRecruit = task.kind === 'recruit'
+  const tone: Tone = isRecruit ? 'stone' : task.kind === 'world' ? 'slate' : 'banner'
 
   const checkbox = (
     <Checkbox
@@ -52,25 +129,12 @@ export const TaskItem = memo(function TaskItem({
       checked={checked}
       onCheckedChange={(v) => setChecked(task.id, v === true)}
       aria-describedby={`${checkboxId}-text`}
-      className={cn(
-        'size-6 rounded-md border-2 [&_svg]:size-4',
-        isRecruit
-          ? 'border-ink-muted/70 bg-stone-card-hi'
-          : task.kind === 'world'
-            ? 'border-slate-ink/70 data-checked:border-gold data-checked:bg-gold data-checked:text-slate'
-            : 'border-banner-ink/80 data-checked:border-gold data-checked:bg-gold data-checked:text-slate',
-      )}
+      className={checkboxVariants({ tone })}
     />
   )
 
   return (
-    <li
-      id={taskDomId(task.id)}
-      className={cn(
-        'scroll-mt-3 transition-[box-shadow] duration-200 ease-(--ease-out-quart) md:scroll-mt-32',
-        highlight && 'rounded-lg ring-2 ring-gold ring-offset-2 ring-offset-transparent',
-      )}
-    >
+    <li id={taskDomId(task.id)} className="scroll-mt-3 md:scroll-mt-32">
       {isRecruit ? (
         <RecruitCard task={task} checked={checked} checkbox={checkbox} labelFor={checkboxId} />
       ) : (
@@ -97,12 +161,7 @@ function RecruitCard({ task, checked, checkbox, labelFor }: CardProps) {
   // Phones: portraits + name form a header row and the instructions run full width below.
   // Wider screens: the guide's layout — portraits in a left column beside everything.
   return (
-    <article
-      className={cn(
-        'stone-card grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3 p-3 transition-colors duration-200 sm:gap-x-4 sm:p-4',
-        checked && 'bg-stone-sunk/70',
-      )}
-    >
+    <article className={recruitCardVariants({ checked })}>
       <div className="flex shrink-0 items-end gap-1 self-start sm:row-span-2 sm:gap-1.5">
         {units.map((u) => (
           <UnitPortrait
@@ -149,18 +208,10 @@ function RecruitCard({ task, checked, checkbox, labelFor }: CardProps) {
 
 function NoteCard({ task, checked, checkbox, labelFor }: CardProps) {
   const { icon: Icon, label } = kindMeta[task.kind]
-  const isWorld = task.kind === 'world'
+  const tone = task.kind === 'world' ? 'slate' : 'banner'
 
   return (
-    <article
-      className={cn(
-        'relative flex gap-3 p-3 transition-colors duration-200 sm:px-4',
-        isWorld
-          ? 'rounded-lg bg-slate text-slate-ink shadow-[inset_0_1px_0_oklch(1_0_0/0.08)]'
-          : 'banner-card',
-        checked && (isWorld ? 'bg-[oklch(0.29_0.008_48)]' : 'bg-[oklch(0.45_0.014_55)]'),
-      )}
-    >
+    <article className={noteCardVariants({ tone, checked })}>
       <span
         aria-hidden
         className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold text-slate shadow-[inset_0_-1px_0_oklch(0_0_0/0.25),0_0_0_1px_oklch(0.3_0.05_70/0.6)]"
@@ -183,32 +234,20 @@ function NoteCard({ task, checked, checkbox, labelFor }: CardProps) {
             <span className="mt-0.5 block font-semibold italic">“{task.report}”</span>
           )}
         </label>
-        <TaskBody task={task} textId={`${labelFor}-text`} tone={isWorld ? 'slate' : 'banner'} />
+        <TaskBody task={task} textId={`${labelFor}-text`} tone={tone} />
       </div>
       <div className="pt-0.5">{checkbox}</div>
     </article>
   )
 }
 
-function TaskBody({
-  task,
-  textId,
-  tone,
-}: {
-  task: Task
-  textId: string
-  tone: 'stone' | 'banner' | 'slate'
-}) {
+function TaskBody({ task, textId, tone }: { task: Task; textId: string; tone: Tone }) {
   const onStone = tone === 'stone'
+  const surface = onStone ? 'stone' : 'dark'
   return (
     <div className="space-y-2 text-[0.9375rem] leading-snug">
       {task.prereq && (
-        <p
-          className={cn(
-            'flex items-start gap-1.5 text-sm',
-            onStone ? 'text-ink' : 'text-banner-ink',
-          )}
-        >
+        <p className={prereqVariants({ surface })}>
           <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
             <span className="font-heading text-[0.6875rem] tracking-wide uppercase">
@@ -233,15 +272,7 @@ function TaskBody({
       {task.say && task.say.length > 0 && (
         <ul className="flex flex-col gap-1.5" aria-label="Answer with">
           {task.say.map((line) => (
-            <li
-              key={line}
-              className={cn(
-                'w-fit max-w-full rounded-md px-2.5 py-1 text-sm italic',
-                onStone
-                  ? 'bg-slate text-slate-ink'
-                  : 'bg-[oklch(0.2_0.01_50/0.35)] text-current shadow-[inset_0_0_0_1px_oklch(1_0_0/0.12)]',
-              )}
-            >
+            <li key={line} className={sayVariants({ surface })}>
               {line.includes('“') ? line : `“${line}”`}
             </li>
           ))}
@@ -249,29 +280,14 @@ function TaskBody({
       )}
 
       {task.mustSurvive && (
-        <p
-          className={cn(
-            'flex items-center gap-1.5 text-sm font-bold',
-            onStone ? 'text-blood' : 'text-banner-ink',
-          )}
-        >
-          <TriangleAlertIcon
-            className={cn('size-4 shrink-0', !onStone && 'text-[oklch(0.82_0.13_35)]')}
-            aria-hidden
-          />
+        <p className={surviveVariants({ surface })}>
+          <TriangleAlertIcon className={surviveIconVariants({ surface })} aria-hidden />
           {task.mustSurvive === true ? 'Must survive battle.' : task.mustSurvive}
         </p>
       )}
 
       {task.tip && (
-        <div
-          className={cn(
-            'flex gap-2 rounded-md p-2.5 text-sm',
-            onStone
-              ? 'bg-banner text-banner-ink'
-              : 'bg-[oklch(0.2_0.01_50/0.3)] shadow-[inset_0_0_0_1px_oklch(1_0_0/0.1)]',
-          )}
-        >
+        <div className={tipVariants({ surface })}>
           <LightbulbIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
           <p>
             <span className="mr-1 font-heading text-[0.6875rem] tracking-wide uppercase">Tip!</span>
@@ -281,7 +297,7 @@ function TaskBody({
       )}
 
       {task.verify && (
-        <p className={cn('flex items-start gap-1.5 text-xs', onStone && 'text-ink-muted')}>
+        <p className={verifyVariants({ surface })}>
           <CircleAlertIcon className="mt-px size-3.5 shrink-0" aria-hidden />
           <span>
             <span className="font-semibold">Unconfirmed:</span> {task.verify}
@@ -293,18 +309,7 @@ function TaskBody({
 }
 
 function OptionalPill({ dark = false }: { dark?: boolean }) {
-  return (
-    <span
-      className={cn(
-        'rounded-sm px-1.5 py-0.5 text-[0.625rem] leading-none font-bold tracking-wide uppercase',
-        dark
-          ? 'shadow-[inset_0_0_0_1px_oklch(1_0_0/0.45)]'
-          : 'text-ink-muted shadow-[inset_0_0_0_1px_var(--ink-muted)]',
-      )}
-    >
-      Optional
-    </span>
-  )
+  return <span className={optionalPillVariants({ dark })}>Optional</span>
 }
 
 function joinNames(names: string[]): string {

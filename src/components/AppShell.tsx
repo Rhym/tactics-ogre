@@ -1,11 +1,12 @@
-import { ListChecksIcon, SparklesIcon, UsersIcon, type LucideIcon } from 'lucide-react'
-import type { ReactNode } from 'react'
-import { NavLink } from 'react-router'
+import { cva } from 'class-variance-authority'
+import { InfoIcon, ListChecksIcon, SparklesIcon, UsersIcon, type LucideIcon } from 'lucide-react'
+import type { MouseEvent, ReactNode } from 'react'
+import { NavLink, useLocation } from 'react-router'
 import { Progress } from '@/components/ui/progress'
+import { rosterUnits } from '@/data'
 import { artUrl } from '@/lib/art'
-import { APP_SCROLL_ID } from '@/lib/dom'
-import { coreUnits, percent, unitProgress } from '@/lib/progress'
-import { cn } from '@/lib/utils'
+import { APP_SCROLL_ID, scrollAppToTop } from '@/lib/dom'
+import { percent, unitProgress } from '@/lib/progress'
 import { useProgress } from '@/store/progress'
 import { SettingsMenu } from './SettingsMenu'
 
@@ -13,12 +14,44 @@ const nav: { to: string; label: string; icon: LucideIcon }[] = [
   { to: '/', label: 'Route', icon: ListChecksIcon },
   { to: '/roster', label: 'Roster', icon: UsersIcon },
   { to: '/side-quests', label: 'Side quests', icon: SparklesIcon },
+  { to: '/credits', label: 'Credits', icon: InfoIcon },
 ]
 
+const desktopNavLinkVariants = cva(
+  'flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition-colors duration-150',
+  {
+    variants: {
+      active: {
+        true: 'bg-slate-ink text-slate',
+        false: 'opacity-85 hover:bg-slate-ink/10',
+      },
+    },
+  },
+)
+
+const mobileNavLinkVariants = cva(
+  'relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold transition-opacity duration-150',
+  {
+    variants: {
+      active: {
+        true: 'opacity-100 after:absolute after:inset-x-6 after:top-0 after:h-0.5 after:rounded-full after:bg-gold',
+        false: 'opacity-70',
+      },
+    },
+  },
+)
+
+/** A new page starts at the top. Modified clicks open elsewhere, so they leave this page alone. */
+function onNavClick(e: MouseEvent) {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  scrollAppToTop()
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation()
   // Select the number, not the whole map, so the shell only re-renders when it changes.
   const recruited = useProgress((s) => unitProgress(s.checked).recruited)
-  const total = coreUnits.length
+  const total = rosterUnits.length
 
   // Phones: a fixed-height column where only <main> scrolls. The document itself never
   // scrolls, so the browser's address bar doesn't collapse and the bottom nav can't move.
@@ -61,12 +94,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               key={to}
               to={to}
               end
-              className={({ isActive }) =>
-                cn(
-                  'flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition-colors duration-150',
-                  isActive ? 'bg-slate-ink text-slate' : 'opacity-85 hover:bg-slate-ink/10',
-                )
-              }
+              onClick={onNavClick}
+              className={({ isActive }) => desktopNavLinkVariants({ active: isActive })}
             >
               <Icon className="size-4" aria-hidden />
               {label}
@@ -75,27 +104,25 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
       </header>
 
-      <main id={APP_SCROLL_ID} className="min-h-0 flex-1 overflow-y-auto md:overflow-visible">
+      <main
+        key={pathname}
+        id={APP_SCROLL_ID}
+        className="min-h-0 flex-1 overflow-y-auto md:overflow-visible"
+      >
         <div className="mx-auto max-w-3xl px-3 py-5 sm:px-4">{children}</div>
       </main>
 
       <nav
         aria-label="Main"
-        className="relative z-20 grid shrink-0 grid-cols-3 bg-slate bg-(image:--stone-tex-dark) pb-[env(safe-area-inset-bottom)] text-slate-ink shadow-[0_-2px_6px_oklch(0_0_0/0.2)] md:hidden"
+        className="relative z-20 grid shrink-0 grid-cols-4 bg-slate bg-(image:--stone-tex-dark) pb-[env(safe-area-inset-bottom)] text-slate-ink shadow-[0_-2px_6px_oklch(0_0_0/0.2)] md:hidden"
       >
         {nav.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             end
-            className={({ isActive }) =>
-              cn(
-                'relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold transition-opacity duration-150',
-                isActive
-                  ? 'opacity-100 after:absolute after:inset-x-6 after:top-0 after:h-0.5 after:rounded-full after:bg-gold'
-                  : 'opacity-70',
-              )
-            }
+            onClick={onNavClick}
+            className={({ isActive }) => mobileNavLinkVariants({ active: isActive })}
           >
             <Icon className="size-5" aria-hidden />
             {label}

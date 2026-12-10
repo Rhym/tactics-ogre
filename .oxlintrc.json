@@ -4,6 +4,18 @@
   "ignorePatterns": ["dist", "src/components/ui/**"],
   "rules": {
     "react/rules-of-hooks": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react",
+            "importNames": ["useEffect", "useLayoutEffect", "useInsertionEffect"],
+            "message": "Effects are an anti-pattern here. Use an event handler, a library callback, a key, or derive the value during render."
+          }
+        ]
+      }
+    ],
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
   }
 }

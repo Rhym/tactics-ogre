@@ -22,6 +22,11 @@ it('renders the route with the first step open', () => {
   expect(screen.getByRole('checkbox', { name: /canopus/i })).toBeInTheDocument()
 })
 
+it('titles the tab after the current page', () => {
+  renderAt('/roster')
+  expect(document.title).toMatch(/^Roster · /)
+})
+
 const unitCounter = (n: number) =>
   screen.getByText(
     (_, el) => el?.tagName === 'P' && new RegExp(`^${n}/\\d+ units$`).test(el.textContent ?? ''),
@@ -39,4 +44,9 @@ it('renders the roster and side quests', () => {
   expect(screen.getByRole('button', { name: /ozma/i })).toBeInTheDocument()
   renderAt('/side-quests')
   expect(screen.getByText('Orbs for Deneb')).toBeInTheDocument()
+})
+
+it('renders the credits', () => {
+  renderAt('/credits')
+  expect(screen.getByRole('link', { name: /spriters resource/i })).toBeInTheDocument()
 })

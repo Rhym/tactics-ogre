@@ -8,6 +8,9 @@ export { steps } from './route'
 export { orbs, sideQuestGroups } from './sideQuests'
 export { getUnit, units, unitsById } from './units'
 
+/** Units the roster lists and counts: everyone except named generics. */
+export const rosterUnits = units.filter((u) => !u.generic)
+
 export interface TaskLocation {
   task: Task
   step: Step

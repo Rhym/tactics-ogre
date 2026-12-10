@@ -1,37 +1,68 @@
+import { cva } from 'class-variance-authority'
 import { CheckIcon } from 'lucide-react'
-import { SectionBar } from '@/components/SectionBar'
 import { TaskItem } from '@/components/TaskItem'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion'
 import { Checkbox } from '@/components/ui/checkbox'
+import { Progress } from '@/components/ui/progress'
 import { orbs, sideQuestGroups } from '@/data'
-import { cn } from '@/lib/utils'
+import { percent } from '@/lib/progress'
 import { countChecked, useProgress } from '@/store/progress'
+
+const orbCardVariants = cva(
+  'stone-card flex h-full cursor-pointer items-start gap-3 p-3 transition-colors duration-150 hover:bg-stone-card-hi',
+  { variants: { done: { true: 'bg-stone-sunk/70' } } },
+)
 
 export function SideQuestsPage() {
   const checked = useProgress((s) => s.checked)
 
   return (
-    <div className="space-y-6">
+    <Accordion type="multiple" className="gap-3">
       {sideQuestGroups.map((group) => {
         const ids = group.tasks.map((t) => t.id)
+        const done = countChecked(checked, ids)
         return (
-          <section key={group.id} aria-label={group.title} className="space-y-2">
-            <SectionBar as="h2" aside={`${countChecked(checked, ids)}/${ids.length}`}>
-              {group.title}
-            </SectionBar>
-            <p className="px-1 text-sm text-pretty text-ink-muted">{group.description}</p>
-            {group.id === 'orbs' ? (
-              <OrbGrid />
-            ) : (
-              <ul className="space-y-2">
-                {group.tasks.map((task) => (
-                  <TaskItem key={task.id} task={task} />
-                ))}
-              </ul>
-            )}
-          </section>
+          <AccordionItem key={group.id} value={group.id} className="stone-card overflow-hidden">
+            <AccordionTrigger className="items-center gap-3 rounded-none px-3 py-3 hover:no-underline **:data-[slot=accordion-trigger-icon]:text-ink-muted sm:px-4">
+              <span className="min-w-0 flex-1">
+                <span className="text-emboss block font-heading text-sm leading-tight text-ink uppercase sm:text-base">
+                  {group.title}
+                </span>
+                <span className="mt-0.5 block text-sm leading-snug font-normal text-pretty text-ink-muted">
+                  {group.description}
+                </span>
+                <span className="mt-2 flex items-center gap-2">
+                  <Progress
+                    value={percent(done, ids.length)}
+                    aria-label={`${group.title} progress`}
+                    className="h-1.5 max-w-48 bg-stone-line/60 *:data-[slot=progress-indicator]:bg-slate"
+                  />
+                  <span className="text-xs font-semibold text-ink-muted tabular-nums">
+                    {done}/{ids.length}
+                  </span>
+                </span>
+              </span>
+            </AccordionTrigger>
+            <AccordionContent className="px-2 pt-1 pb-4 sm:px-4">
+              {group.id === 'orbs' ? (
+                <OrbGrid />
+              ) : (
+                <ul className="space-y-2">
+                  {group.tasks.map((task) => (
+                    <TaskItem key={task.id} task={task} />
+                  ))}
+                </ul>
+              )}
+            </AccordionContent>
+          </AccordionItem>
         )
       })}
-    </div>
+    </Accordion>
   )
 }
 
@@ -45,13 +76,7 @@ function OrbGrid() {
         const id = `cb-${o.taskId}`
         return (
           <li key={o.id}>
-            <label
-              htmlFor={id}
-              className={cn(
-                'stone-card flex h-full cursor-pointer items-start gap-3 p-3 transition-colors duration-150 hover:bg-stone-card-hi',
-                done && 'bg-stone-sunk/70',
-              )}
-            >
+            <label htmlFor={id} className={orbCardVariants({ done })}>
               <span className="min-w-0 flex-1">
                 <span className="text-emboss block font-heading text-xs text-ink uppercase">
                   {o.orb}

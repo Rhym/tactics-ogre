@@ -1,5 +1,6 @@
+import { cva } from 'class-variance-authority'
 import { ArrowDownIcon, CheckCircle2Icon } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { alignmentNames, RouteEmblem, type Alignment } from '@/components/RouteEmblem'
 import { SectionBar } from '@/components/SectionBar'
 import { TaskItem } from '@/components/TaskItem'
@@ -15,17 +16,24 @@ import { Progress } from '@/components/ui/progress'
 import { steps, type Step } from '@/data'
 import { artUrl } from '@/lib/art'
 import { currentStepId, nextTask, percent, stepProgress } from '@/lib/progress'
-import { cn } from '@/lib/utils'
 import { countChecked, useProgress } from '@/store/progress'
+
+const stepBadgeVariants = cva(
+  'grid size-10 shrink-0 place-items-center self-start rounded-md font-heading text-base',
+  {
+    variants: {
+      complete: {
+        true: 'bg-gold text-slate',
+        false: 'bg-slate text-slate-ink shadow-[inset_0_1px_0_oklch(1_0_0/0.08)]',
+      },
+    },
+  },
+)
 
 export function RoutePage() {
   const checked = useProgress((s) => s.checked)
   const [open, setOpen] = useState<string[]>(() => [currentStepId(useProgress.getState().checked)])
-  const [highlight, setHighlight] = useState<string | null>(null)
-  const highlightTimer = useRef<number | undefined>(undefined)
   const next = nextTask(checked)
-
-  useEffect(() => () => window.clearTimeout(highlightTimer.current), [])
 
   function jumpToNext() {
     if (!next) return
@@ -36,9 +44,6 @@ export function RoutePage() {
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
         block: 'start',
       })
-      setHighlight(next.task.id)
-      window.clearTimeout(highlightTimer.current)
-      highlightTimer.current = window.setTimeout(() => setHighlight(null), 2200)
     }, 60)
   }
 
@@ -56,15 +61,7 @@ export function RoutePage() {
           return (
             <AccordionItem key={step.id} value={step.id} className="stone-card overflow-hidden">
               <AccordionTrigger className="items-center gap-3 rounded-none px-3 py-3 hover:no-underline **:data-[slot=accordion-trigger-icon]:text-ink-muted sm:px-4">
-                <span
-                  aria-hidden
-                  className={cn(
-                    'grid size-10 shrink-0 place-items-center rounded-md font-heading text-base',
-                    complete
-                      ? 'bg-gold text-slate'
-                      : 'bg-slate text-slate-ink shadow-[inset_0_1px_0_oklch(1_0_0/0.08)]',
-                  )}
-                >
+                <span aria-hidden className={stepBadgeVariants({ complete })}>
                   {complete ? <CheckCircle2Icon className="size-5" /> : step.number}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -106,7 +103,7 @@ export function RoutePage() {
                       )}
                       <ul className="space-y-2">
                         {section.tasks.map((task) => (
-                          <TaskItem key={task.id} task={task} highlight={highlight === task.id} />
+                          <TaskItem key={task.id} task={task} />
                         ))}
                       </ul>
                     </section>
@@ -117,11 +114,6 @@ export function RoutePage() {
           )
         })}
       </Accordion>
-
-      <p className="px-1 pt-2 text-xs text-ink-muted">
-        Recruitment info adapted from Mori’s <em>Tactics Ogre Reborn Recruitment Guide</em> (v1.1)
-        plus community notes. Items marked “Unconfirmed” are worth double-checking in game.
-      </p>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { cva } from 'class-variance-authority'
 import { CheckIcon, CircleDashedIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { RouteBadge } from '@/components/RouteBadge'
@@ -13,9 +14,15 @@ import {
 } from '@/components/ui/sheet'
 import { alignmentNames, RouteEmblem, type Alignment } from '@/components/RouteEmblem'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { getUnit, recruitTasksByUnit, taskLocations, units, type Chapter, type Unit } from '@/data'
+import {
+  getUnit,
+  recruitTasksByUnit,
+  rosterUnits,
+  taskLocations,
+  type Chapter,
+  type Unit,
+} from '@/data'
 import { unitProgress } from '@/lib/progress'
-import { cn } from '@/lib/utils'
 import { isUnitRecruited, useProgress } from '@/store/progress'
 
 type StatusFilter = 'all' | 'missing' | 'recruited'
@@ -30,6 +37,16 @@ const chapterTitles: Record<string, string> = {
 }
 const chapterOrder: Chapter[] = [1, 2, 3, 4, 'coda']
 
+const unitCardVariants = cva(
+  'stone-card flex h-full w-full items-center gap-2.5 p-2 text-left transition-colors duration-150 outline-none hover:bg-stone-card-hi focus-visible:ring-3 focus-visible:ring-ring/50',
+  { variants: { done: { true: 'bg-stone-sunk/70' } } },
+)
+
+const unitStatusVariants = cva(
+  'mt-1 flex items-center gap-1 text-[0.6875rem] font-bold uppercase',
+  { variants: { done: { true: 'text-ink', false: 'text-ink-muted' } } },
+)
+
 export function RosterPage() {
   const checked = useProgress((s) => s.checked)
   const [status, setStatus] = useState<StatusFilter>('all')
@@ -38,7 +55,7 @@ export function RosterPage() {
   const { recruited, total } = unitProgress(checked)
 
   const groups = useMemo(() => {
-    const visible = units.filter((u) => {
+    const visible = rosterUnits.filter((u) => {
       const done = isUnitRecruited(checked, u.id)
       if (status === 'missing' && done) return false
       if (status === 'recruited' && !done) return false
@@ -56,7 +73,6 @@ export function RosterPage() {
         <p className="text-sm text-ink-muted">
           <span className="text-emboss text-2xl font-bold text-ink tabular-nums">{recruited}</span>{' '}
           of {total} units recruited
-          <span> · Felicia counts as a bonus</span>
         </p>
         <div className="flex flex-wrap gap-2">
           <FilterGroup
@@ -102,10 +118,7 @@ export function RosterPage() {
                   <button
                     type="button"
                     onClick={() => setSelected(u)}
-                    className={cn(
-                      'stone-card flex h-full w-full items-center gap-2.5 p-2 text-left transition-colors duration-150 outline-none hover:bg-stone-card-hi focus-visible:ring-3 focus-visible:ring-ring/50',
-                      done && 'bg-stone-sunk/70',
-                    )}
+                    className={unitCardVariants({ done })}
                   >
                     <UnitPortrait unit={u} size="md" muted={!done} />
                     <span className="min-w-0 flex-1">
@@ -113,18 +126,13 @@ export function RosterPage() {
                         {u.name}
                       </span>
                       <span className="block truncate text-xs text-ink-muted">{u.className}</span>
-                      <span
-                        className={cn(
-                          'mt-1 flex items-center gap-1 text-[0.6875rem] font-bold uppercase',
-                          done ? 'text-ink' : 'text-ink-muted',
-                        )}
-                      >
+                      <span className={unitStatusVariants({ done })}>
                         {done ? (
                           <CheckIcon className="size-3.5" aria-hidden />
                         ) : (
                           <CircleDashedIcon className="size-3.5" aria-hidden />
                         )}
-                        {done ? 'Joined' : u.optional ? 'Optional' : 'Not yet'}
+                        {done ? 'Joined' : 'Not yet'}
                       </span>
                     </span>
                   </button>
@@ -164,7 +172,7 @@ function FilterGroup<T extends string>({
         <ToggleGroupItem
           key={v}
           value={v}
-          className="h-9 px-3 text-sm data-[state=on]:bg-slate data-[state=on]:text-slate-ink"
+          className="h-9 px-3 text-sm data-[state=on]:border-slate data-[state=on]:bg-slate data-[state=on]:text-slate-ink"
         >
           {isAlignment(v) && <RouteEmblem route={v} className="-ml-0.5 size-4" />}
           {text}
@@ -178,7 +186,7 @@ function UnitSheet({ unit, onClose }: { unit: Unit | null; onClose: () => void }
   const checked = useProgress((s) => s.checked)
   return (
     <Sheet open={unit !== null} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent className="w-full gap-0 overflow-y-auto bg-stone-page sm:max-w-lg">
+      <SheetContent className="gap-0 overflow-y-auto bg-stone-page data-[side=right]:w-full data-[side=right]:sm:max-w-lg">
         {unit && (
           <>
             <SheetHeader className="flex-row items-center gap-3 border-b pr-12">
