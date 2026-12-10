@@ -15,14 +15,7 @@ import {
 } from '@/components/ui/sheet'
 import { alignmentNames, RouteEmblem, type Alignment } from '@/components/RouteEmblem'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import {
-  getUnit,
-  recruitTasksByUnit,
-  rosterUnits,
-  taskLocations,
-  type Chapter,
-  type Unit,
-} from '@/data'
+import { getUnit, rosterUnits, unitTaskGroups, type Chapter, type Unit } from '@/data'
 import { unitProgress } from '@/lib/progress'
 import { isUnitRecruited, useProgress } from '@/store/progress'
 
@@ -221,21 +214,20 @@ function UnitSheet({ unit, onClose }: { unit: Unit | null; onClose: () => void }
                   {unit.requires.map((id) => getUnit(id).name).join(', ')}
                 </p>
               )}
-              {recruitTasksByUnit[unit.id].map((task) => {
-                const loc = taskLocations[task.id]
-                return (
-                  <div key={task.id} className="space-y-1.5">
-                    {loc && (
-                      <p className="text-xs font-bold tracking-wide text-ink-muted uppercase">
-                        Step {loc.step.number} · {loc.section.title}
-                      </p>
-                    )}
-                    <ul>
-                      <TaskItem task={task} />
-                    </ul>
-                  </div>
-                )
-              })}
+              {unitTaskGroups(unit.id).map(({ location, tasks }) => (
+                <div key={tasks[0].id} className="space-y-1.5">
+                  {location && (
+                    <p className="text-xs font-bold tracking-wide text-ink-muted uppercase">
+                      Step {location.step.number} · {location.section.title}
+                    </p>
+                  )}
+                  <ul className="space-y-2">
+                    {tasks.map((task) => (
+                      <TaskItem key={task.id} task={task} />
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </>
         )}

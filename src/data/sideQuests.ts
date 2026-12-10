@@ -34,6 +34,7 @@ export const wicceTasks: Task[] = [
   {
     id: 'wicce-report',
     kind: 'report',
+    unitIds: ['deneb'],
     report: 'Mysterious Blast on Exeter',
     text: 'Read this in Chapter 4. It opens the **Palace of the Dead**, where the relic-upgrade quest that turns Deneb into a **Wicce** starts.',
     optional: true,
@@ -41,12 +42,14 @@ export const wicceTasks: Task[] = [
   {
     id: 'wicce-portal',
     kind: 'battle',
+    unitIds: ['deneb'],
     text: 'On **Palace of the Dead floor 3**, have a unit stand on the clear tile in the slime-covered platform (north-west corner). A secret door opens; win that fight to unlock relic upgrades at shops.',
     optional: true,
   },
   {
     id: 'wicce-relics',
     kind: 'collect',
+    unitIds: ['deneb'],
     text: "Use **Upgrade Relic** in Deneb's shop **3 times**, _before_ buying the orbs. Each upgrade merges two relics with the same name, so 4 copies of one relic covers all three.",
     tip: 'On PotD floor 8, look for an **Undead Flood Dragon** near the entrance (retreat & re-enter until it appears). Kill and Exorcise it for a **Greased Ring** (about a 30% drop; floors 6 to 10 can drop them too). Repeat until you have 4 rings.',
     art: { tip: ['dragon-blue'] },
@@ -58,6 +61,7 @@ export const denebTasks: Task[] = [
   {
     id: 'deneb-emporium',
     kind: 'report',
+    unitIds: ['deneb'],
     report: "Deneb's Emporium",
     text: 'Find her shop, auction a monster for each of the **9 orbs** (see Orbs for Deneb), then buy **one of every orb** from her shop (other shops don’t count).',
   },
@@ -199,7 +203,7 @@ export const sideQuestGroups: SideQuestGroup[] = [
     id: 'orbs',
     title: 'Orbs for Deneb',
     description:
-      'Auction one of the listed monsters in Deneb’s Emporium to add each orb to her stock, then buy all nine.',
+      'Auction one of the listed monsters in Deneb’s Emporium to add each orb to her stock, then buy all nine. Dragons turn up through the story and in Phorampa Wildwood.',
     tasks: orbTasks,
   },
   {

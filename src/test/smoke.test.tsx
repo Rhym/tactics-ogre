@@ -102,6 +102,26 @@ it('renders the roster and side quests', () => {
   expect(screen.getByText('Orbs for Deneb')).toBeInTheDocument()
 })
 
+it('lists a unit’s lead-up steps in their roster sheet, grouped by section', () => {
+  renderAt('/roster')
+  fireEvent.click(screen.getByRole('button', { name: /ravness/i }))
+  const sheet = screen.getByRole('dialog')
+  // Three Chapter 2 steps and the Coritanae report come before the recruit task itself.
+  expect(sheet.querySelectorAll('article')).toHaveLength(5)
+  expect(sheet).toHaveTextContent('Step 1 · Chapter 2 · Law')
+  expect(sheet).toHaveTextContent('Step 1 · Chapter 3 · Law')
+  expect(sheet).toHaveTextContent('Ravness Loxaerion captured')
+  expect(sheet).toHaveTextContent('Lord of Coritanae Missing')
+
+  // Ticking a lead-up step doesn't recruit her; ticking the recruit task does.
+  const boxes = [...sheet.querySelectorAll<HTMLElement>('[role="checkbox"]')]
+  fireEvent.click(boxes[0])
+  expect(useProgress.getState().checked).toEqual({ 'law-ch2-ravness-balmamusa': true })
+  expect(sheet).not.toHaveTextContent('Joined')
+  fireEvent.click(boxes.at(-1)!)
+  expect(sheet).toHaveTextContent('Joined')
+})
+
 it('renders the credits', () => {
   renderAt('/credits')
   expect(screen.getByRole('link', { name: /spriters resource/i })).toBeInTheDocument()

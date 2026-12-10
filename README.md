@@ -13,7 +13,7 @@ An offline PWA checklist for recruiting every unique unit in _Tactics Ogre: Rebo
 There are three tabs:
 
 - **Route**: the step-by-step checklist, with a "Jump to it" button for the next task.
-- **Roster**: all 40 units, filterable by status and route.
+- **Roster**: all 39 unique units, filterable by status and route. Open one to see every step that leads to them joining. (Felicia, the optional 40th, only appears on the route.)
 - **Side quests**: orbs for Deneb, the Wicce relic, Ancient Temples, Palace of the Dead and class marks.
 
 Progress is saved in the browser (localStorage). Use **Settings → Export backup** to save a JSON file, and **Import backup** to load it on another device.

@@ -6,6 +6,7 @@ import {
   tasksById,
   units,
   unitsById,
+  unitTaskGroups,
   type Task,
 } from '@/data'
 import { artUrl } from '@/lib/art'
@@ -33,6 +34,48 @@ describe('units', () => {
   it('each have at least one recruit task', () => {
     const missing = units.filter((u) => recruitTasksByUnit[u.id].length === 0).map((u) => u.id)
     expect(missing).toEqual([])
+  })
+
+  it('list their lead-up steps before the recruit task they lead to', () => {
+    // The steps the guide draws beside a unit: each must show in that unit's roster sheet.
+    const leadUps: Record<string, string[]> = {
+      cistina: ['law-ch1-cistina-alive'],
+      ravness: [
+        'law-ch2-ravness-balmamusa',
+        'law-ch2-ravness-report',
+        'law-ch2-reisan-way',
+        'law-ch3-coritanae',
+      ],
+      arycelle: ['law-ch2-arycelle-alive'],
+      cerya: ['neutral-cerya-alive'],
+      ozma: ['law-ch4-rift'],
+      azelstan: [
+        'law-ch4-omish-report',
+        'law-ch4-omish-1',
+        'law-ch4-graveyard',
+        'law-ch4-dread-pirate',
+      ],
+      cressida: ['chaos-balmamusa-dead', 'chaos-dievold', 'chaos-frame'],
+      deneb: ['wicce-report', 'wicce-portal', 'wicce-relics', 'deneb-emporium'],
+      iuria: ['iuria-report', 'iuria-secret'],
+      warren: ['warren-report'],
+      lancelot: ['lancelot-report'],
+    }
+    for (const [unitId, expected] of Object.entries(leadUps)) {
+      const ids = unitTaskGroups(unitId).flatMap((g) => g.tasks.map((t) => t.id))
+      expect(ids, unitId).toEqual(expect.arrayContaining(expected))
+      const lastRecruit = ids.findLastIndex((id) => tasksById[id].kind === 'recruit')
+      for (const id of expected) expect(ids.indexOf(id), id).toBeLessThan(lastRecruit)
+    }
+  })
+
+  it('group their tasks by section without repeating a task', () => {
+    for (const u of units) {
+      const groups = unitTaskGroups(u.id)
+      const ids = groups.flatMap((g) => g.tasks.map((t) => t.id))
+      expect(new Set(ids).size, u.id).toBe(ids.length)
+      for (const g of groups) expect(g.tasks.length, u.id).toBeGreaterThan(0)
+    }
   })
 })
 

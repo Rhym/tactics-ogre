@@ -53,6 +53,23 @@ const groups: { title: string; sources: Source[] }[] = [
       },
     ],
   },
+  {
+    title: 'Additional mentions',
+    sources: [
+      {
+        name: 'Coffee Potato on YouTube',
+        detail:
+          'Tactics Ogre videos, from Reborn guides and tier lists to challenge runs and speedruns.',
+        url: 'https://www.youtube.com/@CoffeePotato',
+      },
+      {
+        name: 'One Vision by raics',
+        detail:
+          'A balance mod for the PSP version, Let Us Cling Together, made by u/raics on Reddit.',
+        url: 'https://www.moddb.com/mods/one-vision1',
+      },
+    ],
+  },
 ]
 
 export function CreditsPage() {

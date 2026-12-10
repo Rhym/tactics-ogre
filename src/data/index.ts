@@ -38,9 +38,33 @@ for (const group of sideQuestGroups) {
 export const recruitTasksByUnit: Record<string, Task[]> = Object.fromEntries(
   units.map((u) => [u.id, [] as Task[]]),
 )
+/** Every task that names a unit, in route order: the lead-up steps as well as the recruit tasks. */
+export const tasksByUnit: Record<string, Task[]> = Object.fromEntries(
+  units.map((u) => [u.id, [] as Task[]]),
+)
 for (const task of Object.values(tasksById)) {
-  if (task.kind !== 'recruit') continue
-  for (const id of task.unitIds ?? []) recruitTasksByUnit[id]?.push(task)
+  for (const id of task.unitIds ?? []) {
+    tasksByUnit[id]?.push(task)
+    if (task.kind === 'recruit') recruitTasksByUnit[id]?.push(task)
+  }
+}
+
+export interface UnitTaskGroup {
+  /** Where the tasks sit on the route (absent for side-quest-only tasks). */
+  location?: TaskLocation
+  tasks: Task[]
+}
+
+/** A unit's tasks in route order, with neighbours from the same section grouped together. */
+export function unitTaskGroups(unitId: string): UnitTaskGroup[] {
+  const groups: UnitTaskGroup[] = []
+  for (const task of tasksByUnit[unitId] ?? []) {
+    const location = taskLocations[task.id]
+    const last = groups.at(-1)
+    if (last && last.location?.section.id === location?.section.id) last.tasks.push(task)
+    else groups.push({ location, tasks: [task] })
+  }
+  return groups
 }
 
 export const stepTaskIds: Record<string, string[]> = Object.fromEntries(

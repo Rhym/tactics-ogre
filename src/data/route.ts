@@ -76,6 +76,7 @@ export const steps: Step[] = [
           {
             id: 'law-ch2-ravness-report',
             kind: 'report',
+            unitIds: ['ravness'],
             report: 'Ravness Loxaerion captured',
             text: 'After the battle in **Rhea Boum Aqueduct**, read this to open an optional battle at **Reisan Way**.',
             missable: true,
@@ -111,7 +112,7 @@ export const steps: Step[] = [
         title: 'Chapter 3 · Law',
         route: 'law',
         intro:
-          'Good time to start taming monsters for Deneb’s 9 orbs: a dragon or a substitute for each (see Side quests).',
+          'Good time to start taming monsters for Deneb’s 9 orbs: a dragon or a substitute for each (see Side quests). They turn up through the story and in Phorampa Wildwood.',
         art: 'dragons',
         tasks: [
           {
@@ -125,6 +126,7 @@ export const steps: Step[] = [
           {
             id: 'law-ch3-coritanae',
             kind: 'report',
+            unitIds: ['ravness'],
             report: 'Lord of Coritanae Missing',
             prereq: 'Jeunan must be in the party.',
             text: 'After recruiting Jeunan, read this for a battle at **Bahanna**. Get **Roberval** to ⅔ HP but do **not** kill him. Wait for Jeunan to say the line below, then finish the battle.',
@@ -169,6 +171,7 @@ export const steps: Step[] = [
           {
             id: 'law-ch4-rift',
             kind: 'report',
+            unitIds: ['ozma'],
             report: 'A Rift in the Dark Knights',
             route: 'law',
             text: 'Read this as soon as the chapter begins (sets up Ozma).',
@@ -177,6 +180,7 @@ export const steps: Step[] = [
           {
             id: 'law-ch4-omish-report',
             kind: 'report',
+            unitIds: ['azelstan'],
             report: 'Port Omish, Den of Thieves',
             text: 'Read this as soon as the chapter begins (starts Azelstan’s chain).',
             missable: true,
@@ -228,6 +232,7 @@ export const steps: Step[] = [
           {
             id: 'law-ch4-graveyard',
             kind: 'report',
+            unitIds: ['azelstan'],
             report: "The Pirate's Graveyard",
             text: 'Before heading to **Barnicia Castle**, read this. Enter the dungeon; you can leave immediately.',
             missable: true,
@@ -235,6 +240,7 @@ export const steps: Step[] = [
           {
             id: 'law-ch4-dread-pirate',
             kind: 'report',
+            unitIds: ['azelstan'],
             report: 'The Dread Pirate',
             text: 'Go to **Port Omish** for a cutscene, then **Qadriga Fortress** for another.',
             missable: true,
@@ -242,6 +248,7 @@ export const steps: Step[] = [
           {
             id: 'law-ch4-barnicia',
             kind: 'goal',
+            unitIds: ['catiua'],
             text: 'Win at **Barnicia Castle** with **Catiua alive**. This sets up the Princess ending.',
           },
           {
@@ -322,6 +329,7 @@ export const steps: Step[] = [
           {
             id: 'iuria-secret',
             kind: 'report',
+            unitIds: ['iuria'],
             report: "Iuria's Requiem",
             text: 'Read it, close the report, open it again and read **“Iuria’s Secret”**.',
           },
@@ -496,6 +504,7 @@ export const steps: Step[] = [
             report: 'Pirates of Qadriga Fortress',
             text: 'After **Hagia Banhamuba**, read the report and head to **Qadriga Fortress**. When the battle begins and you’re prompted, respond as below. Both join after you win.',
             say: ['Will you aid us?'],
+            tip: 'That’s the last Neutral-only recruit. There’s no need to finish the chapter: jump to Step 4 from here.',
           },
         ],
       },
@@ -556,6 +565,7 @@ export const steps: Step[] = [
           {
             id: 'chaos-balmamusa-dead',
             kind: 'report',
+            unitIds: ['cressida'],
             report: 'The Balmamusa Dead',
             route: 'chaos',
             text: 'After **Brigantys Castle**, read this. Go to **Balmamusa** and **revive Oelias**. Once she’s up, she Shiftstones out. Win the battle.',
@@ -564,6 +574,7 @@ export const steps: Step[] = [
           {
             id: 'chaos-dievold',
             kind: 'battle',
+            unitIds: ['cressida'],
             route: 'chaos',
             text: 'Then head to **Qadriga Fortress**, defeat **Dievold** and win the battle.',
             art: { text: ['person-dievold'] },
@@ -571,6 +582,7 @@ export const steps: Step[] = [
           {
             id: 'chaos-frame',
             kind: 'goal',
+            unitIds: ['cressida'],
             route: 'chaos',
             text: 'Check your **Galgastani Chaos Frame** in the **Warren Report**. Cressida needs **50+** when you win at **Golyat**.',
             tip: 'Under 50? Run the [Death March](/side-quests#death-march) side quest until it gets there.',
@@ -653,7 +665,7 @@ export const steps: Step[] = [
     number: 7,
     title: 'All the CODAs',
     summary:
-      'Episodes II and III need the Princess ending. Use your Palace Guidebooks to skip floors.',
+      'Episode I was done in Step 1. Episodes II and III need the Princess ending. Use your Palace Guidebooks to skip floors.',
     sections: [
       {
         id: 'coda-2',
@@ -698,6 +710,23 @@ export const steps: Step[] = [
             unitIds: ['lancelot'],
             text: 'Keep **Lancelot** alive in the following battles and he joins.',
             mustSurvive: true,
+          },
+        ],
+      },
+      {
+        id: 'coda-4',
+        title: 'CODA · Episode IV',
+        route: 'any',
+        tasks: [
+          {
+            id: 'coda-4',
+            kind: 'goal',
+            report: 'A Monument to Peace',
+            optional: true,
+            prereq: 'Episodes I to III finished · Catiua & Vyce in your army.',
+            text: 'Nobody new joins here, so this one is for completion. Read the report and head to **Golyat** for the Dark Knight battles.',
+            verify:
+              'Taken from forum summaries, not checked in game: the report title, the Golyat start and whether Vyce has to be alive in the Warren Report or only in your army.',
           },
         ],
       },
