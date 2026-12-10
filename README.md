@@ -6,7 +6,7 @@ An offline PWA checklist for recruiting every unique unit in _Tactics Ogre: Rebo
 2. World back for Lord marks
 3. Neutral route
 4. Chaos route
-5. Shrines & Palace of the Dead (Palace Guides)
+5. Shrines & Palace of the Dead (Palace Guidebooks)
 6. Beat the final boss
 7. All the CODAs
 

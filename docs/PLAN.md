@@ -107,4 +107,8 @@ Phases 0–7 are done, and phase 8 is done except for deployment.
 | 7 Portraits            | ✅     | Portraits come from the LUCT avatar sheet (`npm run portraits -- avatars`, checked with `review`). Flavour art (logo, Valeria map, L/N/C emblems, stone texture) comes from `npm run assets` |
 | 8 Polish + deploy      | ◐      | axe: 0 WCAG 2.2 AA violations on all 3 pages. **Deploy + phone install still to do** (needs your Netlify/Cloudflare account)                                                                 |
 
-Still unconfirmed in game (flagged in the app as "Unconfirmed"): the Lord-mark World trick, the Felicia World hop to early Ch1, the Nybeth floor 100 requirement, and Palace Guide materials.
+Verification research (2026-12-10, Reborn sources only):
+
+- Confirmed: the Lord-mark World trick (Catiua dies at Barnicia, Lord classmarks are handed out at Phidoch, and CODA keeps the Princess ending if you jump straight back), the Xapan Ch2/Ch4 Law recruits, Secrets of the Master on floor 100 (from any boss there), Warren on floor 115, and the Oracle's Marks ×3.
+- Corrected: the temple names and unlock chain, the golem orb alternates (removed; no Reborn source), Deneb's trigger (leave the shop), the Palace Guide**books** and their floors, the Nybeth condition (his floor-5 story battle), and the Felicia anchor ("Duke Ronwey's Liberation").
+- Still flagged "Unconfirmed": whether the Felicia hop costs you Donnalto, the exact Xapan Ch2 dialogue, and the guidebook material counts and their World-jump behaviour.

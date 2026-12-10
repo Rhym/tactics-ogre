@@ -4,6 +4,8 @@ import {
   lordMarksTask,
   potdTasks,
   rudlumTask,
+  templeOpenTasks,
+  templeReportTask,
   templeRewardTask,
   templeTasks,
   wicceTasks,
@@ -92,7 +94,9 @@ export const steps: Step[] = [
             text: 'Save him during the **Qadriga Fortress** battle. When prompted, respond:',
             say: ['Why Not?'],
             mustSurvive: true,
-            tip: 'If you deny him, he gets one more (final) chance in Chapter 4 Law.',
+            tip: 'If you deny him, he gets one more (final) chance in Chapter 4 Law. He’s an enemy on the Chaos route.',
+            verify:
+              'Exact wording unconfirmed for Reborn: accepting is the first option. One guide places his offer at Almorica Castle after the battle.',
           },
           {
             id: 'law-ch2-arycelle-alive',
@@ -328,7 +332,7 @@ export const steps: Step[] = [
     number: 2,
     title: 'World back for Lord marks',
     summary:
-      'Hop back to Barnicia, let Catiua fall to unlock Lord, then return to the CODA anchor.',
+      'Hop back to Barnicia, let Catiua die to earn Lord classmarks, then jump straight back to the CODA anchor.',
     sections: [
       {
         id: 'lord-hop',
@@ -345,15 +349,14 @@ export const steps: Step[] = [
           {
             id: 'lord-catiua-falls',
             kind: 'choice',
-            text: 'Play through **Barnicia Castle** so that **Catiua does not survive**. This unlocks the **Lord** class for Denam.',
+            text: 'Play through **Barnicia Castle** so that **Catiua dies**: she can fall in battle, or answer her afterwards so she takes her own life.',
           },
           lordMarksTask,
           {
             id: 'lord-world-back',
             kind: 'world',
-            text: 'Use **World** again to jump back to your **CODA anchor**. The game still treats Catiua as alive there.',
-            verify:
-              'Community-reported (Steam). Confirm CODA still shows the Princess ending before moving on.',
+            text: 'Use **World** again to jump straight to your **CODA anchor**. Each anchor keeps its own story state, so Catiua is still alive there and she stays in your army.',
+            tip: 'Don’t play forward through later anchors on the Catiua-dead timeline: that rewrites them and can cost you the Princess ending.',
           },
         ],
       },
@@ -378,7 +381,9 @@ export const steps: Step[] = [
             kind: 'recruit',
             unitIds: ['felicia'],
             optional: true,
-            text: 'Optional: jump to the **start of Chapter 1** instead and let **Donnalto** fall during **Krysaro**. Felicia joins in his place.',
+            text: 'Optional: jump to the Chapter 1 anchor **Duke Ronwey’s Liberation** instead (the earliest one, before Tynemouth Hill) and let **Donnalto** die at **Krysaro**. Felicia, a named Cleric, joins in his place. Then play on to the end of Chapter 1.',
+            verify:
+              'Replayed battles field your own copy of a guest, so the Donnalto who dies may be yours, and a unit killed in battle leaves your army. No source confirms you can keep both.',
           },
           {
             id: 'neutral-world',
@@ -584,20 +589,19 @@ export const steps: Step[] = [
     number: 5,
     title: 'Shrines & Palace of the Dead',
     summary:
-      'While still in Chapter 4, clear the six Ancient Temples and Palace of the Dead to craft the floor-skip Palace Guides.',
+      'While still in Chapter 4, clear the six Ancient Temples and Palace of the Dead to craft the floor-skip Palace Guidebooks.',
     sections: [
       {
         id: 'shrines-fortresses',
         title: 'Liberate the fortresses',
         route: 'any',
-        intro: 'Unlocked after the story battle at Barnicia Castle.',
-        tasks: fortressTasks,
+        tasks: [templeReportTask, ...fortressTasks],
       },
       {
         id: 'shrines-temples',
         title: 'Ancient Temples',
         route: 'any',
-        tasks: [...templeTasks, templeRewardTask],
+        tasks: [...templeOpenTasks, ...templeTasks, templeRewardTask],
       },
       {
         id: 'shrines-potd',
@@ -636,7 +640,8 @@ export const steps: Step[] = [
     id: 'codas',
     number: 7,
     title: 'All the CODAs',
-    summary: 'Episodes II and III need the Princess ending. Use your Palace Guides to skip floors.',
+    summary:
+      'Episodes II and III need the Princess ending. Use your Palace Guidebooks to skip floors.',
     sections: [
       {
         id: 'coda-2',

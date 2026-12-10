@@ -9,20 +9,23 @@ import type { Orb, SideQuestGroup, Task } from './types'
 // Auctioning one of the listed monsters in Deneb's Emporium adds that orb to her stock.
 // Ids keep the old `dragon-<id>` task ids so saved progress carries over.
 const orbDefs: Omit<Orb, 'taskId'>[] = [
-  { id: 'cloud', orb: 'Gale Orb', monsters: ['Cloud Dragon', 'Gryphon'] },
-  { id: 'earth', orb: 'Dust Orb', monsters: ['Earth Dragon', 'Clay Golem'] },
-  { id: 'thunder', orb: 'Storm Orb', monsters: ['Thunder Dragon', 'Stone Golem'] },
-  { id: 'flame', orb: 'Inferno Orb', monsters: ['Flame Dragon', 'Cyclops'] },
-  { id: 'frost', orb: 'Black Ice Orb', monsters: ['Frost Dragon', 'Iron Golem'] },
-  { id: 'flood', orb: 'Cataract Orb', monsters: ['Flood Dragon', 'Octopus'] },
   {
-    id: 'arc',
-    orb: 'Radiant Orb',
-    monsters: ['Arc Dragon', 'Baldr Golem'],
-    note: 'Baldr Golems turn up at Ripples of Grief in the Pirate’s Graveyard.',
+    id: 'cloud',
+    orb: 'Gale Orb',
+    monsters: ['Cloud Dragon'],
   },
-  { id: 'dark', orb: 'Gloom Orb', monsters: ['Dark Dragon', 'Cockatrice'] },
-  { id: 'hydra', orb: 'Void Orb', monsters: ['Hydra'] },
+  { id: 'earth', orb: 'Dust Orb', monsters: ['Earth Dragon'] },
+  { id: 'thunder', orb: 'Storm Orb', monsters: ['Thunder Dragon'] },
+  { id: 'flame', orb: 'Inferno Orb', monsters: ['Flame Dragon', 'Cyclops'] },
+  { id: 'frost', orb: 'Black Ice Orb', monsters: ['Frost Dragon'] },
+  { id: 'flood', orb: 'Cataract Orb', monsters: ['Flood Dragon', 'Octopus'] },
+  { id: 'arc', orb: 'Radiant Orb', monsters: ['Arc Dragon'] },
+  {
+    id: 'dark',
+    orb: 'Gloom Orb',
+    monsters: ['Dark Dragon'],
+  },
+  { id: 'hydra', orb: 'Void Orb', monsters: ['Hydra', 'Void Hydra'] },
 ]
 
 export const orbs: Orb[] = orbDefs.map((o) => ({ ...o, taskId: `dragon-${o.id}` }))
@@ -39,20 +42,20 @@ export const wicceTasks: Task[] = [
     id: 'wicce-report',
     kind: 'report',
     report: 'Mysterious Blast on Exeter',
-    text: 'Read this in Chapter 4 to start the relic-upgrade quest that turns Deneb into a **Wicce**.',
+    text: 'Read this in Chapter 4. It opens the **Palace of the Dead**, where the relic-upgrade quest that turns Deneb into a **Wicce** starts.',
     optional: true,
   },
   {
     id: 'wicce-portal',
     kind: 'battle',
-    text: 'On **Palace of the Dead floor 3**, have a unit stand on the clear tile in the slime-covered platform (north-west corner). A door opens; win that fight to unlock relic upgrades.',
+    text: 'On **Palace of the Dead floor 3**, have a unit stand on the clear tile in the slime-covered platform (north-west corner). A secret door opens; win that fight to unlock relic upgrades at shops.',
     optional: true,
   },
   {
     id: 'wicce-relics',
     kind: 'collect',
-    text: "Upgrade a relic **3 times** in Deneb's shop (you need 4 of a single relic type). Do this _before_ buying the orbs.",
-    tip: 'On PotD level 8, look for an **Undead Flood Dragon** near the entrance (retreat & re-enter until it appears). Kill and Exorcise it for a **Greased Ring**. Repeat until you have 4 rings.',
+    text: "Use **Upgrade Relic** in Deneb's shop **3 times**, _before_ buying the orbs. Each upgrade merges two relics with the same name, so 4 copies of one relic covers all three.",
+    tip: 'On PotD floor 8, look for an **Undead Flood Dragon** near the entrance (retreat & re-enter until it appears). Kill and Exorcise it for a **Greased Ring** (about a 30% drop; floors 6 to 10 can drop them too). Repeat until you have 4 rings.',
     optional: true,
   },
 ]
@@ -62,13 +65,13 @@ export const denebTasks: Task[] = [
     id: 'deneb-emporium',
     kind: 'report',
     report: "Deneb's Emporium",
-    text: 'Find her shop, auction a monster for each of the **9 orbs** (see Orbs for Deneb) and buy **every orb**.',
+    text: 'Find her shop, auction a monster for each of the **9 orbs** (see Orbs for Deneb), then buy **one of every orb** from her shop (other shops don’t count).',
   },
   {
     id: 'deneb-recruit',
     kind: 'recruit',
     unitIds: ['deneb'],
-    text: 'Buying the last orb triggers a cutscene. Answer as below, then head to **Vasque** and win the battle. Deneb joins.',
+    text: 'With all nine orbs bought, **leave the shop** to trigger a cutscene. Answer as below, then head to **Vasque** and win the battle. Deneb joins.',
     say: ["No, let's have it"],
   },
 ]
@@ -86,46 +89,94 @@ export const potdTasks: Task[] = [
   {
     id: 'potd-nybeth',
     kind: 'battle',
-    text: 'Climb to **floor 100** and defeat **Nybeth**. Guaranteed drop: **Secrets of the Master** (Palace Guide recipes).',
-    verify:
-      'Reports say Nybeth must have been beaten in an earlier story encounter to appear on floor 100.',
+    text: 'Climb to **floor 100** and win. Whoever the boss is, you get **Secrets of the Master** (the Palace Guidebook recipes).',
+    tip: '**Nybeth** is the boss only if you had his story battle on **floor 5** this chapter (on Chaos, that also needs Cressida saved). He also drops **Palace Guidebook III**. Otherwise a Lich King stands in.',
   },
   {
     id: 'potd-guides',
     kind: 'collect',
-    text: 'Craft the **Palace Guides** from Secrets of the Master. These let you skip floors in CODA.',
+    text: 'Craft the **Palace Guidebooks** from Secrets of the Master. Start a battle on floor **1**, **26** or **51** and a guidebook skips you to **26**, **51** or **76**.',
+    tip: 'Each recipe needs a Shiftstone, Glass Pumpkins and one more item (Wyrm Horn, Enchanted Feather or Ancient Bone). In CODA, the floor 115 boss drops 3 of every guidebook.',
     verify:
-      'Materials vary per guide; check the recipe in game. Killing Nybeth then World-jumping to a timeline where he lived may block the guides.',
+      'The material counts come from the PSP version. Reborn reports differ on whether crafted guidebooks still work after a World jump.',
   },
 ]
 
 // ── Ancient Temples (shrines) ──────────────────────────────
-const fortresses = ['Gecho', 'Lhazan', 'Qadriga', 'Boed', 'Geyld', 'Ndamsa'] as const
-const temples = ['Air', 'Earth', 'Fire', 'Ice', 'Lightning', 'Water'] as const
+// Ids keep the old `fortress-<name>` / `temple-<element>` task ids so saved progress carries over.
+const fortresses: { name: string; extra?: string }[] = [
+  {
+    name: 'Gecho',
+    extra:
+      'Needs the **Rhamsen Wreck Raised** report and the **Leupha Coast** and **Grimsby** battles first.',
+  },
+  {
+    name: 'Lhazan',
+    extra:
+      'After the **Ocionne** battle, read **Galgastani sighted at Lhazan** and return for a second battle.',
+  },
+  { name: 'Qadriga' },
+  { name: 'Boed' },
+  { name: 'Geyld' },
+  { name: 'Ndamsa' },
+]
+
+const shrines = [
+  { element: 'Earth', shrine: 'Vaasa', fortress: 'Gecho', guardian: 'Golem' },
+  { element: 'Ice', shrine: 'Lyuneram', fortress: 'Lhazan', guardian: 'Cockatrice' },
+  { element: 'Lightning', shrine: 'Nestharot', fortress: 'Qadriga', guardian: 'Hydra' },
+  { element: 'Fire', shrine: 'Xoshonell', fortress: 'Boed', guardian: 'Cyclops' },
+  { element: 'Water', shrine: 'Greuza', fortress: 'Geyld', guardian: 'Octopus' },
+  { element: 'Air', shrine: 'Hahnela', fortress: 'Ndamsa', guardian: 'Gryphon' },
+] as const
+
+export const templeReportTask: Task = {
+  id: 'temples-report',
+  kind: 'report',
+  report: 'The Ancient Temples',
+  text: 'After **Barnicia Castle** and the cutscene at **Phidoch Castle**, read this. The six fortresses open for battle.',
+}
 
 export const fortressTasks: Task[] = fortresses.map((f) => ({
-  id: `fortress-${f.toLowerCase()}`,
+  id: `fortress-${f.name.toLowerCase()}`,
   kind: 'battle',
-  text: `Liberate **${f} Fortress** (defeat the leader or all enemies) to open a temple.`,
+  text: `Win the battle at **${f.name} Fortress** (defeat the leader).`,
+  tip: f.extra,
 }))
 
-export const templeTasks: Task[] = temples.map((t) => ({
-  id: `temple-${t.toLowerCase()}`,
+export const templeOpenTasks: Task[] = [
+  {
+    id: 'temples-coritanae',
+    kind: 'choice',
+    text: 'With all six fortresses won, go to **Coritanae Keep**. When Mreuva asks, answer:',
+    say: ['I know I will'],
+  },
+  {
+    id: 'temples-open',
+    kind: 'report',
+    report: 'The Apocrypha',
+    text: 'Read **Dorgalua’s Great War** and **The Apocrypha**, then return to any fortress with a Phorena sister (**Cerya**, **Cistina**, **Olivya** or **Sherri**) in your army. She opens the temples.',
+  },
+]
+
+export const templeTasks: Task[] = shrines.map((t) => ({
+  id: `temple-${t.element.toLowerCase()}`,
   kind: 'battle',
-  text: `Clear the **Temple of ${t}**.`,
+  text: `Clear **${t.shrine}**, the ${t.element} temple at **${t.fortress}** (boss: ${t.guardian}). First clear gives a ${t.element} Apocrypha spell.`,
 }))
 
 export const templeRewardTask: Task = {
   id: 'temple-oracle-marks',
   kind: 'goal',
-  text: 'All six temples cleared: collect the guaranteed **Oracle Marks** (×3).',
+  text: 'Clearing the sixth temple gives **3 Oracle’s Marks** (the Shaman classmark, for Cerya, Cistina, Deneb, Iuria, Olivya and Sherri). Repeat runs can drop more.',
 }
 
 // ── Class marks ────────────────────────────────────────────
 export const lordMarksTask: Task = {
   id: 'lord-marks',
   kind: 'goal',
-  text: 'Collect your **Lord marks**.',
+  text: 'Return to **Phidoch Castle**. The cutscene gives Denam a handful of **Lord classmarks**.',
+  tip: 'Classmarks are used up on each class change. Changing Denam out of Lord and back costs another, so keep a spare.',
 }
 
 export const sideQuestGroups: SideQuestGroup[] = [
@@ -147,13 +198,20 @@ export const sideQuestGroups: SideQuestGroup[] = [
     id: 'temples',
     title: 'Ancient Temples',
     description:
-      'After the story battle at Barnicia Castle, six fortresses appear on the map. Liberate each to unlock its elemental temple.',
-    tasks: [...fortressTasks, ...templeTasks, templeRewardTask],
+      'After Barnicia Castle, win all six fortress battles, settle things at Coritanae Keep, then a Phorena sister opens the six elemental temples. They stay open after the story ends.',
+    tasks: [
+      templeReportTask,
+      ...fortressTasks,
+      ...templeOpenTasks,
+      ...templeTasks,
+      templeRewardTask,
+    ],
   },
   {
     id: 'potd',
     title: 'Palace of the Dead',
-    description: 'Chapter 4 runs to floor 100; CODA adds more floors (Warren waits on 115).',
+    description:
+      'Chapter 4 runs to floor 100; CODA Episode II opens floors 101 to 115 (Warren waits on 115).',
     tasks: [rudlumTask, ...potdTasks],
   },
   {
