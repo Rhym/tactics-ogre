@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority'
 import { CheckIcon, CircleDashedIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { RichText } from '@/components/RichText'
 import { RouteBadge } from '@/components/RouteBadge'
 import { SectionBar } from '@/components/SectionBar'
 import { TaskItem } from '@/components/TaskItem'
@@ -207,7 +208,11 @@ function UnitSheet({ unit, onClose }: { unit: Unit | null; onClose: () => void }
             </SheetHeader>
             <div className="space-y-4 p-4">
               <p className="text-pretty">{unit.summary}</p>
-              {unit.note && <p className="text-sm text-ink-muted">{unit.note}</p>}
+              {unit.note && (
+                <p className="text-sm text-ink-muted">
+                  <RichText text={unit.note} />
+                </p>
+              )}
               {unit.requires && (
                 <p className="text-sm">
                   <span className="font-heading text-[0.6875rem] tracking-wide uppercase">

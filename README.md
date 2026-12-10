@@ -87,7 +87,7 @@ It's a static site: build command `npm run build`, output folder `dist`.
 
 Both hosts read `public/_headers` (long-lived caching for hashed assets, no-cache for `sw.js` and `index.html`).
 
-When you deploy a new version, the installed app shows a "new version available" toast with a Reload button.
+When you deploy a new version, the installed app downloads it in the background and switches to it the next time it is opened after being fully closed.
 
 ## Credits
 

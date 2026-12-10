@@ -206,6 +206,7 @@ export const units: Unit[] = [
     chapter: 4,
     routes: ['chaos'],
     summary: 'Chaos Frame ≥ 50 Galgastani. Revive her at Golyat; "You will not be judged by me".',
+    note: 'Under 50? The [Death March](/side-quests#death-march) side quest shows how to raise it.',
   },
   {
     id: 'sherri',

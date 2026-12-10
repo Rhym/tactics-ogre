@@ -8,6 +8,14 @@ export function scrollAppToTop() {
   if (scroller) scroller.scrollTop = 0
 }
 
+/**
+ * A ref callback that brings its element into view as it mounts: where a link into a page lands.
+ * Keep passing this same function, as a new one each render would scroll again every time.
+ */
+export function scrollIntoViewOnMount(el: HTMLElement | null) {
+  el?.scrollIntoView({ block: 'start' })
+}
+
 /** DOM id for a task row, used for "Jump to it" scrolling. */
 export function taskDomId(taskId: string) {
   return `task-${taskId}`

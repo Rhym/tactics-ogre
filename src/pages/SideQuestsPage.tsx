@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority'
 import { CheckIcon } from 'lucide-react'
+import { useLocation } from 'react-router'
 import { Sprite } from '@/components/Sprite'
 import { TaskItem } from '@/components/TaskItem'
 import {
@@ -11,6 +12,7 @@ import {
 import { Checkbox } from '@/components/ui/checkbox'
 import { Progress } from '@/components/ui/progress'
 import { orbs, sideQuestGroups } from '@/data'
+import { scrollIntoViewOnMount } from '@/lib/dom'
 import { percent } from '@/lib/progress'
 import { countChecked, useProgress } from '@/store/progress'
 
@@ -26,14 +28,21 @@ const orbDragonVariants = cva('transition-[filter] duration-200', {
 
 export function SideQuestsPage() {
   const checked = useProgress((s) => s.checked)
+  // A link from the route names its group in the hash: that group starts open and in view.
+  const linked = useLocation().hash.slice(1)
 
   return (
-    <Accordion type="multiple" className="gap-3">
+    <Accordion type="multiple" defaultValue={linked ? [linked] : undefined} className="gap-3">
       {sideQuestGroups.map((group) => {
         const ids = group.tasks.map((t) => t.id)
         const done = countChecked(checked, ids)
         return (
-          <AccordionItem key={group.id} value={group.id} className="stone-card overflow-hidden">
+          <AccordionItem
+            key={group.id}
+            value={group.id}
+            ref={group.id === linked ? scrollIntoViewOnMount : undefined}
+            className="stone-card scroll-mt-3 overflow-hidden md:scroll-mt-32"
+          >
             <AccordionTrigger className="items-center gap-3 rounded-none px-3 py-3 hover:no-underline **:data-[slot=accordion-trigger-icon]:text-ink-muted sm:px-4">
               <span className="min-w-0 flex-1">
                 <span className="text-emboss block font-heading text-sm leading-tight text-ink uppercase sm:text-base">

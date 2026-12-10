@@ -520,13 +520,6 @@ export const steps: Step[] = [
             kind: 'world',
             text: 'Use **World** to jump to the end of **Chapter 2 (Chaos)** and take the **Chaos** branch this time.',
           },
-          {
-            id: 'chaos-frame',
-            kind: 'goal',
-            prereq: 'Cressida needs at least 50 Galgastani Chaos Frame.',
-            text: 'Raise your **Galgastani Chaos Frame** to **50+** before Chapter 4.',
-            tip: 'Chaos Frame is hard to explain. Look up the fan term **“Death March”** for how to raise it.',
-          },
         ],
       },
       {
@@ -574,6 +567,13 @@ export const steps: Step[] = [
             route: 'chaos',
             text: 'Then head to **Qadriga Fortress**, defeat **Dievold** and win the battle.',
             art: { text: ['person-dievold'] },
+          },
+          {
+            id: 'chaos-frame',
+            kind: 'goal',
+            route: 'chaos',
+            text: 'Check your **Galgastani Chaos Frame** in the **Warren Report**. Cressida needs **50+** when you win at **Golyat**.',
+            tip: 'Under 50? Run the [Death March](/side-quests#death-march) side quest until it gets there.',
           },
           {
             id: 'cressida',

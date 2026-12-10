@@ -165,6 +165,27 @@ export const templeRewardTask: Task = {
   text: 'Clearing the sixth temple gives **3 Oracle’s Marks** (the Shaman classmark, for Cerya, Cistina, Deneb, Iuria, Olivya and Sherri). Repeat runs can drop more.',
 }
 
+// ── Death March ────────────────────────────────────────────
+// The fan-named grind for Cressida's Chaos Frame. The route's `chaos-frame` milestone links here.
+export const deathMarchTasks: Task[] = [
+  {
+    id: 'death-march-squad',
+    kind: 'collect',
+    text: 'Hire **11 Galgastani** recruits at a shop, all **Clerics**, and **remove all their equipment**.',
+  },
+  {
+    id: 'death-march-setup',
+    kind: 'battle',
+    text: 'Start a **Training** battle at **Almorica Castle**, which fits 12 units: the 11 clerics plus **one high-level unit**. Set the clerics’ AI to **Fierce Attacker** and keep the strong unit on manual.',
+  },
+  {
+    id: 'death-march-run',
+    kind: 'battle',
+    text: 'Turn on **double speed**. Pass your manual unit’s turn whenever it comes up, then **escape** once every cleric is down. Repeat until the number reads **50+**.',
+    tip: 'Each knockout is worth about 0.1 to 0.2, so a full run is 1 to 2 points.',
+  },
+]
+
 // ── Class marks ────────────────────────────────────────────
 export const lordMarksTask: Task = {
   id: 'lord-marks',
@@ -207,6 +228,13 @@ export const sideQuestGroups: SideQuestGroup[] = [
     description:
       'Chapter 4 runs to floor 100; CODA Episode II opens floors 101 to 115 (Warren waits on 115).',
     tasks: [rudlumTask, ...potdTasks],
+  },
+  {
+    id: 'death-march',
+    title: 'Death March',
+    description:
+      'Raises Galgastani Chaos Frame for Cressida: every knockout of one of your own Galgastani nudges it up. Run it on Chaos in Chapter 4 after Qadriga Fortress, right before Golyat, because killing Galgastani pulls it back down.',
+    tasks: deathMarchTasks,
   },
   {
     id: 'marks',

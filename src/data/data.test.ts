@@ -79,6 +79,20 @@ describe('route', () => {
     expect(new Set(sectionIds).size).toBe(sectionIds.length)
   })
 
+  it('links only to side-quest groups that exist', () => {
+    const groupIds = new Set(sideQuestGroups.map((g) => g.id))
+    const prose = [
+      ...allTaskRefs().flatMap((t) => [t.text, t.tip ?? '']),
+      ...units.map((u) => u.note ?? ''),
+    ]
+    const targets = prose.flatMap((p) => [...p.matchAll(/\]\(([^)]*)\)/g)].map((m) => m[1]))
+    expect(targets).toContain('/side-quests#death-march')
+    for (const target of targets) {
+      expect(target.startsWith('/side-quests#'), target).toBe(true)
+      expect(groupIds.has(target.slice('/side-quests#'.length)), target).toBe(true)
+    }
+  })
+
   it('has every side-quest task resolvable by id', () => {
     for (const g of sideQuestGroups) for (const t of g.tasks) expect(tasksById[t.id]).toBe(t)
   })

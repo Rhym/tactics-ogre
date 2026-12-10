@@ -14,7 +14,7 @@ export interface Unit {
   requires?: string[]
   /** Short one-liner for roster cards. */
   summary: string
-  /** Extra caveats (e.g. "Only if Donnalto dies"). */
+  /** Extra caveats (e.g. "Only if Donnalto dies"). Supports the same markup as task text. */
   note?: string
   /** A named generic: shown on route tasks, but left off the roster and the unit count. */
   generic?: boolean
@@ -31,8 +31,9 @@ export type TaskKind =
   | 'collect' // items / side-quest objectives
 
 /**
- * A single checkable thing. `text` supports light markup:
- * `**bold**` for places & names, `_italic_` for asides.
+ * A single checkable thing. `text` and `tip` support light markup:
+ * `**bold**` for places & names, `_italic_` for asides, `[label](/side-quests#group-id)` to link
+ * to a side-quest group.
  */
 export interface Task {
   id: string

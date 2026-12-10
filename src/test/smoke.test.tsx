@@ -77,6 +77,17 @@ it('shows each orb with its dragon', () => {
   expect(card.querySelector('img[src*="dragon-red"]')).toBeInTheDocument()
 })
 
+it('links the Chaos Frame note to the Death March side quest', () => {
+  renderAt('/')
+  fireEvent.click(screen.getByRole('button', { name: /step 4/i }))
+  const link = screen.getByRole('link', { name: 'Death March' })
+  expect(link).toHaveAttribute('href', '/side-quests#death-march')
+  fireEvent.click(link)
+  // Only the linked group is open: its tasks are on screen, the orb grid is not.
+  expect(screen.getByText('remove all their equipment')).toBeInTheDocument()
+  expect(screen.queryByText('Inferno Orb')).not.toBeInTheDocument()
+})
+
 it.each(['/', '/roster', '/side-quests', '/credits'])('lets no image on %s be dragged', (path) => {
   renderAt(path)
   const images = [...document.querySelectorAll('img')]

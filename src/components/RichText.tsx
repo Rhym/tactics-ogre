@@ -1,9 +1,13 @@
 import { Fragment, type ReactNode } from 'react'
+import { Link } from 'react-router'
 
-/** Renders the data files' light markup: `**bold**` and `_italic_`. */
+/**
+ * Renders the data files' light markup: `**bold**`, `_italic_` and `[label](/path)` for a link
+ * to another page of the app.
+ */
 export function RichText({ text }: { text: string }) {
   const out: ReactNode[] = []
-  const re = /\*\*(.+?)\*\*|(?<![\w’'])_(.+?)_(?![\w])/g
+  const re = /\*\*(.+?)\*\*|(?<![\w’'])_(.+?)_(?![\w])|\[([^\]]+)\]\((\/[^)\s]*)\)/g
   let last = 0
   let i = 0
   for (const m of text.matchAll(re)) {
@@ -14,8 +18,19 @@ export function RichText({ text }: { text: string }) {
           {m[1]}
         </strong>,
       )
-    } else {
+    } else if (m[2] !== undefined) {
       out.push(<em key={i++}>{m[2]}</em>)
+    } else {
+      // `hover:text-current!`: accordion content recolours its links on hover, for pale stone.
+      out.push(
+        <Link
+          key={i++}
+          to={m[4]}
+          className="font-semibold underline underline-offset-3 hover:text-current! hover:decoration-2"
+        >
+          {m[3]}
+        </Link>,
+      )
     }
     last = m.index + m[0].length
   }
