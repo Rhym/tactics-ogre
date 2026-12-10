@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority'
 import { CheckIcon } from 'lucide-react'
+import { Sprite } from '@/components/Sprite'
 import { TaskItem } from '@/components/TaskItem'
 import {
   Accordion,
@@ -17,6 +18,11 @@ const orbCardVariants = cva(
   'stone-card flex h-full cursor-pointer items-start gap-3 p-3 transition-colors duration-150 hover:bg-stone-card-hi',
   { variants: { done: { true: 'bg-stone-sunk/70' } } },
 )
+
+/** An unlocked orb's dragon goes grey, like a recruited unit's portrait. */
+const orbDragonVariants = cva('transition-[filter] duration-200', {
+  variants: { done: { true: 'grayscale' } },
+})
 
 export function SideQuestsPage() {
   const checked = useProgress((s) => s.checked)
@@ -77,6 +83,7 @@ function OrbGrid() {
         return (
           <li key={o.id}>
             <label htmlFor={id} className={orbCardVariants({ done })}>
+              <Sprite name={`dragon-${o.dragon}`} className={orbDragonVariants({ done })} />
               <span className="min-w-0 flex-1">
                 <span className="text-emboss block font-heading text-xs text-ink uppercase">
                   {o.orb}

@@ -3,6 +3,7 @@ import { ArrowDownIcon, CheckCircle2Icon } from 'lucide-react'
 import { useState } from 'react'
 import { alignmentNames, RouteEmblem, type Alignment } from '@/components/RouteEmblem'
 import { SectionBar } from '@/components/SectionBar'
+import { DragonLineup } from '@/components/Sprite'
 import { TaskItem } from '@/components/TaskItem'
 import { taskDomId } from '@/lib/dom'
 import {
@@ -13,7 +14,7 @@ import {
 } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
-import { steps, type Step } from '@/data'
+import { steps, type Section, type Step } from '@/data'
 import { artUrl } from '@/lib/art'
 import { currentStepId, nextTask, percent, stepProgress } from '@/lib/progress'
 import { countChecked, useProgress } from '@/store/progress'
@@ -98,9 +99,7 @@ export function RoutePage() {
                       >
                         {section.title}
                       </SectionBar>
-                      {section.intro && (
-                        <p className="px-1 text-sm text-pretty text-ink-muted">{section.intro}</p>
-                      )}
+                      {section.intro && <SectionIntro section={section} />}
                       <ul className="space-y-2">
                         {section.tasks.map((task) => (
                           <TaskItem key={task.id} task={task} />
@@ -114,6 +113,23 @@ export function RoutePage() {
           )
         })}
       </Accordion>
+    </div>
+  )
+}
+
+/**
+ * A section's opening remark. One that comes with the dragon line-up is a note in its own
+ * right, so it gets the guide's banner: the sprites read better on it than on pale stone.
+ */
+function SectionIntro({ section }: { section: Section }) {
+  if (section.art !== 'dragons') {
+    return <p className="px-1 text-sm text-pretty text-ink-muted">{section.intro}</p>
+  }
+  // `mb-0!`: the accordion gives every paragraph but the last a bottom margin, meant for prose.
+  return (
+    <div className="banner-card flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:gap-4 sm:px-4">
+      <p className="mb-0! text-sm text-pretty sm:flex-1">{section.intro}</p>
+      <DragonLineup />
     </div>
   )
 }
@@ -175,6 +191,7 @@ function NextUp({ title, onJump }: { title: string | null; onJump: () => void })
 function MapBackdrop() {
   return (
     <img
+      draggable={false}
       src={artUrl('map-banner')}
       alt=""
       aria-hidden

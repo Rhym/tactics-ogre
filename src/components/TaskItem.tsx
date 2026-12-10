@@ -20,6 +20,7 @@ import { taskDomId } from '@/lib/dom'
 import { useIsChecked, useProgress } from '@/store/progress'
 import { RichText } from './RichText'
 import { RouteBadge } from './RouteBadge'
+import { Sprites } from './Sprite'
 import { UnitPortrait } from './UnitPortrait'
 
 const kindMeta: Record<TaskKind, { icon: LucideIcon; label: string }> = {
@@ -75,8 +76,12 @@ const noteCardVariants = cva('relative flex gap-3 p-3 transition-colors duration
 })
 
 // The pieces of a task body only care whether they sit on pale stone or on a dark card.
-const prereqVariants = cva('flex items-start gap-1.5 text-sm', {
-  variants: { surface: { stone: 'text-ink', dark: 'text-banner-ink' } },
+// A line led by sprites centres on them; one led by an icon hangs from its first line.
+const prereqVariants = cva('flex text-sm', {
+  variants: {
+    surface: { stone: 'text-ink', dark: 'text-banner-ink' },
+    figures: { true: 'items-center gap-2', false: 'items-start gap-1.5' },
+  },
 })
 
 const sayVariants = cva('w-fit max-w-full rounded-md px-2.5 py-1 text-sm italic', {
@@ -251,11 +256,21 @@ function NoteCard({ task, checked, checkbox, labelFor }: CardProps) {
 function TaskBody({ task, textId, tone }: { task: Task; textId: string; tone: Tone }) {
   const onStone = tone === 'stone'
   const surface = onStone ? 'stone' : 'dark'
+  const { art } = task
+  const text = (
+    <p id={textId} className="min-w-0 flex-1 text-pretty">
+      <RichText text={task.text} />
+    </p>
+  )
   return (
     <div className="space-y-2 text-[0.9375rem] leading-snug">
       {task.prereq && (
-        <p className={prereqVariants({ surface })}>
-          <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
+        <p className={prereqVariants({ surface, figures: !!art?.prereq })}>
+          {art?.prereq ? (
+            <Sprites names={art.prereq} />
+          ) : (
+            <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
+          )}
           <span>
             <span className="font-heading text-[0.6875rem] tracking-wide uppercase">
               Prerequisites:
@@ -272,9 +287,14 @@ function TaskBody({ task, textId, tone }: { task: Task; textId: string; tone: To
         </p>
       )}
 
-      <p id={textId} className="text-pretty">
-        <RichText text={task.text} />
-      </p>
+      {art?.text ? (
+        <div className="flex items-center gap-2">
+          <Sprites names={art.text} />
+          {text}
+        </div>
+      ) : (
+        text
+      )}
 
       {task.say && task.say.length > 0 && (
         <ul className="flex flex-col gap-1.5" aria-label="Answer with">
@@ -288,6 +308,7 @@ function TaskBody({ task, textId, tone }: { task: Task; textId: string; tone: To
 
       {task.mustSurvive && (
         <p className={surviveVariants({ surface })}>
+          {art?.survive && <Sprites names={art.survive} className="mr-0.5" />}
           <TriangleAlertIcon className={surviveIconVariants({ surface })} aria-hidden />
           {task.mustSurvive === true ? 'Must survive battle.' : task.mustSurvive}
         </p>
@@ -296,10 +317,12 @@ function TaskBody({ task, textId, tone }: { task: Task; textId: string; tone: To
       {task.tip && (
         <div className={tipVariants({ surface })}>
           <LightbulbIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-          <p>
+          {/* `mb-0!`: a sprite after it would otherwise earn it the accordion's prose margin. */}
+          <p className="mb-0! min-w-0 flex-1">
             <span className="mr-1 font-heading text-[0.6875rem] tracking-wide uppercase">Tip!</span>
             <RichText text={task.tip} />
           </p>
+          {art?.tip && <Sprites names={art.tip} className="self-center" />}
         </div>
       )}
 

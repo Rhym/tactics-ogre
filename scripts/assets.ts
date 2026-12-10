@@ -8,6 +8,8 @@
  *
  * Sheets live in docs/reference/sprites/ (from The Spriters Resource). Every crop below is a
  * hand-measured rectangle; the title and world-map sheets sit on chroma green, which is keyed out.
+ * The dragons come from the SNES monsters sheet, which sits on a flat blue instead. The people
+ * come from the PSP character sheets (one per person, named after them), on a flat green.
  *
  * Formats: AVIF for the painted art (logo, map, mottle), where it's about a third smaller than
  * WebP at the same quality. The emblems and stone tiles stay lossless WebP: they need exact
@@ -47,6 +49,139 @@ async function pixelIcon(src: string, rect: Rect, name: string, scale = 2) {
     .resize(rect.width * scale, rect.height * scale, { kernel: 'nearest' })
     .webp({ lossless: true })
     .toFile(path.join(OUT, `${name}.webp`))
+}
+
+/**
+ * Dragons for the Chapter 3 row and the tips, from the SNES monsters sheet: 32px cells on a flat
+ * blue background. Each is the first frame of its column (given by its left edge), which faces
+ * the same way as the dragons in Mori's guide. They're listed in the guide's order.
+ *
+ * The sheet has no red or gold dragon, so those two are the green one with its three body
+ * colours swapped. The replacement ramps were read off the guide's own red and gold dragons
+ * (recruitment-guide-mori.jpeg, x 1227-1268 and x 1035-1076, y 1532-1581) and rounded to clean
+ * values, since a JPEG is too soft to copy colour for colour.
+ */
+const MONSTER_CELL = 32
+const MONSTER_TOP = 2
+const MONSTER_BG = 0x6382bf
+const GREEN_RAMP = [0x386840, 0x48a860, 0xa0e868]
+const dragonSprites: Record<string, { left: number; ramp?: number[] }> = {
+  gold: { left: 5, ramp: [0x685820, 0xb8a848, 0xd8c878] },
+  green: { left: 5 },
+  purple: { left: 177 },
+  blue: { left: 46 },
+  red: { left: 5, ramp: [0x702828, 0xc04858, 0xf08090] },
+  pale: { left: 87 },
+  white: { left: 131 },
+  grey: { left: 222 },
+  hydra: { left: 395 },
+}
+
+async function dragons() {
+  const size = MONSTER_CELL
+  for (const [name, { left, ramp }] of Object.entries(dragonSprites)) {
+    const cell = await sharp(path.join(SPRITES, 'monsters.png'))
+      .extract({ left, top: MONSTER_TOP, width: size, height: size })
+      .removeAlpha()
+      .raw()
+      .toBuffer()
+
+    // Key out the background and recolour, noting where the sprite sits in its cell.
+    const sprite = Buffer.alloc(size * size * 4)
+    let [minX, maxX, maxY] = [size, -1, -1]
+    for (let i = 0; i < size * size; i++) {
+      let rgb = (cell[i * 3] << 16) | (cell[i * 3 + 1] << 8) | cell[i * 3 + 2]
+      if (rgb === MONSTER_BG) continue
+      const tone = ramp ? GREEN_RAMP.indexOf(rgb) : -1
+      if (ramp && tone >= 0) rgb = ramp[tone]
+      sprite.writeUInt32BE(((rgb << 8) | 0xff) >>> 0, i * 4)
+      const [x, y] = [i % size, Math.floor(i / size)]
+      minX = Math.min(minX, x)
+      maxX = Math.max(maxX, x)
+      maxY = Math.max(maxY, y)
+    }
+
+    // Centre it and stand it on the bottom edge, so a row of them shares one baseline.
+    const dx = Math.floor((size - (maxX - minX + 1)) / 2) - minX
+    const dy = size - 1 - maxY
+    const out = Buffer.alloc(size * size * 4)
+    for (let y = 0; y <= maxY; y++) {
+      for (let x = minX; x <= maxX; x++) {
+        sprite.copy(out, ((y + dy) * size + x + dx) * 4, (y * size + x) * 4, (y * size + x + 1) * 4)
+      }
+    }
+    // Written at native size: the page shows one sprite pixel per CSS pixel with pixelated
+    // rendering, so every sprite pixel lands on a whole number of device pixels.
+    await sharp(out, { raw: { width: size, height: size, channels: 4 } })
+      .webp({ lossless: true })
+      .toFile(path.join(OUT, `dragon-${name}.webp`))
+  }
+}
+
+/**
+ * The people the guide marks with a little battle sprite, from the PSP character sheets: each
+ * sheet is one person's frames on flat green, with their portraits down the right-hand side.
+ * The first frame of the top row is the front-facing stand the guide uses. The frames aren't on
+ * a fixed grid, but in every sheet the top row's feet sit on y = 39, so the frame is the first
+ * run of non-green columns above that line.
+ *
+ * Like the dragons, each one is centred and stood on the bottom edge of a shared cell, so a row
+ * of them shares one baseline. The tallest (Diego, Jeunan) is 29px and the widest 16px.
+ */
+const PEOPLE = [
+  'canopus',
+  'catiua',
+  'denam',
+  'diego',
+  'dievold',
+  'gildas',
+  'hobyrim',
+  'jeunan',
+  'mirdyn',
+  'oelias',
+]
+const PERSON_CELL = { width: 16, height: 30 }
+const PERSON_FEET = 39
+const PERSON_BG = 0x009e00
+
+async function people() {
+  for (const name of PEOPLE) {
+    const { data, info } = await sharp(path.join(SPRITES, `${name}.png`))
+      .extract({ left: 0, top: 0, width: 160, height: PERSON_FEET + 1 })
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    const rgb = (x: number, y: number) => {
+      const i = (y * info.width + x) * 3
+      return (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]
+    }
+    const columnHasInk = (x: number) => {
+      for (let y = 0; y < info.height; y++) if (rgb(x, y) !== PERSON_BG) return true
+      return false
+    }
+    let x0 = 0
+    while (x0 < info.width && !columnHasInk(x0)) x0++
+    let x1 = x0
+    while (x1 + 1 < info.width && columnHasInk(x1 + 1)) x1++
+    const width = x1 - x0 + 1
+    if (x0 >= info.width || width > PERSON_CELL.width) {
+      throw new Error(`${name}.png: no first frame that fits the cell (found x ${x0} to ${x1})`)
+    }
+
+    const dx = Math.floor((PERSON_CELL.width - width) / 2) - x0
+    const dy = PERSON_CELL.height - info.height
+    const out = Buffer.alloc(PERSON_CELL.width * PERSON_CELL.height * 4)
+    for (let y = Math.max(0, -dy); y < info.height; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const colour = rgb(x, y)
+        if (colour === PERSON_BG) continue
+        out.writeUInt32BE(((colour << 8) | 0xff) >>> 0, ((y + dy) * PERSON_CELL.width + x + dx) * 4)
+      }
+    }
+    await sharp(out, { raw: { ...PERSON_CELL, channels: 4 } })
+      .webp({ lossless: true })
+      .toFile(path.join(OUT, `person-${name}.webp`))
+  }
 }
 
 /**
@@ -303,6 +438,8 @@ async function main() {
   mkdirSync(OUT, { recursive: true })
 
   for (const [name, rect] of Object.entries(emblems)) await pixelIcon(hud, rect, `emblem-${name}`)
+  await dragons()
+  await people()
 
   await stoneTextures()
   await mottle()

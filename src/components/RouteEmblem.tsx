@@ -22,6 +22,7 @@ export function RouteEmblem({
 }) {
   return (
     <img
+      draggable={false}
       src={artUrl(`emblem-${route}`)}
       alt={label ?? ''}
       aria-hidden={label ? undefined : true}

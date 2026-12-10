@@ -45,6 +45,7 @@ export function UnitPortrait({
         </span>
       ) : (
         <img
+          draggable={false}
           src={src}
           alt=""
           width={164}

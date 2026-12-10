@@ -62,6 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
           <h1 className="min-w-0 flex-1">
             <img
+              draggable={false}
               src={artUrl('logo')}
               alt="Tactics Ogre"
               width={455}

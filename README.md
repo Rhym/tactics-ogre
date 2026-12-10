@@ -70,6 +70,8 @@ Every mode bakes the portrait's soft drop shadow into the file.
 - the gold wordmark (title screen, with the chroma green keyed out),
 - the Valeria world map (Next Up banner), with its tint and fade baked into `map-banner.avif`,
 - the L / N / C alignment emblems (HUD sheet),
+- the nine dragons (`dragon-*.webp`) for the Chapter 3 line-up, the tip boxes and the orb cards, from `monsters.png`. That one is the SNES monsters sheet (ripped by Bimps), which has no red or gold dragon, so those two are the green dragon with its body colours swapped for ramps read off the dragons in Mori's guide,
+- the people the guide marks with a little battle sprite (`person-*.webp`): the first standing frame of each PSP character sheet (`canopus.png`, `jeunan.png` and so on, one sheet per person). To add someone, drop their sheet in `docs/reference/sprites/`, add the name to `PEOPLE` in the script and to `PersonName` in `src/data/types.ts`, then point a task's `art` at `person-<name>`,
 - the stone texture tile, baked into two alpha overlays (`stone-light.webp` for the page and cards, `stone-dark.webp` for slate) that reproduce a soft-light blend over the theme colours,
 - the page mottle (`mottle.avif`), generated as tileable noise,
 - the app icon `public/icon.svg`: Iuria mid-jump from her battle sprites (`iuria.png`), drawn as vector pixels. After changing it, run `npx pwa-assets-generator` to rebuild the favicon and touch/PWA icons.

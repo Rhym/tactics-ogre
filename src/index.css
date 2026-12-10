@@ -181,10 +181,30 @@
       overflow: hidden;
     }
   }
+  /*
+   * Desktop: the stone texture is painted on <body>, not the canvas (index.html gives <html> its
+   * own flat colour), so a short page must still be as tall as the window or the texture stops
+   * where the content does.
+   */
+  @media (width >= 48rem) {
+    body {
+      min-height: 100dvh;
+    }
+  }
   h1,
   h2,
   h3 {
     text-wrap: balance;
+  }
+  /*
+   * Art is decoration, not content: it can't be selected, dragged off the page or (on iOS)
+   * long-pressed for the save-image sheet. Firefox ignores -webkit-user-drag, so every <img>
+   * also carries draggable="false".
+   */
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
   }
   button:not(:disabled),
   [role='button']:not(:disabled) {
@@ -216,7 +236,7 @@
 
   /* Darker translucent note band with white text ("Keep Cistina alive…") */
   .banner-card {
-    @apply rounded-lg border border-stone-line/60 bg-banner text-banner-ink;
+    @apply rounded-lg border border-slate/50 bg-banner text-banner-ink;
     box-shadow:
       inset 0 1px 0 oklch(1 0 0 / 0.14),
       0 1px 2px oklch(0.2 0.01 50 / 0.18);
@@ -229,7 +249,7 @@
 
   /* Black pill like "LAW ROUTE ONLY" */
   .route-pill {
-    @apply inline-flex items-center gap-1 rounded-sm bg-slate px-1.5 py-0.5 font-heading text-[0.625rem] leading-none tracking-wide text-slate-ink uppercase;
+    @apply inline-flex items-center gap-1 rounded-sm bg-slate px-1.5 py-1 font-heading text-[0.625rem] leading-none tracking-wide text-slate-ink uppercase;
   }
 }
 

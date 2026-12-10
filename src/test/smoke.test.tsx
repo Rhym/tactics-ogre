@@ -52,6 +52,38 @@ it('strikes out a recruited unit and greys their portrait', () => {
   expect(portrait).toHaveClass('grayscale')
 })
 
+it('lines up the nine dragons in the Chapter 3 Law intro', () => {
+  renderAt('/')
+  const section = screen.getByRole('region', { name: 'Chapter 3 · Law' })
+  expect(section.querySelectorAll('img[src*="dragon-"]')).toHaveLength(9)
+})
+
+it('puts a sprite on the Hydra tip', () => {
+  renderAt('/')
+  const tip = screen.getByText(/shows up in this Port Omish battle/).closest('div')!
+  expect(tip.querySelector('img[src*="dragon-hydra"]')).toBeInTheDocument()
+})
+
+it('stands Hobyrim beside the prerequisite that names him', () => {
+  renderAt('/')
+  const prereq = screen.getByText('Hobyrim must have at least 50 Loyalty.', { exact: false })
+  expect(prereq.closest('p')!.querySelector('img[src*="person-hobyrim"]')).toBeInTheDocument()
+})
+
+it('shows each orb with its dragon', () => {
+  renderAt('/side-quests')
+  fireEvent.click(screen.getByRole('button', { name: /orbs for deneb/i }))
+  const card = screen.getByText('Inferno Orb').closest('label')!
+  expect(card.querySelector('img[src*="dragon-red"]')).toBeInTheDocument()
+})
+
+it.each(['/', '/roster', '/side-quests', '/credits'])('lets no image on %s be dragged', (path) => {
+  renderAt(path)
+  const images = [...document.querySelectorAll('img')]
+  expect(images.length).toBeGreaterThan(0)
+  for (const img of images) expect(img).toHaveAttribute('draggable', 'false')
+})
+
 it('renders the roster and side quests', () => {
   renderAt('/roster')
   expect(screen.getByRole('button', { name: /ozma/i })).toBeInTheDocument()

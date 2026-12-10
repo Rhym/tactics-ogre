@@ -8,6 +8,7 @@ import {
   unitsById,
   type Task,
 } from '@/data'
+import { artUrl } from '@/lib/art'
 
 function allTaskRefs(): Task[] {
   return [
@@ -93,5 +94,16 @@ describe('portraits', () => {
     const files = Object.keys(import.meta.glob('/src/assets/portraits/*.avif'))
     const missing = units.filter((u) => !files.includes(`/src/assets/portraits/${u.id}.avif`))
     expect(missing.map((u) => u.id)).toEqual([])
+  })
+})
+
+describe('sprites', () => {
+  it('all have a file in src/assets/art', () => {
+    const named = [
+      ...allTaskRefs().flatMap((t) => Object.values(t.art ?? {}).flat()),
+      ...orbs.map((o) => `dragon-${o.dragon}` as const),
+    ]
+    expect(named.length).toBeGreaterThan(0)
+    for (const name of named) expect(artUrl(name), name).toBeTruthy()
   })
 })

@@ -48,7 +48,7 @@ const groups: { title: string; sources: Source[] }[] = [
       {
         name: 'The Spriters Resource',
         detail:
-          'Portraits, logo, map and icons come from the Tactics Ogre: Let Us Cling Together (PSP) sheets ripped and shared there.',
+          'Portraits, logo, map and icons come from the Tactics Ogre: Let Us Cling Together (PSP) sheets ripped and shared there, as do the little battle sprites of people. The dragons are from the SNES monsters sheet ripped by Bimps.',
         url: 'https://www.spriters-resource.com/',
       },
     ],

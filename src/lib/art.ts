@@ -1,15 +1,20 @@
+import type { SpriteName } from '@/data/types'
+
 /*
  * Art and portraits are imported instead of being served from public/, so the build gives each
  * file a hashed name. The host can then cache them forever, and the service worker's install
  * reuses the copies the page already downloaded instead of fetching them a second time.
- * (The emblems are a few hundred bytes each, so Vite inlines them: no requests at all.)
+ * (The emblems and sprites are a few hundred bytes each, so Vite inlines them: no requests at all.)
  */
 const art = byName(
-  import.meta.glob<string>('../assets/art/{logo.avif,map-banner.avif,emblem-*.webp}', {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  }),
+  import.meta.glob<string>(
+    '../assets/art/{logo.avif,map-banner.avif,emblem-*.webp,dragon-*.webp,person-*.webp}',
+    {
+      eager: true,
+      query: '?url',
+      import: 'default',
+    },
+  ),
 )
 const portraits = byName(
   import.meta.glob<string>('../assets/portraits/*.avif', {
@@ -26,7 +31,7 @@ function byName(files: Record<string, string>): Record<string, string | undefine
   )
 }
 
-type ArtName = 'logo' | 'map-banner' | `emblem-${'law' | 'neutral' | 'chaos'}`
+type ArtName = 'logo' | 'map-banner' | `emblem-${'law' | 'neutral' | 'chaos'}` | SpriteName
 
 /** URL of a flavour image in src/assets/art (see scripts/assets.ts). */
 export function artUrl(name: ArtName) {

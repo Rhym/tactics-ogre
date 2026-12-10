@@ -112,6 +112,7 @@ export const steps: Step[] = [
         route: 'law',
         intro:
           'Good time to start taming monsters for Deneb’s 9 orbs: a dragon or a substitute for each (see Side quests).',
+        art: 'dragons',
         tasks: [
           {
             id: 'jeunan',
@@ -125,7 +126,9 @@ export const steps: Step[] = [
             id: 'law-ch3-coritanae',
             kind: 'report',
             report: 'Lord of Coritanae Missing',
-            text: 'After recruiting Jeunan, read this for a battle at **Bahanna**. Jeunan **must** be in the party. Get **Roberval** to ⅔ HP but do **not** kill him. Wait for Jeunan to say the line below, then finish the battle.',
+            prereq: 'Jeunan must be in the party.',
+            text: 'After recruiting Jeunan, read this for a battle at **Bahanna**. Get **Roberval** to ⅔ HP but do **not** kill him. Wait for Jeunan to say the line below, then finish the battle.',
+            art: { prereq: ['person-jeunan'] },
             say: ['I am sure by now that his father joins him.'],
           },
           {
@@ -184,6 +187,7 @@ export const steps: Step[] = [
             unitIds: ['azelstan'],
             text: 'Go to **Port Omish** and win the battle _before_ continuing the story at **Mount Hedon**. **Diego** (Azelstan in disguise) is a guest.',
             mustSurvive: 'Diego must survive. If he dies, Azelstan is lost.',
+            art: { survive: ['person-diego'] },
             missable: true,
             tip: 'This is a very hard fight. Go in at max level.',
           },
@@ -193,6 +197,7 @@ export const steps: Step[] = [
             unitIds: ['olivya'],
             text: 'Joins automatically after **Brigantys Castle**.',
             tip: 'Choose the **South Curtain Wall** and go in with _only_ Denam, unequipped, to skip the battles altogether.',
+            art: { tip: ['person-denam'] },
           },
           {
             id: 'xapan-ch4',
@@ -216,6 +221,7 @@ export const steps: Step[] = [
             unitIds: ['ozma'],
             route: 'law',
             prereq: 'Hobyrim must have at least 50 Loyalty.',
+            art: { prereq: ['person-hobyrim'] },
             text: 'After **Hagia Banhamuba**, head to **Krysaro** with **Hobyrim in your party**. Answer the first line, get Ozma to Critical (~10%) and defeat **Volaq** until he Shiftstones. In the following cutscene, answer the second line.',
             say: ['Yes… I am Hobyrim', 'As I owe you for my father.'],
           },
@@ -256,6 +262,7 @@ export const steps: Step[] = [
             say: ['More than enough.'],
             mustSurvive: 'Must survive all battles prior.',
             tip: 'A **Hydra** shows up in this Port Omish battle. Tame it if you still need one for Deneb.',
+            art: { tip: ['dragon-hydra'] },
           },
           {
             id: 'lindl',
@@ -277,7 +284,9 @@ export const steps: Step[] = [
             kind: 'recruit',
             unitIds: ['ocionne', 'agrikora'],
             route: 'law',
-            text: 'After **Phidoch Castle**, head to **Vasque**, then **Lhazan Fortress**. **Put Jeunan in the party.** Denam, Jeunan and Ocionne chat mid-battle. Once Denam says the line below, finish the fight.',
+            prereq: 'Jeunan must be in the party.',
+            text: 'After **Phidoch Castle**, head to **Vasque**, then **Lhazan Fortress**. Denam, Jeunan and Ocionne chat mid-battle. Once Denam says the line below, finish the fight.',
+            art: { prereq: ['person-jeunan'] },
             say: ['But his remorse is sincere'],
             mustSurvive: true,
           },
@@ -307,6 +316,7 @@ export const steps: Step[] = [
             report: 'The Songstress of Omish',
             unitIds: ['iuria'],
             prereq: 'Canopus & Gildas must be recruited.',
+            art: { prereq: ['person-canopus', 'person-gildas'] },
             text: 'Head to **Port Omish** and retreat from the battle. Through Canopus, Gildas and Denam’s dialogue, **always choose the fleeing options**.',
           },
           {
@@ -556,12 +566,14 @@ export const steps: Step[] = [
             report: 'The Balmamusa Dead',
             route: 'chaos',
             text: 'After **Brigantys Castle**, read this. Go to **Balmamusa** and **revive Oelias**. Once she’s up, she Shiftstones out. Win the battle.',
+            art: { text: ['person-oelias'] },
           },
           {
             id: 'chaos-dievold',
             kind: 'battle',
             route: 'chaos',
             text: 'Then head to **Qadriga Fortress**, defeat **Dievold** and win the battle.',
+            art: { text: ['person-dievold'] },
           },
           {
             id: 'cressida',
@@ -654,6 +666,7 @@ export const steps: Step[] = [
             report: 'The King of Brigantys',
             unitIds: ['warren'],
             prereq: 'Princess ending · Canopus, Gildas & Mirdyn must be recruited.',
+            art: { prereq: ['person-canopus', 'person-gildas', 'person-mirdyn'] },
             text: 'Head to **Heim** and watch the cutscene.',
           },
           {
@@ -676,6 +689,7 @@ export const steps: Step[] = [
             report: 'Rising From the Ashes',
             unitIds: ['lancelot'],
             prereq: 'Princess ending · Catiua must be recruited.',
+            art: { prereq: ['person-catiua'] },
             text: 'Read it and head to **Heim**.',
           },
           {

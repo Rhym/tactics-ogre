@@ -8,24 +8,17 @@ import type { Orb, SideQuestGroup, Task } from './types'
 // ── Orbs for Deneb ─────────────────────────────────────────
 // Auctioning one of the listed monsters in Deneb's Emporium adds that orb to her stock.
 // Ids keep the old `dragon-<id>` task ids so saved progress carries over.
+// Each dragon is the colour of its element (air green, earth gold, lightning purple and so on).
 const orbDefs: Omit<Orb, 'taskId'>[] = [
-  {
-    id: 'cloud',
-    orb: 'Gale Orb',
-    monsters: ['Cloud Dragon'],
-  },
-  { id: 'earth', orb: 'Dust Orb', monsters: ['Earth Dragon'] },
-  { id: 'thunder', orb: 'Storm Orb', monsters: ['Thunder Dragon'] },
-  { id: 'flame', orb: 'Inferno Orb', monsters: ['Flame Dragon', 'Cyclops'] },
-  { id: 'frost', orb: 'Black Ice Orb', monsters: ['Frost Dragon'] },
-  { id: 'flood', orb: 'Cataract Orb', monsters: ['Flood Dragon', 'Octopus'] },
-  { id: 'arc', orb: 'Radiant Orb', monsters: ['Arc Dragon'] },
-  {
-    id: 'dark',
-    orb: 'Gloom Orb',
-    monsters: ['Dark Dragon'],
-  },
-  { id: 'hydra', orb: 'Void Orb', monsters: ['Hydra', 'Void Hydra'] },
+  { id: 'cloud', orb: 'Gale Orb', monsters: ['Cloud Dragon'], dragon: 'green' },
+  { id: 'earth', orb: 'Dust Orb', monsters: ['Earth Dragon'], dragon: 'gold' },
+  { id: 'thunder', orb: 'Storm Orb', monsters: ['Thunder Dragon'], dragon: 'purple' },
+  { id: 'flame', orb: 'Inferno Orb', monsters: ['Flame Dragon', 'Cyclops'], dragon: 'red' },
+  { id: 'frost', orb: 'Black Ice Orb', monsters: ['Frost Dragon'], dragon: 'pale' },
+  { id: 'flood', orb: 'Cataract Orb', monsters: ['Flood Dragon', 'Octopus'], dragon: 'blue' },
+  { id: 'arc', orb: 'Radiant Orb', monsters: ['Arc Dragon'], dragon: 'white' },
+  { id: 'dark', orb: 'Gloom Orb', monsters: ['Dark Dragon'], dragon: 'grey' },
+  { id: 'hydra', orb: 'Void Orb', monsters: ['Hydra', 'Void Hydra'], dragon: 'hydra' },
 ]
 
 export const orbs: Orb[] = orbDefs.map((o) => ({ ...o, taskId: `dragon-${o.id}` }))
@@ -56,6 +49,7 @@ export const wicceTasks: Task[] = [
     kind: 'collect',
     text: "Use **Upgrade Relic** in Deneb's shop **3 times**, _before_ buying the orbs. Each upgrade merges two relics with the same name, so 4 copies of one relic covers all three.",
     tip: 'On PotD floor 8, look for an **Undead Flood Dragon** near the entrance (retreat & re-enter until it appears). Kill and Exorcise it for a **Greased Ring** (about a 30% drop; floors 6 to 10 can drop them too). Repeat until you have 4 rings.',
+    art: { tip: ['dragon-blue'] },
     optional: true,
   },
 ]
