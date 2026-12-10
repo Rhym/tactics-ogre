@@ -3,7 +3,8 @@ import type { ReactNode } from 'react'
 import { NavLink } from 'react-router'
 import { Progress } from '@/components/ui/progress'
 import { artUrl } from '@/lib/art'
-import { percent, unitProgress } from '@/lib/progress'
+import { APP_SCROLL_ID } from '@/lib/dom'
+import { coreUnits, percent, unitProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { useProgress } from '@/store/progress'
 import { SettingsMenu } from './SettingsMenu'
@@ -15,12 +16,16 @@ const nav: { to: string; label: string; icon: LucideIcon }[] = [
 ]
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const checked = useProgress((s) => s.checked)
-  const { recruited, total } = unitProgress(checked)
+  // Select the number, not the whole map, so the shell only re-renders when it changes.
+  const recruited = useProgress((s) => unitProgress(s.checked).recruited)
+  const total = coreUnits.length
 
+  // Phones: a fixed-height column where only <main> scrolls. The document itself never
+  // scrolls, so the browser's address bar doesn't collapse and the bottom nav can't move.
+  // Desktop (md+): a normal scrolling page with a sticky header.
   return (
-    <div className="min-h-dvh pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-10">
-      <header className="sticky top-0 z-20 bg-slate bg-(image:--stone-tex) text-slate-ink bg-blend-soft-light shadow-[0_1px_0_oklch(1_0_0/0.06),0_2px_6px_oklch(0_0_0/0.25)]">
+    <div className="flex h-dvh flex-col overflow-hidden md:block md:h-auto md:overflow-visible md:pb-10">
+      <header className="relative z-20 shrink-0 bg-slate bg-(image:--stone-tex-dark) text-slate-ink shadow-[0_1px_0_oklch(1_0_0/0.06),0_2px_6px_oklch(0_0_0/0.25)] md:sticky md:top-0">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
           <h1 className="min-w-0 flex-1">
             <img
@@ -70,11 +75,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-3xl px-3 py-5 sm:px-4">{children}</main>
+      <main id={APP_SCROLL_ID} className="min-h-0 flex-1 overflow-y-auto md:overflow-visible">
+        <div className="mx-auto max-w-3xl px-3 py-5 sm:px-4">{children}</div>
+      </main>
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-3 bg-slate bg-(image:--stone-tex) pb-[env(safe-area-inset-bottom)] text-slate-ink bg-blend-soft-light shadow-[0_-2px_6px_oklch(0_0_0/0.2)] md:hidden"
+        className="relative z-20 grid shrink-0 grid-cols-3 bg-slate bg-(image:--stone-tex-dark) pb-[env(safe-area-inset-bottom)] text-slate-ink shadow-[0_-2px_6px_oklch(0_0_0/0.2)] md:hidden"
       >
         {nav.map(({ to, label, icon: Icon }) => (
           <NavLink

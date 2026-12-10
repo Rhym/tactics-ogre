@@ -15,6 +15,7 @@
 import { existsSync, mkdirSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
+import { tokens } from './color.ts'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const GUIDE = path.join(ROOT, 'docs/reference/recruitment-guide-mori.jpeg')
@@ -209,15 +210,52 @@ function cutOut({ data, width: w, height: h }: RGBA): Buffer {
   return out
 }
 
+/**
+ * The soft shadow each portrait casts on its card, baked into the file so the page doesn't run
+ * a drop-shadow filter per portrait. Sizes are in output pixels (about 2.5 per CSS pixel at the
+ * sizes the app shows portraits), and `room` is kept clear under the art for it to fall into.
+ */
+const SHADOW = { offset: 3, blur: 2, opacity: 0.35, room: 6 }
+
 async function writePortrait(input: sharp.Sharp, id: string, kernel: 'lanczos3' | 'nearest') {
-  await input
-    .trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .resize(OUT_W, OUT_H, {
+  const clear = { r: 0, g: 0, b: 0, alpha: 0 }
+  const art = await input
+    .trim({ background: clear })
+    .resize(OUT_W, OUT_H - SHADOW.room, {
       fit: 'contain',
       position: 'bottom',
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
+      background: clear,
       kernel,
     })
+    .png()
+    .toBuffer()
+  const placed = await sharp(art)
+    .extend({ bottom: SHADOW.room, background: clear })
+    .png()
+    .toBuffer()
+
+  // The art's silhouette in the shadow colour, nudged down, then blurred.
+  const { data } = await sharp(placed).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const [r, g, b] = tokens.shade.map((v) => Math.round(v * 255))
+  const silhouette = Buffer.alloc(OUT_W * OUT_H * 4)
+  for (let y = 0; y < OUT_H; y++) {
+    for (let x = 0; x < OUT_W; x++) {
+      const i = (y * OUT_W + x) * 4
+      const from = y - SHADOW.offset
+      silhouette[i] = r
+      silhouette[i + 1] = g
+      silhouette[i + 2] = b
+      silhouette[i + 3] =
+        from < 0 ? 0 : Math.round(data[(from * OUT_W + x) * 4 + 3] * SHADOW.opacity)
+    }
+  }
+  const shadow = await sharp(silhouette, { raw: { width: OUT_W, height: OUT_H, channels: 4 } })
+    .blur(SHADOW.blur)
+    .png()
+    .toBuffer()
+
+  await sharp(shadow)
+    .composite([{ input: placed }])
     .webp({ quality: 88, alphaQuality: 90, effort: 6 })
     .toFile(path.join(OUT, `${id}.webp`))
 }

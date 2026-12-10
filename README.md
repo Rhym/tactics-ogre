@@ -62,13 +62,18 @@ There are two fallbacks:
 - `npm run portraits -- guide` cuts portraits out of Mori's guide instead. `avatars` already does this for any unit missing from `avatarCells`.
 - `npm run portraits -- import <dir>` takes `<unitId>.png` files from a folder.
 
+Every mode bakes the portrait's soft drop shadow into the file.
+
 **Flavour art** (`npm run assets` → `public/art/`) is cut from the other sheets by measured rectangles in `scripts/assets.ts`:
 
 - the gold wordmark (title screen, with the chroma green keyed out),
-- the Valeria world map (Next Up banner),
+- the Valeria world map (Next Up banner), with its tint and fade baked into `map-banner.webp`,
 - the L / N / C alignment emblems (HUD sheet),
-- the stone texture tile, stored as neutral-grey detail and soft-lit over the theme colours in `src/index.css`,
+- the stone texture tile, baked into two alpha overlays (`stone-light.webp` for the page and cards, `stone-dark.webp` for slate) that reproduce a soft-light blend over the theme colours,
+- the page mottle (`mottle.webp`), generated as tileable noise,
 - the app icon `public/icon.svg`: Iuria mid-jump from her battle sprites (`iuria.png`), drawn as vector pixels. After changing it, run `npx pwa-assets-generator` to rebuild the favicon and touch/PWA icons.
+
+Textures, tints and shadows are baked into these files on purpose: blend modes and filters at paint time make scrolling stutter on phones. The scripts take the theme colours from `scripts/color.ts`, so if you change a stone, slate or banner token in `src/index.css`, update it there too and rerun `npm run assets`.
 
 ## Deploy
 

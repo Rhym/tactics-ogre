@@ -12,7 +12,7 @@ import {
   UserPlusIcon,
   type LucideIcon,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { memo, type ReactNode } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { getUnit, type Task, type TaskKind } from '@/data'
 import { taskDomId } from '@/lib/dom'
@@ -33,7 +33,14 @@ const kindMeta: Record<TaskKind, { icon: LucideIcon; label: string }> = {
   collect: { icon: GemIcon, label: 'Collect' },
 }
 
-export function TaskItem({ task, highlight = false }: { task: Task; highlight?: boolean }) {
+/** Memoised: pages re-render on every tick, but a card only needs to when its own state changes. */
+export const TaskItem = memo(function TaskItem({
+  task,
+  highlight = false,
+}: {
+  task: Task
+  highlight?: boolean
+}) {
   const checked = useIsChecked(task.id)
   const setChecked = useProgress((s) => s.setChecked)
   const checkboxId = `cb-${task.id}`
@@ -60,7 +67,7 @@ export function TaskItem({ task, highlight = false }: { task: Task; highlight?: 
     <li
       id={taskDomId(task.id)}
       className={cn(
-        'scroll-mt-28 transition-[box-shadow] duration-200 ease-(--ease-out-quart)',
+        'scroll-mt-3 transition-[box-shadow] duration-200 ease-(--ease-out-quart) md:scroll-mt-32',
         highlight && 'rounded-lg ring-2 ring-gold ring-offset-2 ring-offset-transparent',
       )}
     >
@@ -71,7 +78,7 @@ export function TaskItem({ task, highlight = false }: { task: Task; highlight?: 
       )}
     </li>
   )
-}
+})
 
 interface CardProps {
   task: Task

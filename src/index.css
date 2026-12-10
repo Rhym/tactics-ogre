@@ -63,9 +63,14 @@
   --sidebar-border: var(--stone-line);
   --sidebar-ring: var(--slate);
 
-  /* In-game stone tile (scripts/assets.ts): grey detail centred on 50%, soft-lit over colours. */
-  --stone-tex: url('/art/stone.webp');
-  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  /*
+   * In-game stone tile and page mottle, baked by scripts/assets.ts into plain alpha overlays:
+   * one tuned for the light stone surfaces, one for slate. No blend modes or filters at paint
+   * time, which keeps scrolling cheap on phones.
+   */
+  --stone-tex-light: url('/art/stone-light.webp');
+  --stone-tex-dark: url('/art/stone-dark.webp');
+  --mottle: url('/art/mottle.webp');
 }
 
 @theme inline {
@@ -140,12 +145,21 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    background-image: var(--mottle), var(--stone-tex);
+    background-image: var(--mottle), var(--stone-tex-light);
     background-size:
       600px 600px,
       256px 256px;
-    background-blend-mode: normal, soft-light;
-    min-height: 100dvh;
+  }
+  /*
+   * Phones: the document never scrolls. AppShell fills the screen and only <main> scrolls, so
+   * the browser's address bar stays put and the bottom nav can't shift with it.
+   */
+  @media (width < 48rem) {
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
   }
   h1,
   h2,
@@ -162,8 +176,7 @@
   /* Slate header bar with embossed cream lettering ("CHAPTER 2 LAW") */
   .section-bar {
     @apply rounded-md bg-slate px-4 py-2 font-heading text-sm tracking-wide text-slate-ink uppercase;
-    background-image: var(--stone-tex);
-    background-blend-mode: soft-light;
+    background-image: var(--stone-tex-dark);
     text-shadow:
       0 1px 0 oklch(0 0 0 / 0.55),
       0 -1px 0 oklch(1 0 0 / 0.08);
@@ -175,8 +188,7 @@
   /* Pale stone card with a soft top highlight — unit / task cards */
   .stone-card {
     @apply rounded-lg border border-stone-line bg-stone-card;
-    background-image: var(--stone-tex);
-    background-blend-mode: soft-light;
+    background-image: var(--stone-tex-light);
     box-shadow:
       inset 0 1px 0 oklch(1 0 0 / 0.55),
       0 1px 2px oklch(0.2 0.01 50 / 0.12);

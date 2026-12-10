@@ -35,7 +35,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2}'],
+        // Fonts: only the Latin files. The other subsets ship in the build but nothing here
+        // uses them, so there's no point downloading them on install.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}', 'assets/*-latin-{wght,400}-*.woff2'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
       },

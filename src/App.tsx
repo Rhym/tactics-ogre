@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { AppShell } from '@/components/AppShell'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { APP_SCROLL_ID } from '@/lib/dom'
 import { RosterPage } from '@/pages/RosterPage'
 import { RoutePage } from '@/pages/RoutePage'
 import { SideQuestsPage } from '@/pages/SideQuestsPage'
@@ -17,7 +18,10 @@ function useDocumentTitle() {
   const { pathname } = useLocation()
   useEffect(() => {
     document.title = `${titles[pathname] ?? 'Tracker'} · Tactics Ogre: Reborn Recruitment Tracker`
+    // Desktop scrolls the window; phones scroll the shell's <main>.
     window.scrollTo({ top: 0 })
+    const scroller = document.getElementById(APP_SCROLL_ID)
+    if (scroller) scroller.scrollTop = 0
   }, [pathname])
 }
 

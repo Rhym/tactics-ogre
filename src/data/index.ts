@@ -50,3 +50,12 @@ export const requiredTaskIds: string[] = [
     steps.flatMap((s) => s.sections.flatMap((sec) => sec.tasks.filter((t) => !t.optional))),
   ),
 ].map((t) => t.id)
+
+/** The required task ids of each step, worked out once (progress bars read this on every tick). */
+const required = new Set(requiredTaskIds)
+export const requiredStepTaskIds: Record<string, string[]> = Object.fromEntries(
+  Object.entries(stepTaskIds).map(([stepId, ids]) => [
+    stepId,
+    ids.filter((id) => required.has(id)),
+  ]),
+)

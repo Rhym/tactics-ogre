@@ -13,6 +13,7 @@ import { mkdirSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
+import { softLight, tokens, type RGB } from './color.ts'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SPRITES = path.join(ROOT, 'docs/reference/sprites')
@@ -125,24 +126,182 @@ async function appIcon() {
   await writeFile(path.join(ROOT, 'public/icon.svg'), svg)
 }
 
-async function main() {
-  mkdirSync(OUT, { recursive: true })
+const mean = (c: RGB) => (c[0] + c[1] + c[2]) / 3
 
-  for (const [name, rect] of Object.entries(emblems)) await pixelIcon(hud, rect, `emblem-${name}`)
-
-  // Weathered stone tile from the HUD sheet (it tiles seamlessly). Stored as greyscale detail
-  // centred on mid-grey, so CSS can soft-light it over any token colour without shifting it.
+/**
+ * Weathered stone tile from the HUD sheet (it tiles seamlessly), as two overlays that sit on a
+ * token colour with plain alpha: `stone-light` for the page and cards, `stone-dark` for slate.
+ *
+ * The look is "grey detail soft-lit over the colour", but blending at paint time is slow on
+ * phones, so the blend is solved here instead: each pixel becomes black or white with the alpha
+ * that gives the soft-light result on that overlay's nominal surface. Soft-light bites harder
+ * on dark colours than light ones, hence the two files.
+ */
+async function stoneTextures() {
   const tile = await sharp(hud)
     .extract(box(304, 16, 559, 271))
     .greyscale()
     .png()
     .toBuffer()
-  const { mean, stdev } = (await sharp(tile).stats()).channels[0]
-  const gain = 14 / stdev
-  await sharp(tile)
-    .linear(gain, 128 - mean * gain)
-    .webp({ quality: 80 })
-    .toFile(path.join(OUT, 'stone.webp'))
+  const stats = (await sharp(tile).stats()).channels[0]
+  const gain = 14 / stats.stdev
+  const { data: grey, info } = await sharp(tile)
+    .linear(gain, 128 - stats.mean * gain)
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  const px = info.width * info.height
+  const step = info.channels
+
+  const overlays = {
+    'stone-light': {
+      nominal: (mean(tokens.stonePage) + mean(tokens.stoneCard)) / 2,
+      surfaces: ['stonePage', 'stoneCard', 'stoneCardHi', 'stoneSunk'],
+    },
+    'stone-dark': { nominal: mean(tokens.slate), surfaces: ['slate'] },
+  } as const
+
+  for (const [name, { nominal, surfaces }] of Object.entries(overlays)) {
+    const lit = softLight(nominal, 1) - nominal
+    const out = Buffer.alloc(px * 4)
+    for (let i = 0; i < px; i++) {
+      const t = grey[i * step] / 255
+      const white = t > 0.5
+      const alpha = white ? ((2 * t - 1) * lit) / (1 - nominal) : (1 - 2 * t) * (1 - nominal)
+      out.fill(white ? 255 : 0, i * 4, i * 4 + 3)
+      out[i * 4 + 3] = Math.round(Math.min(1, alpha) * 255)
+    }
+    const file = path.join(OUT, `${name}.webp`)
+    await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } })
+      .webp({ lossless: true, effort: 6 })
+      .toFile(file)
+
+    // How far the encoded overlay lands from true soft-light on each surface it's used on.
+    const enc = await sharp(file).ensureAlpha().raw().toBuffer()
+    for (const surface of surfaces) {
+      let worst = 0
+      let total = 0
+      for (let i = 0; i < px; i++) {
+        const t = grey[i * step] / 255
+        const a = enc[i * 4 + 3] / 255
+        for (let c = 0; c < 3; c++) {
+          const base = tokens[surface][c]
+          const got = base * (1 - a) + (enc[i * 4 + c] / 255) * a
+          const err = Math.abs(got - softLight(base, t)) * 255
+          worst = Math.max(worst, err)
+          total += err
+        }
+      }
+      console.log(
+        `${name} on ${surface}: mean error ${(total / (px * 3)).toFixed(2)}/255, worst ${worst.toFixed(1)}/255`,
+      )
+    }
+  }
+}
+
+/**
+ * Soft cloudy highlights across the page: four octaves of gradient noise that wrap at the tile
+ * edge, written as white with a faint alpha. Baked here so the browser never has to run a
+ * turbulence filter. It's all low-frequency, so it's stored small and shown at 600px.
+ */
+const MOTTLE = { size: 200, cells: 7, octaves: 4, seed: 7, alphaMean: 32, alphaSpread: 10.7 }
+
+async function mottle() {
+  const { size, cells, octaves } = MOTTLE
+  let state = MOTTLE.seed
+  const random = () => {
+    state = (state + 0x6d2b79f5) | 0
+    let t = Math.imul(state ^ (state >>> 15), 1 | state)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+  const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10)
+
+  const field = new Float64Array(size * size)
+  for (let o = 0; o < octaves; o++) {
+    const n = cells * 2 ** o
+    const angles = Float64Array.from({ length: n * n }, () => random() * Math.PI * 2)
+    // Dot of the lattice gradient at (gx, gy) with the offset to the sample; indices wrap.
+    const corner = (gx: number, gy: number, dx: number, dy: number) => {
+      const a = angles[(gy % n) * n + (gx % n)]
+      return Math.cos(a) * dx + Math.sin(a) * dy
+    }
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const [fx, fy] = [((x + 0.5) / size) * n, ((y + 0.5) / size) * n]
+        const [x0, y0] = [Math.floor(fx), Math.floor(fy)]
+        const [tx, ty] = [fx - x0, fy - y0]
+        const top =
+          corner(x0, y0, tx, ty) * (1 - ease(tx)) + corner(x0 + 1, y0, tx - 1, ty) * ease(tx)
+        const bottom =
+          corner(x0, y0 + 1, tx, ty - 1) * (1 - ease(tx)) +
+          corner(x0 + 1, y0 + 1, tx - 1, ty - 1) * ease(tx)
+        field[y * size + x] += (top * (1 - ease(ty)) + bottom * ease(ty)) / 2 ** o
+      }
+    }
+  }
+
+  const avg = field.reduce((a, b) => a + b, 0) / field.length
+  const spread = Math.sqrt(field.reduce((a, b) => a + (b - avg) ** 2, 0) / field.length)
+  const out = Buffer.alloc(size * size * 4, 255)
+  for (let i = 0; i < field.length; i++) {
+    const alpha = MOTTLE.alphaMean + ((field[i] - avg) / spread) * MOTTLE.alphaSpread
+    out[i * 4 + 3] = Math.round(Math.min(255, Math.max(0, alpha)))
+  }
+  await sharp(out, { raw: { width: size, height: size, channels: 4 } })
+    .webp({ quality: 80, alphaQuality: 80, effort: 6 })
+    .toFile(path.join(OUT, 'mottle.webp'))
+}
+
+/**
+ * The Valerian Isles map for the Next Up banner, with its whole treatment baked in: multiplied
+ * into the banner colour, at 55% strength, fading out towards the left where the text sits.
+ * The page then just draws a picture; no blend mode or mask at paint time.
+ *
+ * Only a band of the map can ever show (the banner is wide and short), so that band is all we
+ * keep. It's cut around the same 42% anchor the <img> uses, so `object-position` still lines up.
+ */
+const MAP = { width: 1200, band: 0.6, anchor: 0.42, strength: 0.55, fadeFrom: 0.35, fadeEnd: 0.55 }
+
+async function mapBanner() {
+  const full = await sharp(path.join(SPRITES, 'world-map.png'))
+    .extract(box(20, 20, 1369, 775))
+    .resize({ width: MAP.width })
+    .png()
+    .toBuffer()
+  const { height: fullHeight = 0 } = await sharp(full).metadata()
+  const height = Math.round(fullHeight * MAP.band)
+  const { data, info } = await sharp(full)
+    .extract({
+      left: 0,
+      top: Math.round((fullHeight - height) * MAP.anchor),
+      width: MAP.width,
+      height,
+    })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+
+  const out = Buffer.alloc(info.width * info.height * 4)
+  for (let y = 0; y < info.height; y++) {
+    for (let x = 0; x < info.width; x++) {
+      const i = y * info.width + x
+      const fade = Math.min(1, (x + 0.5) / info.width / MAP.fadeEnd)
+      for (let c = 0; c < 3; c++) out[i * 4 + c] = Math.round(data[i * 3 + c] * tokens.banner[c])
+      out[i * 4 + 3] = Math.round(255 * MAP.strength * (MAP.fadeFrom + (1 - MAP.fadeFrom) * fade))
+    }
+  }
+  await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } })
+    .webp({ quality: 62, alphaQuality: 100, effort: 6 })
+    .toFile(path.join(OUT, 'map-banner.webp'))
+}
+
+async function main() {
+  mkdirSync(OUT, { recursive: true })
+
+  for (const [name, rect] of Object.entries(emblems)) await pixelIcon(hud, rect, `emblem-${name}`)
+
+  await stoneTextures()
+  await mottle()
 
   // Gold blackletter wordmark from the title screen (without the PSP subtitle).
   const logo = await chromaKey(path.join(SPRITES, 'title.png'), box(18, 448, 472, 552))
@@ -151,13 +310,7 @@ async function main() {
     .webp({ quality: 90, alphaQuality: 95 })
     .toFile(path.join(OUT, 'logo.webp'))
 
-  // The Valerian Isles map, for the Route page banner.
-  await sharp(path.join(SPRITES, 'world-map.png'))
-    .extract(box(20, 20, 1369, 775))
-    .resize({ width: 1200 })
-    .webp({ quality: 62 })
-    .toFile(path.join(OUT, 'world-map.webp'))
-
+  await mapBanner()
   await appIcon()
 
   console.log(`Wrote flavour art → ${OUT} and the app icon → public/icon.svg`)

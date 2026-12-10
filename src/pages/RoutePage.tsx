@@ -176,17 +176,20 @@ function NextUp({ title, onJump }: { title: string | null; onJump: () => void })
   )
 }
 
-/** The Valerian Isles map, sunk into the banner (multiply only darkens, so text keeps its contrast). */
+/**
+ * The Valerian Isles map, sunk into the banner. The multiply, the fade towards the text and the
+ * strength are all baked into the file (scripts/assets.ts), so this is just a picture.
+ */
 function MapBackdrop() {
   return (
     <img
-      src={artUrl('world-map')}
+      src={artUrl('map-banner')}
       alt=""
       aria-hidden
       width={1200}
-      height={672}
+      height={403}
       decoding="async"
-      className="pointer-events-none absolute inset-0 -z-10 size-full [mask-image:linear-gradient(to_right,oklch(0_0_0/0.35),black_55%)] object-cover object-[50%_42%] opacity-55 mix-blend-multiply"
+      className="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-[50%_42%]"
     />
   )
 }

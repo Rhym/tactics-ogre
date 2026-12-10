@@ -1,4 +1,4 @@
-import { requiredTaskIds, steps, stepTaskIds, taskLocations, units } from '@/data'
+import { requiredStepTaskIds, requiredTaskIds, steps, taskLocations, units } from '@/data'
 import { countChecked, isUnitRecruited } from '@/store/progress'
 
 type Checked = Record<string, true>
@@ -11,8 +11,7 @@ export function unitProgress(checked: Checked) {
 }
 
 export function stepProgress(checked: Checked, stepId: string) {
-  const ids = stepTaskIds[stepId] ?? []
-  const required = ids.filter((id) => requiredTaskIds.includes(id))
+  const required = requiredStepTaskIds[stepId] ?? []
   return { done: countChecked(checked, required), total: required.length }
 }
 

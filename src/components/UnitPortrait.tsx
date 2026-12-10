@@ -12,7 +12,8 @@ const sizes = {
 
 /**
  * Portraits come from the game's avatar sheet (see scripts/portraits.ts), shown whole at
- * their tall 82:114 proportions. Falls back to initials in a frame if the file is missing.
+ * their tall 82:114 proportions, with their drop shadow already baked into the file. Falls
+ * back to initials in a frame if the file is missing.
  */
 export function UnitPortrait({
   unit,
@@ -53,7 +54,7 @@ export function UnitPortrait({
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="size-full object-contain object-bottom drop-shadow-[0_1px_1.5px_oklch(0.2_0.01_50/0.35)]"
+          className="size-full object-contain object-bottom"
         />
       )}
     </div>
