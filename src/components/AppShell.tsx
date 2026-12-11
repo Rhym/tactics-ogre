@@ -53,11 +53,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   const recruited = useProgress((s) => unitProgress(s.checked).recruited)
   const total = rosterUnits.length
 
-  // Phones: a fixed-height column where only <main> scrolls. The document itself never
+  // Phones: a column pinned to the screen where only <main> scrolls. The document itself never
   // scrolls, so the browser's address bar doesn't collapse and the bottom nav can't move.
+  // It's pinned with inset-0, not sized with 100dvh: edge-to-edge Chrome on Android lays the
+  // page out behind the system nav bar but leaves that strip out of dvh, so a dvh column stops
+  // above the bar and the nav's safe-area padding shows as an empty band instead of sitting
+  // behind it.
   // Desktop (md+): a normal scrolling page with a sticky header.
   return (
-    <div className="flex h-dvh flex-col overflow-hidden md:block md:h-auto md:overflow-visible md:pb-10">
+    <div className="fixed inset-0 flex flex-col overflow-hidden md:static md:block md:overflow-visible md:pb-10">
       <header className="relative z-20 shrink-0 bg-slate bg-(image:--stone-tex-dark) text-slate-ink shadow-[0_1px_0_oklch(1_0_0/0.06),0_2px_6px_oklch(0_0_0/0.25)] md:sticky md:top-0">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
           <h1 className="min-w-0 flex-1">
