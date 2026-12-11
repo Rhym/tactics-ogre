@@ -115,6 +115,7 @@ export function CreditsPage() {
           </ul>
         </section>
       ))}
+      <p className="text-center text-xs text-ink-muted tabular-nums">Version {__APP_VERSION__}</p>
     </div>
   )
 }

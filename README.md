@@ -89,6 +89,8 @@ It's a static site: build command `npm run build`, output folder `dist`.
 - **Netlify**: connect the repo or run `npx netlify deploy --prod`. `netlify.toml` sets the build and the SPA fallback.
 - **Cloudflare Pages**: connect the repo or run `npx wrangler pages deploy dist`. SPA routing works automatically.
 
+The Credits page shows the `version` from `package.json` at the bottom. Bump it with each change (`npm version patch --no-git-tag-version` updates the lockfile too), so you can tell at a glance whether a device is running the latest deploy.
+
 Both hosts read `public/_headers` (long-lived caching for hashed assets, no-cache for `sw.js` and `index.html`).
 
 Link previews and the canonical URL need the site's address, which the build fills in from `SITE_URL`, or failing that the address Netlify (`URL`) or Cloudflare Pages (`CF_PAGES_URL`) provides. Set `SITE_URL` on Cloudflare Pages, since `CF_PAGES_URL` is the address of that one deployment rather than the site. The build also writes `robots.txt` and, when it knows the address, `sitemap.xml`.
