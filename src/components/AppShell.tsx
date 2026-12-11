@@ -30,7 +30,7 @@ const desktopNavLinkVariants = cva(
 )
 
 const mobileNavLinkVariants = cva(
-  'relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold transition-opacity duration-150',
+  'relative flex h-full flex-col items-center justify-center gap-1 text-xs font-semibold transition-opacity duration-150',
   {
     variants: {
       active: {
@@ -53,15 +53,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const recruited = useProgress((s) => unitProgress(s.checked).recruited)
   const total = rosterUnits.length
 
-  // Phones: a column pinned to the screen where only <main> scrolls. The document itself never
+  // Phones: a fixed-height column where only <main> scrolls. The document itself never
   // scrolls, so the browser's address bar doesn't collapse and the bottom nav can't move.
-  // It's pinned with inset-0, not sized with 100dvh: edge-to-edge Chrome on Android lays the
-  // page out behind the system nav bar but leaves that strip out of dvh, so a dvh column stops
-  // above the bar and the nav's safe-area padding shows as an empty band instead of sitting
-  // behind it.
+  // The nav is a plain 4rem bar with no safe-area padding: the column is as tall as the visible
+  // screen, so the bar already ends where the screen does.
   // Desktop (md+): a normal scrolling page with a sticky header.
   return (
-    <div className="fixed inset-0 flex flex-col overflow-hidden md:static md:block md:overflow-visible md:pb-10">
+    <div className="flex h-dvh flex-col overflow-hidden md:block md:h-auto md:overflow-visible md:pb-10">
       <header className="relative z-20 shrink-0 bg-slate bg-(image:--stone-tex-dark) text-slate-ink shadow-[0_1px_0_oklch(1_0_0/0.06),0_2px_6px_oklch(0_0_0/0.25)] md:sticky md:top-0">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
           <h1 className="min-w-0 flex-1">
@@ -119,7 +117,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="Main"
-        className="relative z-20 grid shrink-0 grid-cols-4 bg-slate bg-(image:--stone-tex-dark) pb-[env(safe-area-inset-bottom)] text-slate-ink shadow-[0_-2px_6px_oklch(0_0_0/0.2)] md:hidden"
+        className="relative z-20 grid h-16 shrink-0 grid-cols-4 bg-slate bg-(image:--stone-tex-dark) text-slate-ink shadow-[0_-2px_6px_oklch(0_0_0/0.2)] md:hidden"
       >
         {nav.map(({ to, label, icon: Icon }) => (
           <NavLink
