@@ -74,7 +74,9 @@ Every mode bakes the portrait's soft drop shadow into the file.
 - the people the guide marks with a little battle sprite (`person-*.webp`): the first standing frame of each PSP character sheet (`canopus.png`, `jeunan.png` and so on, one sheet per person). To add someone, drop their sheet in `docs/reference/sprites/`, add the name to `PEOPLE` in the script and to `PersonName` in `src/data/types.ts`, then point a task's `art` at `person-<name>`,
 - the stone texture tile, baked into two alpha overlays (`stone-light.webp` for the page and cards, `stone-dark.webp` for slate) that reproduce a soft-light blend over the theme colours,
 - the page mottle (`mottle.avif`), generated as tileable noise,
-- the app icon `public/icon.svg`: Iuria mid-jump from her battle sprites (`iuria.png`), drawn as vector pixels. After changing it, run `npx pwa-assets-generator` to rebuild the favicon and touch/PWA icons.
+- the icons, both Iuria from her battle sprites (`iuria.png`), drawn as vector pixels. `npm run assets -- icons` redraws just these:
+  - the browser-tab icon (`public/favicon.svg` and `favicon.ico`): a close-up of her head in a gold rim, on a 16 × 16 grid so each sprite pixel lands on whole screen pixels at tab size,
+  - the home-screen icon (`public/icon.svg`): her whole sprite mid-jump. After changing it, run `npx pwa-assets-generator` to rebuild the touch and PWA icons.
 
 Textures, tints and shadows are baked into these files on purpose: blend modes and filters at paint time make scrolling stutter on phones. The scripts take the theme colours from `scripts/color.ts`, so if you change a stone, slate or banner token in `src/index.css`, update it there too and rerun `npm run assets`.
 

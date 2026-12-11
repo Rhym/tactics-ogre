@@ -24,12 +24,24 @@ export function oklch(l: number, c: number, hDeg: number): RGB {
   }) as RGB
 }
 
+/** An RGB colour as `#rrggbb`. */
+export const hex = (rgb: RGB) =>
+  '#' +
+  rgb
+    .map((v) =>
+      Math.round(v * 255)
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')
+
 export const tokens = {
   stonePage: oklch(0.82, 0.015, 62),
   stoneCard: oklch(0.855, 0.013, 62),
   stoneCardHi: oklch(0.9, 0.01, 62),
   stoneSunk: oklch(0.78, 0.016, 60),
   slate: oklch(0.37, 0.008, 48),
+  gold: oklch(0.79, 0.15, 85),
   banner: oklch(0.55, 0.017, 58),
   /** Portrait drop shadow. */
   shade: oklch(0.2, 0.01, 50),

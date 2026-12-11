@@ -13,7 +13,7 @@
 import path from 'node:path'
 import sharp from 'sharp'
 import { loadWoff, textPath } from './font.ts'
-import { oklch, tokens, type RGB } from './color.ts'
+import { hex, oklch, tokens } from './color.ts'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const ART = path.join(ROOT, 'src/assets/art')
@@ -24,19 +24,9 @@ const OUT = path.join(ROOT, 'public/og-image.jpg')
 const WIDTH = 1200
 const HEIGHT = 630
 
-const hex = (rgb: RGB) =>
-  '#' +
-  rgb
-    .map((v) =>
-      Math.round(v * 255)
-        .toString(16)
-        .padStart(2, '0'),
-    )
-    .join('')
-
-/** --slate-ink and --gold in src/index.css. */
+/** --slate-ink in src/index.css. */
 const CREAM = hex(oklch(0.93, 0.035, 88))
-const GOLD = hex(oklch(0.79, 0.15, 85))
+const GOLD = hex(tokens.gold)
 const SLATE = hex(tokens.slate)
 
 /** Recruits for the line-up, left to right. */

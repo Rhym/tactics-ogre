@@ -3,8 +3,10 @@
  *
  *   node scripts/assets.ts
  *
- * Also writes public/icon.svg (the app icon source for `pwa-assets.config.ts`): Iuria at the
- * top of her jump, drawn as crisp vector pixels so every generated icon size stays sharp.
+ * Also draws the icons from Iuria's battle sprites, as crisp vector pixels: the browser-tab icon
+ * (public/favicon.svg and favicon.ico) and public/icon.svg, the home-screen icon that
+ * `pwa-assets.config.ts` turns into the touch and PWA icons. `node scripts/assets.ts icons`
+ * redraws only those.
  *
  * Sheets live in docs/reference/sprites/ (from The Spriters Resource). Every crop below is a
  * hand-measured rectangle; the title and world-map sheets sit on chroma green, which is keyed out.
@@ -19,7 +21,7 @@ import { mkdirSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
-import { softLight, tokens, type RGB } from './color.ts'
+import { hex, oklch, softLight, tokens, type RGB } from './color.ts'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SPRITES = path.join(ROOT, 'docs/reference/sprites')
@@ -218,8 +220,17 @@ async function chromaKey(src: string, rect: Rect, erase: Rect[] = []): Promise<s
   return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
 }
 
-/** Iuria's battle-sprite sheet: the top of her jump (top row, rightmost frame but one). */
-const iuriaJump = { sheet: 'iuria.png', rect: box(110, 13, 125, 39) }
+/** The icons' slate tile: the theme colour in vite.config.ts and pwa-assets.config.ts. */
+const SLATE = '#46413e'
+
+/** Iuria's battle sprites, from the top row of her sheet. */
+const iuria = {
+  sheet: path.join(SPRITES, 'iuria.png'),
+  /** Standing, down to the shoulders: the 13 rows that fit inside the favicon's rim. */
+  bust: box(10, 15, 24, 27),
+  /** The top of her jump (rightmost frame but one). */
+  jump: box(110, 13, 125, 39),
+}
 
 /** Pixel art → SVG: one <rect> per horizontal run of a colour, chroma green dropped. */
 async function pixelSvg(src: string, rect: Rect, scale: number, x0: number, y0: number) {
@@ -257,21 +268,90 @@ async function pixelSvg(src: string, rect: Rect, scale: number, x0: number, y0: 
   return { rects: rects.join(''), width: info.width * scale, height: info.height * scale }
 }
 
+/** An .ico file holding one PNG per size. Every browser that still asks for an .ico reads these. */
+function ico(images: { size: number; png: Buffer }[]) {
+  const header = Buffer.alloc(6 + 16 * images.length)
+  header.writeUInt16LE(1, 2)
+  header.writeUInt16LE(images.length, 4)
+  let offset = header.length
+  for (const [i, { size, png }] of images.entries()) {
+    const entry = 6 + 16 * i
+    header.writeUInt8(size, entry)
+    header.writeUInt8(size, entry + 1)
+    header.writeUInt16LE(1, entry + 4)
+    header.writeUInt16LE(32, entry + 6)
+    header.writeUInt32LE(png.length, entry + 8)
+    header.writeUInt32LE(offset, entry + 12)
+    offset += png.length
+  }
+  return Buffer.concat([header, ...images.map(({ png }) => png)])
+}
+
+/**
+ * The browser-tab icon → public/favicon.svg and favicon.ico. A full-body sprite is a speck at
+ * 16px, so this is a close-up: Iuria's head on a 16 × 16 grid, one sprite pixel per unit, inside
+ * a one-unit gold rim. At 16, 32 and 48px every sprite pixel lands on whole screen pixels.
+ */
+async function favicon() {
+  const sprite = await pixelSvg(iuria.sheet, iuria.bust, 1, 1, 2)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <defs>
+    <radialGradient id="lit" cx=".5" cy=".4" r=".7">
+      <stop offset="0" stop-color="${hex(oklch(0.5, 0.012, 52))}"/>
+      <stop offset=".6" stop-color="${SLATE}"/>
+      <stop offset="1" stop-color="${hex(oklch(0.28, 0.008, 48))}"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop offset="0" stop-color="${hex(oklch(0.9, 0.1, 92))}"/>
+      <stop offset=".5" stop-color="${hex(tokens.gold)}"/>
+      <stop offset="1" stop-color="${hex(oklch(0.58, 0.11, 70))}"/>
+    </linearGradient>
+    <clipPath id="inner"><rect x="1" y="1" width="14" height="14" rx="2"/></clipPath>
+  </defs>
+  <rect width="16" height="16" rx="3" fill="url(#lit)"/>
+  <g clip-path="url(#inner)" shape-rendering="crispEdges">${sprite.rects}</g>
+  <rect x=".5" y=".5" width="15" height="15" rx="2.5" fill="none" stroke="url(#gold)"/>
+</svg>
+`
+  await writeFile(path.join(ROOT, 'public/favicon.svg'), svg)
+
+  // sharp draws an SVG at 72dpi by default, one pixel per unit; the density scales that up.
+  const images = await Promise.all(
+    [16, 32, 48].map(async (size) => ({
+      size,
+      png: await sharp(Buffer.from(svg), { density: (72 * size) / 16 })
+        .resize(size, size)
+        .png({ compressionLevel: 9 })
+        .toBuffer(),
+    })),
+  )
+  await writeFile(path.join(ROOT, 'public/favicon.ico'), ico(images))
+}
+
+/**
+ * The home-screen icon → public/icon.svg, which `pwa-assets.config.ts` turns into the touch and
+ * PWA icons: Iuria at the top of her jump. The pool of light behind her fades to plain slate
+ * before the edge, because the generator pads the maskable and touch icons with flat slate.
+ */
 async function appIcon() {
-  const scale = 13
-  const { width: w, height: h } = iuriaJump.rect
+  const scale = 15
+  const { width: w, height: h } = iuria.jump
   const x0 = Math.round((512 - w * scale) / 2)
-  const y0 = Math.round((512 - h * scale) / 2) - 18
-  const sprite = await pixelSvg(path.join(SPRITES, iuriaJump.sheet), iuriaJump.rect, scale, x0, y0)
+  const y0 = Math.round((512 - h * scale) / 2) - 12
+  const sprite = await pixelSvg(iuria.sheet, iuria.jump, scale, x0, y0)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
+    <radialGradient id="lit" cx=".5" cy=".44" r=".5">
+      <stop offset="0" stop-color="${hex(oklch(0.5, 0.012, 52))}"/>
+      <stop offset="1" stop-color="${SLATE}"/>
+    </radialGradient>
     <radialGradient id="shadow">
-      <stop offset="0" stop-color="#1c1917" stop-opacity=".55"/>
+      <stop offset="0" stop-color="#1c1917" stop-opacity=".6"/>
       <stop offset="1" stop-color="#1c1917" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="512" height="512" rx="96" fill="#46413e"/>
-  <ellipse cx="256" cy="${y0 + sprite.height + 34}" rx="92" ry="16" fill="url(#shadow)"/>
+  <rect width="512" height="512" rx="96" fill="url(#lit)"/>
+  <ellipse cx="256" cy="${y0 + sprite.height + 22}" rx="104" ry="15" fill="url(#shadow)"/>
   <g shape-rendering="crispEdges">${sprite.rects}</g>
 </svg>
 `
@@ -447,7 +527,18 @@ async function mapBanner() {
     .toFile(path.join(OUT, 'map-banner.avif'))
 }
 
+async function icons() {
+  await favicon()
+  await appIcon()
+  console.log(
+    'Wrote the tab icon → public/favicon.svg, favicon.ico and the app icon → public/icon.svg',
+  )
+}
+
 async function main() {
+  // `npm run assets -- icons` redraws just the icons.
+  if (process.argv[2] === 'icons') return icons()
+
   mkdirSync(OUT, { recursive: true })
 
   for (const [name, rect] of Object.entries(emblems)) await pixelIcon(hud, rect, `emblem-${name}`)
@@ -469,9 +560,9 @@ async function main() {
     .toFile(path.join(OUT, 'logo.avif'))
 
   await mapBanner()
-  await appIcon()
+  console.log(`Wrote flavour art → ${OUT}`)
 
-  console.log(`Wrote flavour art → ${OUT} and the app icon → public/icon.svg`)
+  await icons()
 }
 
 await main()

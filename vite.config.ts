@@ -95,8 +95,9 @@ export default defineConfig({
     siteUrl(),
     VitePWA({
       registerType: 'prompt',
-      // Icons + head links come from pwa-assets.config.ts (`public/icon.svg`).
-      pwaAssets: { config: true, overrideManifestIcons: true },
+      // The manifest icons come from pwa-assets.config.ts (`public/icon.svg`). index.html links
+      // the tab and touch icons itself, because the tab icon is a different drawing.
+      pwaAssets: { config: true, overrideManifestIcons: true, includeHtmlHeadLinks: false },
       // The install-time PNG icons are fetched by the OS when it needs them; the app never shows them.
       includeManifestIcons: false,
       manifest: {
@@ -119,7 +120,7 @@ export default defineConfig({
       },
       workbox: {
         // Everything the app shows, plus the tab icons. All of it is hashed except these last three.
-        globPatterns: ['assets/*', 'index.html', 'favicon.ico', 'icon.svg'],
+        globPatterns: ['assets/*', 'index.html', 'favicon.ico', 'favicon.svg'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
       },
