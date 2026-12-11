@@ -118,7 +118,7 @@ I do a full playthrough every year (to the detriment of spending time with my fa
 
 So I made an installable (or not, your choice) web version of it. Same shit, just as a checklist you can tick off as you go. I built it for my own run, but figured I'd share it in case anyone else is keen for running PoTD for hundreds of hours this holiday season.
 
-**[Tactics Ogre Tracker](https://tactics-ogre-tracker.com/)**
+[https://tactics-ogre-tracker.com](https://tactics-ogre-tracker.com)
 
 - **Route**: the whole thing as one run through Law, Neutral and Chaos so I don't have to keep checking my [Reddit comments](https://www.reddit.com/r/Tactics_Ogre/comments/z8blp4/can_someone_share_an_optimal_path_for_routes_and/iyat9nf/) for what I did 4 years ago. Anything missable is flagged, like who has to survive a battle, which Warren Reports are time-sensitive, and which line to pick. There's a "Jump to it" button that takes you to whatever's next.
 - **Roster**: all 39 unique units, with filters for status and route.
@@ -128,8 +128,8 @@ So I made an installable (or not, your choice) web version of it. Same shit, jus
 A big thank you to the people this is built on, because none of the info is mine and I blatently copied the look/vibe as I really love the infographic:
 
 - **Mori**, for the Tactics Ogre Reborn Recruitment Guide (v1.1). All the units, routes and requirements come straight from it, and so does the design. If the tracker helps you out, please [tip Mori on Ko-fi](https://ko-fi.com/morimotes).
-- **This sub**, [r/TacticsOgre](https://www.reddit.com/r/TacticsOgre/), plus [GameFAQs](https://gamefaqs.gamespot.com/) and the [Steam Community](https://steamcommunity.com/), for all the discussion and corrections around Reborn.
-- **[The Spriters Resource](https://www.spriters-resource.com/)** for all the portraits, though why they don't have the monsters I have no idea.
+- **This sub**, [r/Tactics_Ogre](https://www.reddit.com/r/Tactics_Ogre/), plus [GameFAQs](https://gamefaqs.gamespot.com/) and the [Steam Community](https://steamcommunity.com/), for all the discussion and corrections around Reborn.
+- [The Spriters Resource](https://www.spriters-resource.com/) for all the portraits, though why they don't have the monsters I have no idea.
 
 If you spot anything wrong, or a unit joins differently for you, let me know and I'll sort it.
 

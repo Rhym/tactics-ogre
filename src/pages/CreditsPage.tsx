@@ -26,9 +26,9 @@ const groups: { title: string; sources: Source[] }[] = [
     title: 'Community notes',
     sources: [
       {
-        name: 'r/TacticsOgre',
+        name: 'r/Tactics_Ogre',
         detail: 'Player discussion and corrections for Reborn.',
-        url: 'https://www.reddit.com/r/TacticsOgre/',
+        url: 'https://www.reddit.com/r/Tactics_Ogre/',
       },
       {
         name: 'GameFAQs',
