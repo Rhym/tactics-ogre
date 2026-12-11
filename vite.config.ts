@@ -11,7 +11,6 @@ const { version } = JSON.parse(
 ) as { version: string }
 
 const SLATE = '#46413e'
-const STONE = '#cec5bb'
 
 /**
  * Preloads the font files. Without this the browser only finds them once React has rendered
@@ -113,7 +112,10 @@ export default defineConfig({
         description:
           'Offline checklist for recruiting every unique unit in Tactics Ogre: Reborn, following a 7-step route.',
         theme_color: SLATE,
-        background_color: STONE,
+        // Slate, not the page's stone: the installed app's launch screen, and what Android
+        // browsers go by for the system bar (back, home, recents) under the bottom nav. Firefox
+        // makes that bar black for a dark colour here and white for a light one.
+        background_color: SLATE,
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',
