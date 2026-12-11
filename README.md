@@ -100,3 +100,47 @@ When you deploy a new version, the installed app downloads it in the background 
 ## Credits
 
 Recruitment info comes from **Mori's** _Tactics Ogre Reborn Recruitment Guide_ (v1.1), plus community notes from Reddit, GameFAQs, Steam and TheGamer. Game art (portraits, logo, map, icons) © Square Enix, from sheets ripped and shared on The Spriters Resource. This is a personal, non-commercial fan tool.
+
+## Announcment
+
+Announcement for r/TacticsOgre. Upload the images from `screenshots/` in the order below.
+
+**Title**
+
+```text
+I replay Tactics Ogre every year, so this time I turned Mori's recruitment infographic into a website/PWA
+```
+
+**Body**
+
+```md
+I do a full playthrough every year (to the detriment of spending time with my family). I love Mori's recruitment infographic, but zooming in and out of it on my phone wasn't something I could be arsed with this year.
+
+So I made an installable (or not, your choice) web version of it. Same shit, just as a checklist you can tick off as you go. I built it for my own run, but figured I'd share it in case anyone else is keen for running PoTD for hundreds of hours this holiday season.
+
+**[Tactics Ogre Tracker](https://tactics-ogre-tracker.com/)**
+
+- **Route**: the whole thing as one run through Law, Neutral and Chaos so I don't have to keep checking my [Reddit comments](https://www.reddit.com/r/Tactics_Ogre/comments/z8blp4/can_someone_share_an_optimal_path_for_routes_and/iyat9nf/) for what I did 4 years ago. Anything missable is flagged, like who has to survive a battle, which Warren Reports are time-sensitive, and which line to pick. There's a "Jump to it" button that takes you to whatever's next.
+- **Roster**: all 39 unique units, with filters for status and route.
+- **Side quests**: Deneb's orbs, the Wicce relic, the Ancient Temples, Palace of the Dead and class marks.
+- No ads, no money; no problems. You can add it to your home screen and it works offline. Progress saves on your device, and you can export a backup if you want to move it to another one. Safari does shit the bed sometimes with localstorage, so maybe good to do a backup every now and again.
+
+A big thank you to the people this is built on, because none of the info is mine and I blatently copied the look/vibe as I really love the infographic:
+
+- **Mori**, for the Tactics Ogre Reborn Recruitment Guide (v1.1). All the units, routes and requirements come straight from it, and so does the design. If the tracker helps you out, please [tip Mori on Ko-fi](https://ko-fi.com/morimotes).
+- **This sub**, [r/TacticsOgre](https://www.reddit.com/r/TacticsOgre/), plus [GameFAQs](https://gamefaqs.gamespot.com/) and the [Steam Community](https://steamcommunity.com/), for all the discussion and corrections around Reborn.
+- **[The Spriters Resource](https://www.spriters-resource.com/)** for all the portraits, though why they don't have the monsters I have no idea.
+
+If you spot anything wrong, or a unit joins differently for you, let me know and I'll sort it.
+
+Chur
+```
+
+**Screenshots** (`screenshots/`, phone size unless noted)
+
+1. `1-route.png`: the Route tab, part-way through Chapter 2.
+2. `2-next-task.png`: the next tasks, with a tip, a Warren Report and the dragons for Deneb's orbs.
+3. `3-roster.png`: the Roster, with five units recruited.
+4. `4-unit.png`: one unit opened (Ravness), showing every step that leads to her joining.
+5. `5-side-quests.png`: Side quests, with Deneb's orbs open.
+6. `6-desktop.png`: the Route tab on a desktop screen.
