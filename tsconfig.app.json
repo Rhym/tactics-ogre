@@ -6,6 +6,7 @@
     "module": "esnext",
     "types": ["vite/client", "vitest/globals", "vite-plugin-pwa/vanillajs"],
     "allowArbitraryExtensions": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
     "paths": { "@/*": ["./src/*"] },

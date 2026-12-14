@@ -1,9 +1,5 @@
 # Product
 
-## Register
-
-product
-
 ## Platform
 
 web
@@ -14,7 +10,7 @@ One player (Ryan) working through _Tactics Ogre: Reborn_ to recruit every unique
 
 ## Product Purpose
 
-An offline, installable checklist that turns Mori's recruitment infographic into Ryan's own 7-step route: Law + CODA I → World for Lord marks → Neutral → Chaos → shrines/PoTD → final boss → CODAs. It's a success if nothing missable gets missed and every unit ends up recruited.
+An offline, installable checklist that turns Mori's recruitment infographic into Ryan's own 7-step route: Law + CODA I → World for Lord marks → Neutral → Chaos → shrines/PoTD → final boss → CODAs. It's a success if nothing missable gets missed and every unit ends up recruited. It also carries the dungeon drop tables (Pirate's Graveyard, the shrines, Palace of the Dead, San Bronsa) as a searchable reference for farming gear on the way.
 
 ## Brand Personality
 
@@ -24,7 +20,7 @@ Faithful, calm, game-adjacent. It should feel like the guide came to life: same 
 
 - Generic SaaS dashboards (hero metrics, gradient accents, glass cards).
 - Fantasy kitsch: faux-medieval scrolls, blackletter fonts, ornate borders that aren't in the guide.
-- Dense wiki tables.
+- Dense wiki tables, outside the Loot page. The drop tables there are lookup data and dense on purpose: compact, everything visible, nothing to open.
 
 ## Design Principles
 

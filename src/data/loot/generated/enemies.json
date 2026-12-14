@@ -1,0 +1,602 @@
+[
+ {
+  "id": "aditi",
+  "name": "Aditi"
+ },
+ {
+  "id": "aeshan",
+  "name": "Aeshan"
+ },
+ {
+  "id": "ahurama",
+  "name": "Ahurama"
+ },
+ {
+  "id": "allocer",
+  "name": "Allocer"
+ },
+ {
+  "id": "anaberg",
+  "name": "Anaberg"
+ },
+ {
+  "id": "arc-dragon",
+  "name": "Arc Dragon"
+ },
+ {
+  "id": "archer-f",
+  "name": "Archer (F)"
+ },
+ {
+  "id": "archer-m",
+  "name": "Archer (M)"
+ },
+ {
+  "id": "asurama",
+  "name": "Asurama"
+ },
+ {
+  "id": "aym",
+  "name": "Aym"
+ },
+ {
+  "id": "baldur-golem",
+  "name": "Baldur Golem"
+ },
+ {
+  "id": "banshee",
+  "name": "Banshee"
+ },
+ {
+  "id": "barvan",
+  "name": "Barvan"
+ },
+ {
+  "id": "basilisk",
+  "name": "Basilisk"
+ },
+ {
+  "id": "beelzebuth",
+  "name": "Beelzebuth"
+ },
+ {
+  "id": "blackmoor",
+  "name": "Blackmoor"
+ },
+ {
+  "id": "blood-gavial",
+  "name": "Blood Gavial"
+ },
+ {
+  "id": "blood-hunter",
+  "name": "Blood Hunter"
+ },
+ {
+  "id": "boogeyman",
+  "name": "Boogeyman"
+ },
+ {
+  "id": "cannibal",
+  "name": "Cannibal"
+ },
+ {
+  "id": "cenobite",
+  "name": "Cenobite"
+ },
+ {
+  "id": "chandra",
+  "name": "Chandra"
+ },
+ {
+  "id": "clay-golem",
+  "name": "Clay Golem"
+ },
+ {
+  "id": "cloud-dragon",
+  "name": "Cloud Dragon"
+ },
+ {
+  "id": "cockatrice",
+  "name": "Cockatrice"
+ },
+ {
+  "id": "crimson-uhlan",
+  "name": "Crimson Uhlan"
+ },
+ {
+  "id": "crystal-dragon",
+  "name": "Crystal Dragon"
+ },
+ {
+  "id": "cyclops",
+  "name": "Cyclops"
+ },
+ {
+  "id": "dark-dragon",
+  "name": "Dark Dragon"
+ },
+ {
+  "id": "dark-stalker",
+  "name": "Dark Stalker"
+ },
+ {
+  "id": "death-eater",
+  "name": "Death Eater"
+ },
+ {
+  "id": "dragoon-m",
+  "name": "Dragoon (M)"
+ },
+ {
+  "id": "dreadnought",
+  "name": "Dreadnought"
+ },
+ {
+  "id": "earth-dragon",
+  "name": "Earth Dragon"
+ },
+ {
+  "id": "enja",
+  "name": "Enja"
+ },
+ {
+  "id": "ethereal-vision",
+  "name": "Ethereal Vision"
+ },
+ {
+  "id": "ethereal-vision-f",
+  "name": "Ethereal Vision (F)"
+ },
+ {
+  "id": "ethereal-vision-m",
+  "name": "Ethereal Vision (M)"
+ },
+ {
+  "id": "executioner",
+  "name": "Executioner"
+ },
+ {
+  "id": "faerie-familiar",
+  "name": "Faerie Familiar"
+ },
+ {
+  "id": "fairy-rogue",
+  "name": "Fairy Rogue"
+ },
+ {
+  "id": "flame-dragon",
+  "name": "Flame Dragon"
+ },
+ {
+  "id": "flesh-golem",
+  "name": "Flesh Golem"
+ },
+ {
+  "id": "flood-dragon",
+  "name": "Flood Dragon"
+ },
+ {
+  "id": "frost-dragon",
+  "name": "Frost Dragon"
+ },
+ {
+  "id": "fusilier-f",
+  "name": "Fusilier (F)"
+ },
+ {
+  "id": "fusilier-m",
+  "name": "Fusilier (M)"
+ },
+ {
+  "id": "georges",
+  "name": "Georges"
+ },
+ {
+  "id": "ghost-enchantress",
+  "name": "Ghost Enchantress"
+ },
+ {
+  "id": "gladiator",
+  "name": "Gladiator"
+ },
+ {
+  "id": "golem",
+  "name": "Golem"
+ },
+ {
+  "id": "gorgon",
+  "name": "Gorgon"
+ },
+ {
+  "id": "gremlin-familiar",
+  "name": "Gremlin Familiar"
+ },
+ {
+  "id": "gremlin-rogue",
+  "name": "Gremlin Rogue"
+ },
+ {
+  "id": "grim-reaper",
+  "name": "Grim Reaper"
+ },
+ {
+  "id": "gryphon",
+  "name": "Gryphon"
+ },
+ {
+  "id": "human-witch-king",
+  "name": "Human Witch King"
+ },
+ {
+  "id": "human-witch-queen",
+  "name": "Human Witch Queen"
+ },
+ {
+  "id": "hydra",
+  "name": "Hydra"
+ },
+ {
+  "id": "hyppogriph",
+  "name": "Hyppogriph"
+ },
+ {
+  "id": "ifrit",
+  "name": "Ifrit"
+ },
+ {
+  "id": "ijana",
+  "name": "Ijana"
+ },
+ {
+  "id": "incubus",
+  "name": "Incubus"
+ },
+ {
+  "id": "iron-fist",
+  "name": "Iron Fist"
+ },
+ {
+  "id": "iron-golem",
+  "name": "Iron Golem"
+ },
+ {
+  "id": "kill-seeker",
+  "name": "Kill Seeker"
+ },
+ {
+  "id": "kraken",
+  "name": "Kraken"
+ },
+ {
+  "id": "lamia-archer",
+  "name": "Lamia Archer"
+ },
+ {
+  "id": "lamia-hoplite",
+  "name": "Lamia Hoplite"
+ },
+ {
+  "id": "lamia-juggernaut",
+  "name": "Lamia Juggernaut"
+ },
+ {
+  "id": "lamia-matriarch",
+  "name": "Lamia Matriarch"
+ },
+ {
+  "id": "lamia-witch",
+  "name": "Lamia Witch"
+ },
+ {
+  "id": "leon",
+  "name": "Leon"
+ },
+ {
+  "id": "lich-f",
+  "name": "Lich (F)"
+ },
+ {
+  "id": "lich-m",
+  "name": "Lich (M)"
+ },
+ {
+  "id": "lich-king",
+  "name": "Lich King"
+ },
+ {
+  "id": "lich-queen",
+  "name": "Lich Queen"
+ },
+ {
+  "id": "lizard-berserker",
+  "name": "Lizard Berserker"
+ },
+ {
+  "id": "lizard-hoplite",
+  "name": "Lizard Hoplite"
+ },
+ {
+  "id": "lizard-juggernaut",
+  "name": "Lizard Juggernaut"
+ },
+ {
+  "id": "lizard-patriarch",
+  "name": "Lizard Patriarch"
+ },
+ {
+  "id": "lizard-warrior",
+  "name": "Lizard Warrior"
+ },
+ {
+  "id": "lobos",
+  "name": "Lobos"
+ },
+ {
+  "id": "loremaster",
+  "name": "Loremaster"
+ },
+ {
+  "id": "lygenstzel",
+  "name": "Lygenstzel"
+ },
+ {
+  "id": "naga",
+  "name": "Naga"
+ },
+ {
+  "id": "nathalork",
+  "name": "Nathalork"
+ },
+ {
+  "id": "necromancer-f",
+  "name": "Necromancer (F)"
+ },
+ {
+  "id": "necromancer-m",
+  "name": "Necromancer (M)"
+ },
+ {
+  "id": "night-crow",
+  "name": "Night Crow"
+ },
+ {
+  "id": "ninja",
+  "name": "Ninja"
+ },
+ {
+  "id": "nybeth",
+  "name": "Nybeth"
+ },
+ {
+  "id": "octopus",
+  "name": "Octopus"
+ },
+ {
+  "id": "onyx-dragon",
+  "name": "Onyx Dragon"
+ },
+ {
+  "id": "orc-archer",
+  "name": "Orc Archer"
+ },
+ {
+  "id": "orc-berserker",
+  "name": "Orc Berserker"
+ },
+ {
+  "id": "orc-hoplite",
+  "name": "Orc Hoplite"
+ },
+ {
+  "id": "orc-juggernaut",
+  "name": "Orc Juggernaut"
+ },
+ {
+  "id": "orc-patriarch",
+  "name": "Orc Patriarch"
+ },
+ {
+  "id": "orc-rune-fencer",
+  "name": "Orc Rune Fencer"
+ },
+ {
+  "id": "orc-terror-knight",
+  "name": "Orc Terror Knight"
+ },
+ {
+  "id": "orc-warrior",
+  "name": "Orc Warrior"
+ },
+ {
+  "id": "orc-wizard",
+  "name": "Orc Wizard"
+ },
+ {
+  "id": "phoenix",
+  "name": "Phoenix"
+ },
+ {
+  "id": "pumpkin-familiar",
+  "name": "Pumpkin Familiar"
+ },
+ {
+  "id": "rakshas",
+  "name": "Rakshas"
+ },
+ {
+  "id": "rodrick",
+  "name": "Rodrick"
+ },
+ {
+  "id": "rogue-f",
+  "name": "Rogue (F)"
+ },
+ {
+  "id": "rogue-m",
+  "name": "Rogue (M)"
+ },
+ {
+  "id": "rukh",
+  "name": "Rukh"
+ },
+ {
+  "id": "rune-fencer-m",
+  "name": "Rune Fencer (M)"
+ },
+ {
+  "id": "saranga",
+  "name": "Saranga"
+ },
+ {
+  "id": "scylla",
+  "name": "Scylla"
+ },
+ {
+  "id": "shadow-knight",
+  "name": "Shadow Knight"
+ },
+ {
+  "id": "sibyl-josephine",
+  "name": "Sibyl Josephine"
+ },
+ {
+  "id": "skeleton-archer",
+  "name": "Skeleton Archer"
+ },
+ {
+  "id": "skeleton-knight",
+  "name": "Skeleton Knight"
+ },
+ {
+  "id": "skeleton-terror-knight",
+  "name": "Skeleton Terror Knight"
+ },
+ {
+  "id": "skeleton-warrior",
+  "name": "Skeleton Warrior"
+ },
+ {
+  "id": "sniper",
+  "name": "Sniper"
+ },
+ {
+  "id": "stone-golem",
+  "name": "Stone Golem"
+ },
+ {
+  "id": "thunder-dragon",
+  "name": "Thunder Dragon"
+ },
+ {
+  "id": "titan",
+  "name": "Titan"
+ },
+ {
+  "id": "tlaloc",
+  "name": "Tlaloc"
+ },
+ {
+  "id": "uruk",
+  "name": "Uruk"
+ },
+ {
+  "id": "vainateya",
+  "name": "Vainateya"
+ },
+ {
+  "id": "valkyrie",
+  "name": "Valkyrie"
+ },
+ {
+  "id": "vartan",
+  "name": "Vartan"
+ },
+ {
+  "id": "vayu",
+  "name": "Vayu"
+ },
+ {
+  "id": "vija",
+  "name": "Vija"
+ },
+ {
+  "id": "warlock",
+  "name": "Warlock"
+ },
+ {
+  "id": "warlock-ghost",
+  "name": "Warlock Ghost"
+ },
+ {
+  "id": "warrior-f",
+  "name": "Warrior (F)"
+ },
+ {
+  "id": "warrior-m",
+  "name": "Warrior (M)"
+ },
+ {
+  "id": "wight",
+  "name": "Wight"
+ },
+ {
+  "id": "winged-archer",
+  "name": "Winged Archer"
+ },
+ {
+  "id": "winged-archer-bow",
+  "name": "Winged Archer (Bow)"
+ },
+ {
+  "id": "winged-archer-crossbow",
+  "name": "Winged Archer (Crossbow)"
+ },
+ {
+  "id": "winged-beast-tamer",
+  "name": "Winged Beast Tamer"
+ },
+ {
+  "id": "winged-cleric",
+  "name": "Winged Cleric"
+ },
+ {
+  "id": "winged-rune-fencer",
+  "name": "Winged Rune Fencer"
+ },
+ {
+  "id": "winged-wizard",
+  "name": "Winged Wizard"
+ },
+ {
+  "id": "witch",
+  "name": "Witch"
+ },
+ {
+  "id": "witch-ghost",
+  "name": "Witch Ghost"
+ },
+ {
+  "id": "wizard-f",
+  "name": "Wizard (F)"
+ },
+ {
+  "id": "wizard-m",
+  "name": "Wizard (M)"
+ },
+ {
+  "id": "wizard-ghost",
+  "name": "Wizard Ghost"
+ },
+ {
+  "id": "wraith",
+  "name": "Wraith"
+ },
+ {
+  "id": "xaebos",
+  "name": "Xaebos"
+ },
+ {
+  "id": "xolotl",
+  "name": "Xolotl"
+ }
+]

@@ -1,0 +1,3959 @@
+{
+ "id": "san-bronsa",
+ "name": "San Bronsa",
+ "short": "San Bronsa",
+ "areas": [
+  {
+   "id": "tower",
+   "title": "Tower of Law Eternal"
+  },
+  {
+   "id": "ruins",
+   "title": "Floating Ruins"
+  }
+ ],
+ "notes": [
+  "Read positions from the top-down view; they count from 0. Panned left, they are (Y, X): Y down from the top, X in from the right. Panned right, they are (X, Y): X from the left, Y down from the top.",
+  "The first row and column are hard to spot on these maps, so allow one tile either way."
+ ],
+ "battles": [
+  {
+   "id": "san-bronsa-tower-of-law-eternal-1f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 1F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      12,
+      8
+     ],
+     "drops": [
+      {
+       "item": "ensanguined-rood",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "gryphon",
+     "pos": [
+      3,
+      14
+     ],
+     "drops": [
+      {
+       "item": "bolon",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "gryphon",
+     "pos": [
+      1,
+      7
+     ],
+     "drops": [
+      {
+       "item": "bolon",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "gryphon",
+     "pos": [
+      3,
+      1
+     ],
+     "drops": [
+      {
+       "item": "bolon",
+       "rate": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-2f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 2F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      3,
+      3
+     ],
+     "drops": [
+      {
+       "item": "cavaquinho",
+       "rate": 35
+      },
+      {
+       "item": "sparksphere-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-archer",
+     "pos": [
+      2,
+      4
+     ],
+     "drops": [
+      {
+       "item": "cavaquinho",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "cloud-dragon",
+     "pos": [
+      4,
+      1
+     ],
+     "drops": [
+      {
+       "item": "windwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "winged-beast-tamer",
+     "pos": [
+      4,
+      5
+     ],
+     "drops": [
+      {
+       "item": "cavaquinho",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      3,
+      2
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-i",
+       "rate": 35
+      },
+      {
+       "item": "vulcan-lance-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      3,
+      10
+     ],
+     "drops": [
+      {
+       "item": "cavaquinho",
+       "rate": 35
+      },
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "winged-wizard",
+     "pos": [
+      2,
+      9
+     ],
+     "drops": [
+      {
+       "item": "vulcan-lance-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-wizard",
+     "pos": [
+      2,
+      11
+     ],
+     "drops": [
+      {
+       "item": "sparksphere-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-hoplite",
+     "pos": [
+      4,
+      9
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "earth-dragon",
+     "pos": [
+      11,
+      11
+     ],
+     "drops": [
+      {
+       "item": "cragwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-3f-line-up-1",
+   "area": "tower",
+   "label": "Tower of Law Eternal 3F",
+   "chapter": "coda",
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "warlock",
+     "pos": [
+      3,
+      1
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "witch",
+     "pos": [
+      1,
+      3
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-3f-line-up-2",
+   "area": "tower",
+   "label": "Tower of Law Eternal 3F",
+   "chapter": "coda",
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      4,
+      4
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      2,
+      4
+     ],
+     "drops": [
+      {
+       "item": "seal-of-rebirth",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      15,
+      2
+     ],
+     "drops": [
+      {
+       "item": "deadshot-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "thunder-dragon",
+     "pos": [
+      17,
+      3
+     ],
+     "drops": [
+      {
+       "item": "stormwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      2,
+      15
+     ],
+     "drops": [
+      {
+       "item": "deadshot-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      3,
+      16
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "orc-berserker",
+     "pos": [
+      13,
+      3
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-i",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      12,
+      5
+     ],
+     "drops": [
+      {
+       "item": "lightning-bow-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-berserker",
+     "pos": [
+      2,
+      12
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-i",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      5,
+      13
+     ],
+     "drops": [
+      {
+       "item": "lightning-bow-iv",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-4f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 4F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      6,
+      4
+     ],
+     "drops": [
+      {
+       "item": "aquablast-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      8,
+      4
+     ],
+     "drops": [
+      {
+       "item": "iceblast-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      6,
+      8
+     ],
+     "drops": [
+      {
+       "item": "iceblast-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      8,
+      8
+     ],
+     "drops": [
+      {
+       "item": "aquablast-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      2,
+      9
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      12,
+      9
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "flame-dragon",
+     "pos": [
+      5,
+      10
+     ],
+     "drops": [
+      {
+       "item": "firewyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "frost-dragon",
+     "pos": [
+      9,
+      10
+     ],
+     "drops": [
+      {
+       "item": "icewyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-5f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 5F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "winged-wizard",
+     "pos": [
+      4,
+      16
+     ],
+     "drops": [
+      {
+       "item": "spiritsurge-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-wizard",
+     "pos": [
+      2,
+      4
+     ],
+     "drops": [
+      {
+       "item": "spiritsurge-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      15,
+      14
+     ],
+     "drops": [
+      {
+       "item": "bolon",
+       "rate": 35
+      },
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      13,
+      7
+     ],
+     "drops": [
+      {
+       "item": "bolon",
+       "rate": 35
+      },
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      14,
+      5
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-i",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      11,
+      4
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-i",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "gryphon",
+     "pos": [
+      23,
+      4
+     ],
+     "drops": [
+      {
+       "item": "bolon",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      29,
+      2
+     ],
+     "drops": [
+      {
+       "item": "bolon",
+       "rate": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-6f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 6F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "baldur-golem",
+     "pos": [
+      5,
+      12
+     ],
+     "drops": [
+      {
+       "item": "magesteels-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      3,
+      10
+     ],
+     "drops": [
+      {
+       "item": "word-of-pain-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "baldur-golem",
+     "pos": [
+      5,
+      4
+     ],
+     "drops": [
+      {
+       "item": "magesteels-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      3,
+      6
+     ],
+     "drops": [
+      {
+       "item": "word-of-pain-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      12,
+      9
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      12,
+      7
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer",
+     "pos": [
+      9,
+      14
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-i",
+       "rate": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-7f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 7F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      7,
+      3
+     ],
+     "drops": [
+      {
+       "item": "firestorm-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      5,
+      4
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      9,
+      4
+     ],
+     "drops": [
+      {
+       "item": "cragfall-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-juggernaut",
+     "pos": [
+      4,
+      5
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      6,
+      6
+     ],
+     "drops": [
+      {
+       "item": "firestorm-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      8,
+      6
+     ],
+     "drops": [
+      {
+       "item": "cragfall-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "arc-dragon",
+     "pos": [
+      2,
+      8
+     ],
+     "drops": [
+      {
+       "item": "gleamwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "arc-dragon",
+     "pos": [
+      12,
+      8
+     ],
+     "drops": [
+      {
+       "item": "gleamwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      2,
+      4
+     ],
+     "drops": [
+      {
+       "item": "ensanguined-rood",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-8f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 8F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      4,
+      15
+     ],
+     "drops": [
+      {
+       "item": "tornado-iv",
+       "rate": 30
+      },
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      6,
+      15
+     ],
+     "drops": [
+      {
+       "item": "tornado-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      4,
+      23
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-i",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      6,
+      23
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-i",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "dark-dragon",
+     "pos": [
+      5,
+      18
+     ],
+     "drops": [
+      {
+       "item": "thunderflare-iv",
+       "rate": 30
+      },
+      {
+       "item": "gloomwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "dark-dragon",
+     "pos": [
+      5,
+      14
+     ],
+     "drops": [
+      {
+       "item": "thunderflare-iv",
+       "rate": 30
+      },
+      {
+       "item": "gloomwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-9f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 9F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "wizard-ghost",
+     "pos": [
+      6,
+      3
+     ],
+     "drops": [
+      {
+       "item": "acid-rain-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ghost-enchantress",
+     "pos": [
+      2,
+      4
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-i",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      4,
+      2
+     ],
+     "drops": [
+      {
+       "item": "acid-rain-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "cyclops",
+     "pos": [
+      3,
+      13
+     ],
+     "drops": [
+      {
+       "item": "avalanche-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "cyclops",
+     "pos": [
+      6,
+      14
+     ],
+     "drops": [
+      {
+       "item": "avalanche-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      3,
+      8
+     ],
+     "drops": [
+      {
+       "item": "seal-of-rebirth",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-10f-line-up-1",
+   "area": "tower",
+   "label": "Tower of Law Eternal 10F",
+   "chapter": "coda",
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      13,
+      9
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-10f-line-up-2",
+   "area": "tower",
+   "label": "Tower of Law Eternal 10F",
+   "chapter": "coda",
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "flame-dragon",
+     "pos": [
+      11,
+      5
+     ],
+     "drops": [
+      {
+       "item": "firewyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "frost-dragon",
+     "pos": [
+      7,
+      6
+     ],
+     "drops": [
+      {
+       "item": "icewyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      4,
+      12
+     ],
+     "drops": [
+      {
+       "item": "judgement-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      13,
+      12
+     ],
+     "drops": [
+      {
+       "item": "judgement-iv",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-11f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 11F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "skeleton-terror-knight",
+     "pos": [
+      10,
+      10
+     ],
+     "drops": [
+      {
+       "item": "meteor-strike-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "wizard-ghost",
+     "pos": [
+      4,
+      5
+     ],
+     "drops": [
+      {
+       "item": "nullify-strike",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ghost-enchantress",
+     "pos": [
+      2,
+      10
+     ],
+     "drops": [
+      {
+       "item": "nullify-strike",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "witch-ghost",
+     "pos": [
+      11,
+      15
+     ],
+     "drops": [
+      {
+       "item": "meteor-strike-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "cloud-dragon",
+     "pos": [
+      6,
+      13
+     ],
+     "drops": [
+      {
+       "item": "windwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "earth-dragon",
+     "pos": [
+      7,
+      11
+     ],
+     "drops": [
+      {
+       "item": "cragwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "thunder-dragon",
+     "pos": [
+      4,
+      8
+     ],
+     "drops": [
+      {
+       "item": "stormwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "flame-dragon",
+     "pos": [
+      13,
+      2
+     ],
+     "drops": [
+      {
+       "item": "firewyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "frost-dragon",
+     "pos": [
+      6,
+      5
+     ],
+     "drops": [
+      {
+       "item": "icewyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-12f-line-up-1",
+   "area": "tower",
+   "label": "Tower of Law Eternal 12F",
+   "chapter": "coda",
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      3,
+      7
+     ],
+     "drops": [
+      {
+       "item": "putrify-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      6,
+      1
+     ],
+     "drops": [
+      {
+       "item": "putrify-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-12f-line-up-2",
+   "area": "tower",
+   "label": "Tower of Law Eternal 12F",
+   "chapter": "coda",
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "orc-wizard",
+     "pos": [
+      3,
+      5
+     ],
+     "drops": [
+      {
+       "item": "teleport",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      4,
+      8
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      2,
+      11
+     ],
+     "drops": [
+      {
+       "item": "teleport",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      2,
+      6
+     ],
+     "drops": [
+      {
+       "item": "negate-spell",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "baldur-golem",
+     "pos": [
+      9,
+      13
+     ],
+     "drops": [
+      {
+       "item": "magesteels-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      6,
+      10
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "orc-juggernaut",
+     "pos": [
+      6,
+      7
+     ],
+     "drops": [
+      {
+       "item": "negate-spell",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-terror-knight",
+     "pos": [
+      5,
+      4
+     ],
+     "drops": [
+      {
+       "item": "ensanguined-rood",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-tower-of-law-eternal-13f",
+   "area": "tower",
+   "label": "Tower of Law Eternal 13F",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      7,
+      6
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      7,
+      10
+     ],
+     "drops": [
+      {
+       "item": "heal-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      5,
+      4
+     ],
+     "drops": [
+      {
+       "item": "heal-iv",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      6,
+      13
+     ],
+     "drops": [
+      {
+       "item": "heavenly-judge",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      9,
+      12
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      3,
+      9
+     ],
+     "drops": [
+      {
+       "item": "heavenly-judge",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-1",
+   "area": "ruins",
+   "label": "Floating Ruins 1",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "winged-wizard",
+     "pos": [
+      1,
+      4
+     ],
+     "drops": [
+      {
+       "item": "gaia-strike-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-cleric",
+     "pos": [
+      3,
+      1
+     ],
+     "drops": [
+      {
+       "item": "zephyros",
+       "rate": 35
+      },
+      {
+       "item": "musical-instruments-ii",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer",
+     "pos": [
+      6,
+      2
+     ],
+     "drops": [
+      {
+       "item": "gaia-strike-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-berserker",
+     "pos": [
+      9,
+      4
+     ],
+     "drops": [
+      {
+       "item": "titania-mail",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer",
+     "pos": [
+      2,
+      6
+     ],
+     "drops": [
+      {
+       "item": "titania-mail",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "gorgon",
+     "pos": [
+      19,
+      3
+     ],
+     "drops": [
+      {
+       "item": "rabanas-tanbur",
+       "rate": 10
+      },
+      {
+       "item": "annihilation-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "rukh",
+     "pos": [
+      20,
+      16
+     ],
+     "drops": [
+      {
+       "item": "zephyros",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "scylla",
+     "pos": [
+      20,
+      4
+     ],
+     "drops": [
+      {
+       "item": "zephyros",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      14,
+      6
+     ],
+     "drops": [
+      {
+       "item": "snipe-gators",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "rukh",
+     "pos": [
+      21,
+      22
+     ],
+     "drops": [
+      {
+       "item": "annihilation-ii",
+       "rate": 30
+      },
+      {
+       "item": "zephyros",
+       "rate": 35
+      }
+     ]
+    },
+    {
+     "enemy": "winged-beast-tamer",
+     "pos": [
+      19,
+      24
+     ],
+     "drops": [
+      {
+       "item": "snipe-bracers",
+       "rate": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-2",
+   "area": "ruins",
+   "label": "Floating Ruins 2",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "scylla",
+     "pos": [
+      5,
+      4
+     ],
+     "drops": [
+      {
+       "item": "vortex-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "scylla",
+     "pos": [
+      7,
+      8
+     ],
+     "drops": [
+      {
+       "item": "tempest-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-terror-knight",
+     "pos": [
+      11,
+      5
+     ],
+     "drops": [
+      {
+       "item": "rabanas-tanbur",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "orc-juggernaut",
+     "pos": [
+      12,
+      3
+     ],
+     "drops": [
+      {
+       "item": "titania-mail",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-archer",
+     "pos": [
+      8,
+      3
+     ],
+     "drops": [
+      {
+       "item": "snipe-bracers",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-archer",
+     "pos": [
+      5,
+      11
+     ],
+     "drops": [
+      {
+       "item": "snipe-gators",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "hyppogriph",
+     "pos": [
+      4,
+      15
+     ],
+     "drops": [
+      {
+       "item": "tempest-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      15,
+      14
+     ],
+     "drops": [
+      {
+       "item": "seal-of-rebirth",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      14,
+      20
+     ],
+     "drops": [
+      {
+       "item": "vortex-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-3",
+   "area": "ruins",
+   "label": "Floating Ruins 3",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "crystal-dragon",
+     "pos": [
+      9,
+      5
+     ],
+     "drops": [
+      {
+       "item": "snipe-bracers",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-cleric",
+     "pos": [
+      4,
+      8
+     ],
+     "drops": [
+      {
+       "item": "barad",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      6,
+      4
+     ],
+     "drops": [
+      {
+       "item": "titania-mail",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      13,
+      8
+     ],
+     "drops": [
+      {
+       "item": "deluge-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "crystal-dragon",
+     "pos": [
+      16,
+      11
+     ],
+     "drops": [
+      {
+       "item": "musical-instruments-ii",
+       "rate": 15
+      },
+      {
+       "item": "iceover-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      14,
+      9
+     ],
+     "drops": [
+      {
+       "item": "snipe-gators",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "hyppogriph",
+     "pos": [
+      13,
+      3
+     ],
+     "drops": [
+      {
+       "item": "rabanas-tanbur",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "hyppogriph",
+     "pos": [
+      4,
+      12
+     ],
+     "drops": [
+      {
+       "item": "thanatos-armor",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      15,
+      6
+     ],
+     "drops": [
+      {
+       "item": "deluge-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      7,
+      12
+     ],
+     "drops": [
+      {
+       "item": "iceover-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-4-heavens-fork",
+   "area": "ruins",
+   "label": "Floating Ruins 4",
+   "chapter": "coda",
+   "variant": {
+    "kind": "fork",
+    "label": "Heaven’s Fork"
+   },
+   "boss": true,
+   "note": "To access this battle, you’ll need a Heaven’s Fork.",
+   "enemies": [
+    {
+     "enemy": "vayu",
+     "pos": [
+      4,
+      6
+     ],
+     "drops": [
+      {
+       "item": "pavana",
+       "rate": 30
+      },
+      {
+       "item": "daedalus-pinion",
+       "rate": 25
+      },
+      {
+       "item": "daedalus-rack",
+       "rate": 25
+      },
+      {
+       "item": "orichalcum",
+       "rate": 30
+      },
+      {
+       "item": "vortex-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-4",
+   "area": "ruins",
+   "label": "Floating Ruins 4",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "kraken",
+     "pos": [
+      7,
+      7
+     ],
+     "drops": [
+      {
+       "item": "snipe-bracers",
+       "rate": 40
+      },
+      {
+       "item": "sacrifice",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "kraken",
+     "pos": [
+      5,
+      8
+     ],
+     "drops": [
+      {
+       "item": "snipe-gators",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "kraken",
+     "pos": [
+      9,
+      9
+     ],
+     "drops": [
+      {
+       "item": "snipe-bracers",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-archer",
+     "pos": [
+      9,
+      5
+     ],
+     "drops": [
+      {
+       "item": "snipe-gators",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "orc-archer",
+     "pos": [
+      12,
+      8
+     ],
+     "drops": [
+      {
+       "item": "barad",
+       "rate": 20
+      },
+      {
+       "item": "sacrifice",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      22,
+      8
+     ],
+     "drops": [
+      {
+       "item": "titania-mail",
+       "rate": 10
+      },
+      {
+       "item": "starfall-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "crystal-dragon",
+     "pos": [
+      19,
+      8
+     ],
+     "drops": [
+      {
+       "item": "starfall-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-berserker",
+     "pos": [
+      16,
+      6
+     ],
+     "drops": [
+      {
+       "item": "veritas",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      19,
+      11
+     ],
+     "drops": [
+      {
+       "item": "thanatos-armor",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      16,
+      3
+     ],
+     "drops": [
+      {
+       "item": "rabanas-tanbur",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      2,
+      12
+     ],
+     "drops": [
+      {
+       "item": "rabanas-tanbur",
+       "rate": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-5",
+   "area": "ruins",
+   "label": "Floating Ruins 5",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "gorgon",
+     "pos": [
+      4,
+      18
+     ],
+     "drops": [
+      {
+       "item": "somber-chacarera",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "golem",
+     "pos": [
+      8,
+      16
+     ],
+     "drops": [
+      {
+       "item": "snipe-gators",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "golem",
+     "pos": [
+      8,
+      11
+     ],
+     "drops": [
+      {
+       "item": "thanatos-armor",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-beast-tamer",
+     "pos": [
+      11,
+      12
+     ],
+     "drops": [
+      {
+       "item": "veritas",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      9,
+      8
+     ],
+     "drops": [
+      {
+       "item": "gift-of-renewal",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      16,
+      5
+     ],
+     "drops": [
+      {
+       "item": "rabanas-tanbur",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      14,
+      9
+     ],
+     "drops": [
+      {
+       "item": "barad",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      3,
+      4
+     ],
+     "drops": [
+      {
+       "item": "ensanguined-rood",
+       "rate": 15
+      },
+      {
+       "item": "gift-of-renewal",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      14,
+      4
+     ],
+     "drops": [
+      {
+       "item": "snipe-bracers",
+       "rate": 30
+      },
+      {
+       "item": "somber-chacarera",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer",
+     "pos": [
+      18,
+      3
+     ],
+     "drops": [
+      {
+       "item": "heavenly-judge-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer",
+     "pos": [
+      8,
+      21
+     ],
+     "drops": [
+      {
+       "item": "heavenly-judge-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-6",
+   "area": "ruins",
+   "label": "Floating Ruins 6",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "naga",
+     "pos": [
+      5,
+      13
+     ],
+     "drops": [
+      {
+       "item": "thanatos-armor",
+       "rate": 40
+      },
+      {
+       "item": "salamander-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "naga",
+     "pos": [
+      8,
+      11
+     ],
+     "drops": [
+      {
+       "item": "snipe-bracers",
+       "rate": 20
+      },
+      {
+       "item": "gnome-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "blood-gavial",
+     "pos": [
+      6,
+      22
+     ],
+     "drops": [
+      {
+       "item": "gnome-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      7,
+      20
+     ],
+     "drops": [
+      {
+       "item": "snipe-gators",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "winged-cleric",
+     "pos": [
+      3,
+      17
+     ],
+     "drops": [
+      {
+       "item": "thanatos-armor",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      2,
+      3
+     ],
+     "drops": [
+      {
+       "item": "rabanas-tanbur",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "blood-gavial",
+     "pos": [
+      5,
+      3
+     ],
+     "drops": [
+      {
+       "item": "salamander-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-berserker",
+     "pos": [
+      4,
+      7
+     ],
+     "drops": [
+      {
+       "item": "veritas",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-beast-tamer",
+     "pos": [
+      1,
+      19
+     ],
+     "drops": [
+      {
+       "item": "barad",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "winged-beast-tamer",
+     "pos": [
+      7,
+      2
+     ],
+     "drops": [
+      {
+       "item": "barad",
+       "rate": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-7",
+   "area": "ruins",
+   "label": "Floating Ruins 7",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "crystal-dragon",
+     "pos": [
+      8,
+      4
+     ],
+     "drops": [
+      {
+       "item": "sylphide-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "crystal-dragon",
+     "pos": [
+      6,
+      7
+     ],
+     "drops": [
+      {
+       "item": "veritas",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      2,
+      4
+     ],
+     "drops": [
+      {
+       "item": "thunderbird-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      2,
+      2
+     ],
+     "drops": [
+      {
+       "item": "thunderbird-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      3,
+      6
+     ],
+     "drops": [
+      {
+       "item": "sylphide-ii",
+       "rate": 30
+      },
+      {
+       "item": "seal-of-rebirth",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "winged-cleric",
+     "pos": [
+      4,
+      1
+     ],
+     "drops": [
+      {
+       "item": "barad",
+       "rate": 30
+      },
+      {
+       "item": "snipe-bracers",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "rukh",
+     "pos": [
+      7,
+      12
+     ],
+     "drops": [
+      {
+       "item": "thanatos-armor",
+       "rate": 30
+      },
+      {
+       "item": "codex-of-jewelry-iii",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "rukh",
+     "pos": [
+      9,
+      15
+     ],
+     "drops": [
+      {
+       "item": "veritas",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      8,
+      17
+     ],
+     "drops": [
+      {
+       "item": "rabanas-tanbur",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      10,
+      14
+     ],
+     "drops": [
+      {
+       "item": "snipe-gators",
+       "rate": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-8-heavens-fork",
+   "area": "ruins",
+   "label": "Floating Ruins 8",
+   "chapter": "coda",
+   "variant": {
+    "kind": "fork",
+    "label": "Heaven’s Fork"
+   },
+   "boss": true,
+   "note": "To access this battle, you’ll need a Heaven’s Fork.",
+   "enemies": [
+    {
+     "enemy": "rakshas",
+     "pos": [
+      13,
+      19
+     ],
+     "drops": [
+      {
+       "item": "bakasura",
+       "rate": 30
+      },
+      {
+       "item": "daedalus-pinion",
+       "rate": 25
+      },
+      {
+       "item": "daedalus-rack",
+       "rate": 25
+      },
+      {
+       "item": "orichalcum",
+       "rate": 30
+      },
+      {
+       "item": "tempest-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-8",
+   "area": "ruins",
+   "label": "Floating Ruins 8",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      17,
+      3
+     ],
+     "drops": [
+      {
+       "item": "abunas-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "winged-wizard",
+     "pos": [
+      20,
+      3
+     ],
+     "drops": [
+      {
+       "item": "wendigo-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-wizard",
+     "pos": [
+      5,
+      21
+     ],
+     "drops": [
+      {
+       "item": "undine-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-cleric",
+     "pos": [
+      6,
+      25
+     ],
+     "drops": [
+      {
+       "item": "cat-o-nine-tails",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      1,
+      9
+     ],
+     "drops": [
+      {
+       "item": "barad",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "basilisk",
+     "pos": [
+      4,
+      9
+     ],
+     "drops": [
+      {
+       "item": "veritas",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "scylla",
+     "pos": [
+      10,
+      10
+     ],
+     "drops": [
+      {
+       "item": "thanatos-armor",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      13,
+      19
+     ],
+     "drops": [
+      {
+       "item": "undine-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      11,
+      3
+     ],
+     "drops": [
+      {
+       "item": "wendigo-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-9",
+   "area": "ruins",
+   "label": "Floating Ruins 9",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      4,
+      1
+     ],
+     "drops": [
+      {
+       "item": "abunas-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      14,
+      5
+     ],
+     "drops": [
+      {
+       "item": "major-heal-iii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      1,
+      13
+     ],
+     "drops": [
+      {
+       "item": "abunas-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      2,
+      13
+     ],
+     "drops": [
+      {
+       "item": "resurrect-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "phoenix",
+     "pos": [
+      2,
+      25
+     ],
+     "drops": [
+      {
+       "item": "thanatos-armor",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "phoenix",
+     "pos": [
+      6,
+      25
+     ],
+     "drops": [
+      {
+       "item": "veritas",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "orc-wizard",
+     "pos": [
+      13,
+      22
+     ],
+     "drops": [
+      {
+       "item": "major-heal-iii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer",
+     "pos": [
+      4,
+      9
+     ],
+     "drops": [
+      {
+       "item": "barad",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer",
+     "pos": [
+      8,
+      8
+     ],
+     "drops": [
+      {
+       "item": "resurrect-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-berserker",
+     "pos": [
+      5,
+      13
+     ],
+     "drops": [
+      {
+       "item": "cat-o-nine-tails",
+       "rate": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-10",
+   "area": "ruins",
+   "label": "Floating Ruins 10",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "gorgon",
+     "pos": [
+      8,
+      12
+     ],
+     "drops": [
+      {
+       "item": "livelas-harp",
+       "rate": 10
+      },
+      {
+       "item": "shadowed-greaves",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "flesh-golem",
+     "pos": [
+      13,
+      11
+     ],
+     "drops": [
+      {
+       "item": "wisplight-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      11,
+      13
+     ],
+     "drops": [
+      {
+       "item": "escalating-sanat",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "basilisk",
+     "pos": [
+      5,
+      11
+     ],
+     "drops": [
+      {
+       "item": "longgun",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      3,
+      6
+     ],
+     "drops": [
+      {
+       "item": "abunas-mark",
+       "rate": 15
+      },
+      {
+       "item": "veritas",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      3,
+      9
+     ],
+     "drops": [
+      {
+       "item": "abunas-mark",
+       "rate": 15
+      },
+      {
+       "item": "cat-o-nine-tails",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      4,
+      1
+     ],
+     "drops": [
+      {
+       "item": "wisplight-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "basilisk",
+     "pos": [
+      25,
+      5
+     ],
+     "drops": [
+      {
+       "item": "garb-of-the-sages",
+       "rate": 10
+      },
+      {
+       "item": "escalating-sanat",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "gorgon",
+     "pos": [
+      23,
+      4
+     ],
+     "drops": [
+      {
+       "item": "leksars-beloved",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "orc-archer",
+     "pos": [
+      16,
+      2
+     ],
+     "drops": [
+      {
+       "item": "escalating-sanat",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-archer",
+     "pos": [
+      14,
+      4
+     ],
+     "drops": [
+      {
+       "item": "raed",
+       "rate": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-11",
+   "area": "ruins",
+   "label": "Floating Ruins 11",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "titan",
+     "pos": [
+      12,
+      2
+     ],
+     "drops": [
+      {
+       "item": "cat-o-nine-tails",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "titan",
+     "pos": [
+      9,
+      5
+     ],
+     "drops": [
+      {
+       "item": "cat-o-nine-tails",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-m",
+     "pos": [
+      3,
+      6
+     ],
+     "drops": [
+      {
+       "item": "poised-arabesque",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-f",
+     "pos": [
+      3,
+      8
+     ],
+     "drops": [
+      {
+       "item": "livelas-harp",
+       "rate": 20
+      },
+      {
+       "item": "raed",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer-crossbow",
+     "pos": [
+      2,
+      2
+     ],
+     "drops": [
+      {
+       "item": "longgun",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer-bow",
+     "pos": [
+      11,
+      8
+     ],
+     "drops": [
+      {
+       "item": "centeotls-rib",
+       "rate": 10
+      },
+      {
+       "item": "poised-arabesque",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "blood-gavial",
+     "pos": [
+      4,
+      14
+     ],
+     "drops": [
+      {
+       "item": "garb-of-the-sages",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      8,
+      15
+     ],
+     "drops": [
+      {
+       "item": "shadowed-greaves",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-f",
+     "pos": [
+      5,
+      1
+     ],
+     "drops": [
+      {
+       "item": "hellhound-ii",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "basilisk",
+     "pos": [
+      5,
+      6
+     ],
+     "drops": [
+      {
+       "item": "leksars-beloved",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "basilisk",
+     "pos": [
+      8,
+      9
+     ],
+     "drops": [
+      {
+       "item": "hellhound-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-12",
+   "area": "ruins",
+   "label": "Floating Ruins 12",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "ethereal-vision-m",
+     "pos": [
+      9,
+      3
+     ],
+     "drops": [
+      {
+       "item": "centeotls-rib",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-f",
+     "pos": [
+      7,
+      1
+     ],
+     "drops": [
+      {
+       "item": "leksars-beloved",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "arc-dragon",
+     "pos": [
+      14,
+      11
+     ],
+     "drops": [
+      {
+       "item": "garb-of-the-sages",
+       "rate": 30
+      },
+      {
+       "item": "gleamwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "dark-dragon",
+     "pos": [
+      8,
+      11
+     ],
+     "drops": [
+      {
+       "item": "raed",
+       "rate": 30
+      },
+      {
+       "item": "gloomwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "crystal-dragon",
+     "pos": [
+      11,
+      9
+     ],
+     "drops": [
+      {
+       "item": "longgun",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      17,
+      1
+     ],
+     "drops": [
+      {
+       "item": "livelas-harp",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "fairy-rogue",
+     "pos": [
+      5,
+      18
+     ],
+     "drops": [
+      {
+       "item": "shadowed-greaves",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      15,
+      7
+     ],
+     "drops": [
+      {
+       "item": "cat-o-nine-tails",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-13",
+   "area": "ruins",
+   "label": "Floating Ruins 13",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "gorgon",
+     "pos": [
+      4,
+      15
+     ],
+     "drops": [
+      {
+       "item": "longgun",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-m",
+     "pos": [
+      3,
+      14
+     ],
+     "drops": [
+      {
+       "item": "livelas-harp",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-m",
+     "pos": [
+      1,
+      15
+     ],
+     "drops": [
+      {
+       "item": "centeotls-rib",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-f",
+     "pos": [
+      6,
+      17
+     ],
+     "drops": [
+      {
+       "item": "leksars-beloved",
+       "rate": 40
+      },
+      {
+       "item": "raed",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "flesh-golem",
+     "pos": [
+      12,
+      3
+     ],
+     "drops": [
+      {
+       "item": "longgun",
+       "rate": 40
+      },
+      {
+       "item": "garb-of-the-sages",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "flesh-golem",
+     "pos": [
+      12,
+      5
+     ],
+     "drops": [
+      {
+       "item": "shadowed-greaves",
+       "rate": 40
+      },
+      {
+       "item": "livelas-harp",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "phoenix",
+     "pos": [
+      5,
+      1
+     ],
+     "drops": [
+      {
+       "item": "garb-of-the-sages",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "phoenix",
+     "pos": [
+      2,
+      8
+     ],
+     "drops": [
+      {
+       "item": "leksars-beloved",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "winged-beast-tamer",
+     "pos": [
+      3,
+      5
+     ],
+     "drops": [
+      {
+       "item": "cat-o-nine-tails",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "orc-archer",
+     "pos": [
+      7,
+      10
+     ],
+     "drops": [
+      {
+       "item": "raed",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      11,
+      2
+     ],
+     "drops": [
+      {
+       "item": "shadowed-greaves",
+       "rate": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-14-heavens-fork",
+   "area": "ruins",
+   "label": "Floating Ruins 14",
+   "chapter": "coda",
+   "variant": {
+    "kind": "fork",
+    "label": "Heaven’s Fork"
+   },
+   "boss": true,
+   "note": "To access this battle, you’ll need a Heaven’s Fork.",
+   "enemies": [
+    {
+     "enemy": "saranga",
+     "pos": [
+      3,
+      9
+     ],
+     "drops": [
+      {
+       "item": "pajra",
+       "rate": 30
+      },
+      {
+       "item": "daedalus-pinion",
+       "rate": 25
+      },
+      {
+       "item": "daedalus-rack",
+       "rate": 25
+      },
+      {
+       "item": "orichalcum",
+       "rate": 30
+      },
+      {
+       "item": "starfall-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-14",
+   "area": "ruins",
+   "label": "Floating Ruins 14",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "ethereal-vision-m",
+     "pos": [
+      18,
+      6
+     ],
+     "drops": [
+      {
+       "item": "centeotls-rib",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-f",
+     "pos": [
+      16,
+      5
+     ],
+     "drops": [
+      {
+       "item": "cat-o-nine-tails",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      8,
+      8
+     ],
+     "drops": [
+      {
+       "item": "garb-of-the-sages",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "orc-wizard",
+     "pos": [
+      13,
+      10
+     ],
+     "drops": [
+      {
+       "item": "leksars-beloved",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "flesh-golem",
+     "pos": [
+      8,
+      6
+     ],
+     "drops": [
+      {
+       "item": "shadowed-greaves",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "flesh-golem",
+     "pos": [
+      11,
+      3
+     ],
+     "drops": [
+      {
+       "item": "centeotls-rib",
+       "rate": 40
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-m",
+     "pos": [
+      4,
+      9
+     ],
+     "drops": [
+      {
+       "item": "livelas-harp",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer",
+     "pos": [
+      3,
+      20
+     ],
+     "drops": [
+      {
+       "item": "raed",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "winged-archer",
+     "pos": [
+      6,
+      17
+     ],
+     "drops": [
+      {
+       "item": "longgun",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-15",
+   "area": "ruins",
+   "label": "Floating Ruins 15",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "flesh-golem",
+     "pos": [
+      2,
+      12
+     ],
+     "drops": [
+      {
+       "item": "livelas-harp",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      5,
+      17
+     ],
+     "drops": [
+      {
+       "item": "shadowed-greaves",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-rogue",
+     "pos": [
+      13,
+      17
+     ],
+     "drops": [
+      {
+       "item": "centeotls-rib",
+       "rate": 30
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-m",
+     "pos": [
+      9,
+      7
+     ],
+     "drops": [
+      {
+       "item": "garb-of-the-sages",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "orc-juggernaut",
+     "pos": [
+      16,
+      9
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision",
+     "pos": [
+      12,
+      8
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-f",
+     "pos": [
+      8,
+      4
+     ],
+     "drops": [
+      {
+       "item": "longgun",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "crystal-dragon",
+     "pos": [
+      12,
+      5
+     ],
+     "drops": [
+      {
+       "item": "leksars-beloved",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "phoenix",
+     "pos": [
+      5,
+      6
+     ],
+     "drops": [
+      {
+       "item": "raed",
+       "rate": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-central-garden-heavens-fork",
+   "area": "ruins",
+   "label": "Floating Ruins: Central Garden",
+   "chapter": "coda",
+   "variant": {
+    "kind": "fork",
+    "label": "Heaven’s Fork"
+   },
+   "boss": true,
+   "note": "To access this battle, you’ll need a Heaven’s Fork.",
+   "enemies": [
+    {
+     "enemy": "aditi",
+     "pos": [
+      10,
+      10
+     ],
+     "drops": [
+      {
+       "item": "rahula",
+       "rate": 30
+      },
+      {
+       "item": "daedalus-pinion",
+       "rate": 25
+      },
+      {
+       "item": "daedalus-rack",
+       "rate": 25
+      },
+      {
+       "item": "orichalcum",
+       "rate": 30
+      },
+      {
+       "item": "diablos-spite-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san-bronsa-floating-ruins-central-garden",
+   "area": "ruins",
+   "label": "Floating Ruins: Central Garden",
+   "chapter": "coda",
+   "enemies": [
+    {
+     "enemy": "ethereal-vision-m",
+     "pos": [
+      13,
+      2
+     ],
+     "drops": [
+      {
+       "item": "livelas-harp",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "ethereal-vision-m",
+     "pos": [
+      4,
+      12
+     ],
+     "drops": [
+      {
+       "item": "abunas-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "blood-gavial",
+     "pos": [
+      7,
+      11
+     ],
+     "drops": [
+      {
+       "item": "shadowed-greaves",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "gorgon",
+     "pos": [
+      7,
+      15
+     ],
+     "drops": [
+      {
+       "item": "centeotls-rib",
+       "rate": 20
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-archer",
+     "pos": [
+      9,
+      12
+     ],
+     "drops": [
+      {
+       "item": "raed",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "flesh-golem",
+     "pos": [
+      18,
+      13
+     ],
+     "drops": [
+      {
+       "item": "leksars-beloved",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "titan",
+     "pos": [
+      13,
+      18
+     ],
+     "drops": [
+      {
+       "item": "garb-of-the-sages",
+       "rate": 10
+      }
+     ]
+    },
+    {
+     "enemy": "phoenix",
+     "pos": [
+      6,
+      21
+     ],
+     "drops": [
+      {
+       "item": "longgun",
+       "rate": 10
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import App from '@/App'
+import { APP_SCROLL_ID } from '@/lib/dom'
 import { useProgress } from '@/store/progress'
 
 function renderAt(path: string) {
@@ -88,12 +89,15 @@ it('links the Chaos Frame note to the Death March side quest', () => {
   expect(screen.queryByText('Inferno Orb')).not.toBeInTheDocument()
 })
 
-it.each(['/', '/roster', '/side-quests', '/credits'])('lets no image on %s be dragged', (path) => {
-  renderAt(path)
-  const images = [...document.querySelectorAll('img')]
-  expect(images.length).toBeGreaterThan(0)
-  for (const img of images) expect(img).toHaveAttribute('draggable', 'false')
-})
+it.each(['/', '/roster', '/side-quests', '/loot', '/credits'])(
+  'lets no image on %s be dragged',
+  (path) => {
+    renderAt(path)
+    const images = [...document.querySelectorAll('img')]
+    expect(images.length).toBeGreaterThan(0)
+    for (const img of images) expect(img).toHaveAttribute('draggable', 'false')
+  },
+)
 
 it('renders the roster and side quests', () => {
   renderAt('/roster')
@@ -125,4 +129,109 @@ it('lists a unit’s lead-up steps in their roster sheet, grouped by section', (
 it('renders the credits', () => {
   renderAt('/credits')
   expect(screen.getByRole('link', { name: /spriters resource/i })).toBeInTheDocument()
+})
+
+describe('the loot page', () => {
+  /** The tables load with the page, so everything on it is awaited. */
+  const search = () => screen.findByRole('searchbox', { name: /search the loot tables/i })
+
+  it('opens from the nav, by floor, with every dungeon listed', async () => {
+    renderAt('/')
+    fireEvent.click(screen.getAllByRole('link', { name: 'Loot' })[0])
+    expect(await search()).toBeInTheDocument()
+    expect(document.title).toMatch(/^Loot · /)
+    for (const name of ['Palace of the Dead', 'San Bronsa', 'Shrines', 'Pirate’s Graveyard'])
+      expect(screen.getByRole('region', { name })).toBeInTheDocument()
+    expect(screen.getByText('254 battles')).toBeInTheDocument()
+    // A battle is a block of table rows: each drop, who carries it, their tile, then the rate,
+    // with nothing to open or press, and no ore or pumpkins.
+    const b64 = screen.getByRole('heading', { name: 'B64' }).closest('tbody')!
+    expect(b64).toHaveTextContent(/grab Boreas here/)
+    expect(b64).toHaveTextContent(
+      'Relic: BoreasIncubus18,735%Gryphon18,12Cockatrice14,14Cyclops13,0',
+    )
+    expect(b64).not.toHaveTextContent('Krystallos Ore')
+    expect(b64.querySelectorAll('button')).toHaveLength(0)
+    const [item, rate] = [...b64.querySelectorAll('[rowspan="4"]')]
+    expect([item.textContent, rate.textContent]).toEqual(['Relic: Boreas', '35%'])
+    // The item heads the rows it spans, and no more.
+    expect(item).toHaveAttribute('scope', 'row')
+    // Battles sit under their area's heading, or straight under the dungeon's where it has one.
+    expect(screen.getByRole('heading', { name: 'B64', level: 4 })).toBeInTheDocument()
+    const graveyard = screen.getByRole('region', { name: 'Pirate’s Graveyard' })
+    expect(within(graveyard).getAllByRole('heading', { level: 3 })[0]).toHaveTextContent(
+      'Cape of Spite',
+    )
+    expect(within(graveyard).queryAllByRole('heading', { level: 4 })).toHaveLength(0)
+    // The cell is coloured for what the item is, and the chips above are the key.
+    expect(item).toHaveClass('bg-loot-relic')
+    expect(
+      screen.getByRole('button', { name: 'Relics' }).querySelector('.bg-loot-relic'),
+    ).not.toBeNull()
+    expect(
+      screen
+        .getAllByRole('columnheader')
+        .slice(0, 4)
+        .map((th) => th.textContent),
+    ).toEqual(['Item', 'Enemy', 'Tile', 'Rate'])
+  })
+
+  it('narrows to the battles a search matches', async () => {
+    renderAt('/loot')
+    fireEvent.change(await search(), { target: { value: 'boreas' } })
+    expect(await screen.findByText('4 drops in 1 battle')).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'San Bronsa' })).not.toBeInTheDocument()
+    const palace = screen.getByRole('region', { name: 'Palace of the Dead' })
+    // The item once, beside the four enemies that carry it.
+    expect(palace).toHaveTextContent('Relic: BoreasIncubus18,735%Gryphon18,12')
+    expect(palace.querySelectorAll('mark')).toHaveLength(1)
+    expect(palace).not.toHaveTextContent('Glass Pumpkin')
+  })
+
+  it('filters by dungeon and by kind of item', async () => {
+    renderAt('/loot')
+    await search()
+    fireEvent.click(screen.getByRole('radio', { name: 'Shrines' }))
+    expect(await screen.findByText('55 battles')).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Palace of the Dead' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Recipes' }))
+    const shrines = await screen.findByRole('region', { name: 'Shrines' })
+    expect(shrines).toHaveTextContent('Fusil Enchiridion')
+    expect(shrines).not.toHaveTextContent('Oracle’s Mark')
+  })
+
+  it('turns the tables round by item, best rate first', async () => {
+    renderAt('/loot?q=holy+crown&view=item')
+    const gear = await screen.findByRole('region', { name: 'Relics' })
+    expect(gear).toHaveTextContent('Holy Crown')
+    // Every place it drops has its rate in the last column, said once per place.
+    const rates = [...gear.querySelectorAll('tbody td[rowspan]')].map((td) =>
+      Number(/^(\d+)%$/.exec(td.textContent ?? '')?.[1]),
+    )
+    expect(rates.length).toBeGreaterThan(1)
+    expect(rates).toEqual(rates.toSorted((a, b) => b - a))
+  })
+
+  it('offers a way back to the top once scrolled', async () => {
+    renderAt('/loot')
+    await search()
+    const button = screen.getByRole('button', { name: 'Back to top' })
+    expect(button).toHaveAttribute('inert')
+    const main = document.getElementById(APP_SCROLL_ID)!
+    act(() => {
+      main.scrollTop = 3000
+      fireEvent.scroll(main)
+    })
+    expect(button).not.toHaveAttribute('inert')
+    fireEvent.click(button)
+    expect(main.scrollTop).toBe(0)
+  })
+
+  it('says when nothing matches, and clears', async () => {
+    renderAt('/loot?q=zzzz')
+    expect(await screen.findByText(/nothing in the tables matches/i)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /clear search and filters/i }))
+    expect(await screen.findByText('254 battles')).toBeInTheDocument()
+    expect(await search()).toHaveValue('')
+  })
 })

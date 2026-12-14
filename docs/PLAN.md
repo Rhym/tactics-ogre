@@ -114,3 +114,11 @@ Verification research (2026-12-10, Reborn sources only):
 - Still flagged "Unconfirmed": whether the Felicia hop costs you Donnalto, the exact Xapan Ch2 dialogue, and the guidebook material counts and their World-jump behaviour.
 
 Guide audit (2026-12-11): every block of Mori's guide was proofread at full size against the data files. All 40 units, 15 Warren Reports, dialogue answers, keep-alive bars, prerequisites and tips are present and worded correctly. Added from the audit: the Phorampa Wildwood pointer for dragons, each unit's lead-up steps in their Roster sheet, the guide's Discord and strategy guide credits, and an optional CODA Episode IV task (flagged "Unconfirmed": its details come from forum summaries). Left out for lack of a reliable Reborn source: where each dragon spawns.
+
+## Loot page (2026-12-14)
+
+A fifth tab, **Loot**: the drop tables for Pirate's Graveyard, the shrines, Palace of the Dead and San Bronsa, in the order the game opens them (254 battles, about 1,900 drops; Krystallos Ore and Glass Pumpkins, which nearly every enemy carries, are left out), searchable by item, enemy or floor, filterable by dungeon and kind of item, and viewable by floor or by item. It is a reference only: nothing is ticked or saved.
+
+- Data: Asvel's datamine (CC BY 4.0) as translated on Neoseeker's loot table pages, kept as one CSV per dungeon in `docs/reference/loot/` (one row per drop) and built by `npm run loot` into `src/data/loot/generated/` (one file per dungeon, plus `items.json` and `enemies.json`, which the dungeons refer to by id). See "Loot data" in the README.
+- Still to add: the campaign battles, Phorampa Wildwood and the Heavenly Generals.
+- Readings of ours, not the source's: the shrine battles labelled "First clear" and "Repeat visits", the B18 "Cressida recruited" split, the three CODA battles filed as "Search for Warren", and the item categories: they follow a community drop spreadsheet's colour legend, and the 15 items still unconfirmed are marked `guess` in `docs/reference/loot/items.csv`.

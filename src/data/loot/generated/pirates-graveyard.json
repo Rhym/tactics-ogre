@@ -1,0 +1,1008 @@
+{
+ "id": "pirates-graveyard",
+ "name": "Pirate’s Graveyard",
+ "short": "Graveyard",
+ "areas": [
+  {
+   "id": "graveyard",
+   "title": "Pirate’s Graveyard"
+  }
+ ],
+ "notes": [
+  "Every map has more than one line-up of enemies, so check each one for the drop you’re after.",
+  "Positions count from 0: the first number is how far down from the top of the map, the second how far in from the right. Raised tiles can throw the count off, and the guide’s authors call the method unconfirmed."
+ ],
+ "battles": [
+  {
+   "id": "pirates-graveyard-cape-of-spite-line-up-1",
+   "area": "graveyard",
+   "label": "Cape of Spite",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      7,
+      1
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-cape-of-spite-line-up-2",
+   "area": "graveyard",
+   "label": "Cape of Spite",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      7,
+      1
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-cape-of-spite-line-up-3",
+   "area": "graveyard",
+   "label": "Cape of Spite",
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 3"
+   },
+   "enemies": [
+    {
+     "enemy": "witch-ghost",
+     "pos": [
+      1,
+      5
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-astride-the-border-line-up-1",
+   "area": "graveyard",
+   "label": "Astride the Border",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      13,
+      20
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      1,
+      4
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-astride-the-border-line-up-2",
+   "area": "graveyard",
+   "label": "Astride the Border",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      13,
+      20
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      1,
+      4
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-crystal-halls-line-up-1",
+   "area": "graveyard",
+   "label": "Crystal Halls",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      19,
+      15
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      13,
+      13
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      17,
+      5
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-crystal-halls-line-up-2",
+   "area": "graveyard",
+   "label": "Crystal Halls",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      19,
+      15
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      13,
+      13
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      17,
+      5
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-valley-of-shadow-and-light-line-up-1",
+   "area": "graveyard",
+   "label": "Valley of Shadow and Light",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "witch-ghost",
+     "pos": [
+      2,
+      13
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      8,
+      13
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-valley-of-shadow-and-light-line-up-2",
+   "area": "graveyard",
+   "label": "Valley of Shadow and Light",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "witch-ghost",
+     "pos": [
+      2,
+      13
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      8,
+      13
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-ripples-of-grief-line-up-1",
+   "area": "graveyard",
+   "label": "Ripples of Grief",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "baldur-golem",
+     "pos": [
+      16,
+      9
+     ],
+     "drops": [
+      {
+       "item": "magesteels-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      7,
+      14
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-ripples-of-grief-line-up-2",
+   "area": "graveyard",
+   "label": "Ripples of Grief",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "baldur-golem",
+     "pos": [
+      16,
+      9
+     ],
+     "drops": [
+      {
+       "item": "magesteels-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      7,
+      14
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-crumbling-garden-line-up-1",
+   "area": "graveyard",
+   "label": "Crumbling Garden",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      9,
+      7
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      2,
+      7
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      18,
+      19
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-crumbling-garden-line-up-2",
+   "area": "graveyard",
+   "label": "Crumbling Garden",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      9,
+      7
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      2,
+      7
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      18,
+      19
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-memories-of-turquoise-heavens-fork",
+   "area": "graveyard",
+   "label": "Memories of Turquoise",
+   "chapter": 4,
+   "variant": {
+    "kind": "fork",
+    "label": "Heaven’s Fork"
+   },
+   "boss": true,
+   "note": "To access this battle, you’ll need a Heaven’s Fork.",
+   "enemies": [
+    {
+     "enemy": "enja",
+     "pos": [
+      7,
+      3
+     ],
+     "drops": [
+      {
+       "item": "yama",
+       "rate": 30
+      },
+      {
+       "item": "daedalus-pinion",
+       "rate": 25
+      },
+      {
+       "item": "daedalus-rack",
+       "rate": 25
+      },
+      {
+       "item": "orichalcum",
+       "rate": 30
+      },
+      {
+       "item": "deluge-ii",
+       "rate": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-memories-of-turquoise-line-up-1",
+   "area": "graveyard",
+   "label": "Memories of Turquoise",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      6,
+      19
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-memories-of-turquoise-line-up-2",
+   "area": "graveyard",
+   "label": "Memories of Turquoise",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      6,
+      19
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-bosom-of-the-sea-god-line-up-1",
+   "area": "graveyard",
+   "label": "Bosom of the Sea God",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      15,
+      9
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      2,
+      3
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-bosom-of-the-sea-god-line-up-2",
+   "area": "graveyard",
+   "label": "Bosom of the Sea God",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      15,
+      9
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      2,
+      3
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-bosom-of-the-sea-god-line-up-3",
+   "area": "graveyard",
+   "label": "Bosom of the Sea God",
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 3"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      6,
+      22
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-midline-rift-line-up-1",
+   "area": "graveyard",
+   "label": "Midline Rift",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      1,
+      10
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-midline-rift-line-up-2",
+   "area": "graveyard",
+   "label": "Midline Rift",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      1,
+      10
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-on-holy-ground-line-up-1",
+   "area": "graveyard",
+   "label": "On Holy Ground",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "skeleton-knight",
+     "pos": [
+      9,
+      2
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-archer",
+     "pos": [
+      10,
+      21
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-terror-knight",
+     "pos": [
+      7,
+      14
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-terror-knight",
+     "pos": [
+      6,
+      11
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-archer",
+     "pos": [
+      1,
+      13
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-archer",
+     "pos": [
+      0,
+      15
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-on-holy-ground-line-up-2",
+   "area": "graveyard",
+   "label": "On Holy Ground",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "skeleton-knight",
+     "pos": [
+      9,
+      2
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-archer",
+     "pos": [
+      10,
+      21
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-terror-knight",
+     "pos": [
+      7,
+      14
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-terror-knight",
+     "pos": [
+      6,
+      11
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-archer",
+     "pos": [
+      1,
+      13
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "skeleton-archer",
+     "pos": [
+      0,
+      15
+     ],
+     "drops": [
+      {
+       "item": "pirates-mark",
+       "rate": 78,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-into-the-darkness-line-up-1",
+   "area": "graveyard",
+   "label": "Into the Darkness",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 1"
+   },
+   "enemies": [
+    {
+     "enemy": "baldur-golem",
+     "pos": [
+      11,
+      1
+     ],
+     "drops": [
+      {
+       "item": "magesteels-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates-graveyard-into-the-darkness-line-up-2",
+   "area": "graveyard",
+   "label": "Into the Darkness",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "baldur-golem",
+     "pos": [
+      11,
+      1
+     ],
+     "drops": [
+      {
+       "item": "magesteels-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

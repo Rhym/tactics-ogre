@@ -45,7 +45,7 @@ function preloadFonts(): Plugin {
 }
 
 /** The app's pages, for the sitemap. Keep in step with the routes in src/App.tsx. */
-const PAGES = ['/', '/roster', '/side-quests', '/credits']
+const PAGES = ['/', '/roster', '/side-quests', '/loot', '/credits']
 
 /**
  * Fills in `%SITE_URL%` in index.html, and writes robots.txt and sitemap.xml. Link previews need
@@ -110,7 +110,7 @@ export default defineConfig({
         name: 'Tactics Ogre: Reborn Recruitment Tracker',
         short_name: 'TO Recruits',
         description:
-          'Offline checklist for recruiting every unique unit in Tactics Ogre: Reborn, following a 7-step route.',
+          'Offline checklist for recruiting every unique unit in Tactics Ogre: Reborn, following a 7-step route, with searchable dungeon drop tables.',
         theme_color: SLATE,
         // Slate, not the page's stone: the installed app's launch screen, and what Android
         // browsers go by for the system bar (back, home, recents) under the bottom nav. Firefox
@@ -125,6 +125,7 @@ export default defineConfig({
         shortcuts: [
           { name: 'Roster', url: '/roster' },
           { name: 'Side quests', url: '/side-quests' },
+          { name: 'Loot', url: '/loot' },
         ],
       },
       workbox: {

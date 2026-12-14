@@ -1,5 +1,12 @@
 import { cva } from 'class-variance-authority'
-import { InfoIcon, ListChecksIcon, SparklesIcon, UsersIcon, type LucideIcon } from 'lucide-react'
+import {
+  GemIcon,
+  InfoIcon,
+  ListChecksIcon,
+  SparklesIcon,
+  UsersIcon,
+  type LucideIcon,
+} from 'lucide-react'
 import type { MouseEvent, ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { Progress } from '@/components/ui/progress'
@@ -14,6 +21,7 @@ const nav: { to: string; label: string; icon: LucideIcon }[] = [
   { to: '/', label: 'Route', icon: ListChecksIcon },
   { to: '/roster', label: 'Roster', icon: UsersIcon },
   { to: '/side-quests', label: 'Side quests', icon: SparklesIcon },
+  { to: '/loot', label: 'Loot', icon: GemIcon },
   { to: '/credits', label: 'Credits', icon: InfoIcon },
 ]
 
@@ -117,7 +125,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="Main"
-        className="relative z-20 grid h-16 shrink-0 grid-cols-4 bg-slate bg-(image:--stone-tex-dark) text-slate-ink shadow-[0_-2px_6px_oklch(0_0_0/0.2)] md:hidden"
+        className="relative z-20 grid h-16 shrink-0 grid-cols-5 bg-slate bg-(image:--stone-tex-dark) text-slate-ink shadow-[0_-2px_6px_oklch(0_0_0/0.2)] md:hidden"
       >
         {nav.map(({ to, label, icon: Icon }) => (
           <NavLink

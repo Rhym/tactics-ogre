@@ -47,6 +47,14 @@
   --gold: oklch(0.79 0.15 85);
   --gold-ink: oklch(0.36 0.07 75);
   --blood: oklch(0.47 0.17 28);
+  /* Loot item categories: the drop spreadsheet's legend, toned to sit on the card stone. Solid,
+     so a sticky band never shows what scrolls under it. Body and muted ink pass AA on each. */
+  --loot-relic: oklch(0.84 0.06 25);
+  --loot-unique: oklch(0.88 0.1 95);
+  --loot-cursed: oklch(0.82 0.07 305);
+  --loot-recipe: oklch(0.85 0.07 145);
+  --loot-spell: oklch(0.84 0.055 250);
+  --loot-classmark: oklch(0.86 0.045 200);
 
   /* shadcn semantic tokens */
   --background: var(--stone-page);
@@ -111,6 +119,12 @@
   --color-gold: var(--gold);
   --color-gold-ink: var(--gold-ink);
   --color-blood: var(--blood);
+  --color-loot-relic: var(--loot-relic);
+  --color-loot-unique: var(--loot-unique);
+  --color-loot-cursed: var(--loot-cursed);
+  --color-loot-recipe: var(--loot-recipe);
+  --color-loot-spell: var(--loot-spell);
+  --color-loot-classmark: var(--loot-classmark);
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

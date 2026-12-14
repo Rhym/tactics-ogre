@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority'
 import { CheckIcon, CircleDashedIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { FilterGroup } from '@/components/FilterGroup'
 import { RichText } from '@/components/RichText'
 import { RouteBadge } from '@/components/RouteBadge'
 import { SectionBar } from '@/components/SectionBar'
@@ -14,7 +15,6 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet'
 import { alignmentNames, RouteEmblem, type Alignment } from '@/components/RouteEmblem'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { getUnit, rosterUnits, unitTaskGroups, type Chapter, type Unit } from '@/data'
 import { unitProgress } from '@/lib/progress'
 import { isUnitRecruited, useProgress } from '@/store/progress'
@@ -89,6 +89,7 @@ export function RosterPage() {
               ['neutral', 'Neutral'],
               ['chaos', 'Chaos'],
             ]}
+            icon={(v) => isAlignment(v) && <RouteEmblem route={v} className="-ml-0.5 size-4" />}
           />
         </div>
       </div>
@@ -139,40 +140,6 @@ export function RosterPage() {
 
       <UnitSheet unit={selected} onClose={() => setSelected(null)} />
     </div>
-  )
-}
-
-function FilterGroup<T extends string>({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string
-  value: T
-  onChange: (v: T) => void
-  options: [T, string][]
-}) {
-  return (
-    <ToggleGroup
-      type="single"
-      value={value}
-      onValueChange={(v) => v && onChange(v as T)}
-      aria-label={label}
-      variant="outline"
-      className="flex-wrap"
-    >
-      {options.map(([v, text]) => (
-        <ToggleGroupItem
-          key={v}
-          value={v}
-          className="h-9 px-3 text-sm data-[state=on]:border-slate data-[state=on]:bg-slate data-[state=on]:text-slate-ink"
-        >
-          {isAlignment(v) && <RouteEmblem route={v} className="-ml-0.5 size-4" />}
-          {text}
-        </ToggleGroupItem>
-      ))}
-    </ToggleGroup>
   )
 }
 

@@ -1,0 +1,1532 @@
+[
+ {
+  "id": "2-h-katana-enchiridion",
+  "name": "2-H Katana Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "2-h-sword-enchiridion",
+  "name": "2-H Sword Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "abunas-mark",
+  "name": "Abuna’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "abyss",
+  "name": "Abyss",
+  "category": "spell"
+ },
+ {
+  "id": "abyss-ii",
+  "name": "Abyss II",
+  "category": "spell"
+ },
+ {
+  "id": "acid-rain-iv",
+  "name": "Acid Rain IV",
+  "category": "spell"
+ },
+ {
+  "id": "aegis",
+  "name": "Aegis",
+  "category": "relic"
+ },
+ {
+  "id": "aeroflux",
+  "name": "Aeroflux",
+  "category": "spell"
+ },
+ {
+  "id": "aeroflux-ii",
+  "name": "Aeroflux II",
+  "category": "spell"
+ },
+ {
+  "id": "aganista-lightcoat",
+  "name": "Aganista Lightcoat",
+  "category": "relic"
+ },
+ {
+  "id": "alluring-boots",
+  "name": "Alluring Boots",
+  "category": "misc"
+ },
+ {
+  "id": "alluring-corset",
+  "name": "Alluring Corset",
+  "category": "misc"
+ },
+ {
+  "id": "alluring-dress",
+  "name": "Alluring Dress",
+  "category": "misc"
+ },
+ {
+  "id": "alluring-highboots",
+  "name": "Alluring Highboots",
+  "category": "misc"
+ },
+ {
+  "id": "ancient-bone",
+  "name": "Ancient Bone",
+  "category": "misc"
+ },
+ {
+  "id": "ancient-wood",
+  "name": "Ancient Wood",
+  "category": "misc"
+ },
+ {
+  "id": "annihilation-ii",
+  "name": "Annihilation II",
+  "category": "spell"
+ },
+ {
+  "id": "aqua-hammer",
+  "name": "Aqua Hammer",
+  "category": "relic"
+ },
+ {
+  "id": "aquablast-iv",
+  "name": "Aquablast IV",
+  "category": "spell"
+ },
+ {
+  "id": "armguard-enchiridion",
+  "name": "Armguard Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "armorcraft",
+  "name": "Armorcraft",
+  "category": "recipe"
+ },
+ {
+  "id": "asmak",
+  "name": "Asmak",
+  "category": "relic"
+ },
+ {
+  "id": "assassin-blade",
+  "name": "Assassin Blade",
+  "category": "relic"
+ },
+ {
+  "id": "asura",
+  "name": "Asura",
+  "category": "relic"
+ },
+ {
+  "id": "avalanche-iv",
+  "name": "Avalanche IV",
+  "category": "spell"
+ },
+ {
+  "id": "axe",
+  "name": "Axe",
+  "category": "recipe"
+ },
+ {
+  "id": "axe-enchiridion",
+  "name": "Axe Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "bakasura",
+  "name": "Bakasura",
+  "category": "relic"
+ },
+ {
+  "id": "banduq-i-chaqmaqi",
+  "name": "Banduq-i-chaqmaqi",
+  "category": "relic"
+ },
+ {
+  "id": "barad",
+  "name": "Barad",
+  "category": "relic"
+ },
+ {
+  "id": "beadbound-blade",
+  "name": "Beadbound Blade",
+  "category": "relic"
+ },
+ {
+  "id": "bentisca",
+  "name": "Bentisca",
+  "category": "relic"
+ },
+ {
+  "id": "black-irons-mark",
+  "name": "Black Iron’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "black-plume",
+  "name": "Black Plume",
+  "category": "spell"
+ },
+ {
+  "id": "body-armor-enchiridion",
+  "name": "Body Armor Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "bolon",
+  "name": "Bolon",
+  "category": "misc"
+ },
+ {
+  "id": "book-of-the-dead",
+  "name": "Book of the Dead",
+  "category": "unique"
+ },
+ {
+  "id": "boreas",
+  "name": "Boreas",
+  "category": "relic"
+ },
+ {
+  "id": "bow-enchiridion",
+  "name": "Bow Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "brimstone-bow",
+  "name": "Brimstone Bow",
+  "category": "relic"
+ },
+ {
+  "id": "cat-o-nine-tails",
+  "name": "Cat o’ Nine Tails",
+  "category": "relic"
+ },
+ {
+  "id": "cavaquinho",
+  "name": "Cavaquinho",
+  "category": "misc"
+ },
+ {
+  "id": "centeotls-rib",
+  "name": "Centeotl’s Rib",
+  "category": "relic"
+ },
+ {
+  "id": "chiefs-mark",
+  "name": "Chief’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "chimaera-ii",
+  "name": "Chimaera II",
+  "category": "spell"
+ },
+ {
+  "id": "cloud-shoes",
+  "name": "Cloud Shoes",
+  "category": "misc"
+ },
+ {
+  "id": "codex-of-jewelry-iii",
+  "name": "Codex of Jewelry III",
+  "category": "recipe"
+ },
+ {
+  "id": "codex-of-jewelry-iv",
+  "name": "Codex of Jewelry IV",
+  "category": "recipe"
+ },
+ {
+  "id": "cragfall-iv",
+  "name": "Cragfall IV",
+  "category": "spell"
+ },
+ {
+  "id": "cragwyrms-mark",
+  "name": "Cragwyrm’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "crescent-sword",
+  "name": "Crescent Sword",
+  "category": "relic"
+ },
+ {
+  "id": "crescente",
+  "name": "Crescente",
+  "category": "misc"
+ },
+ {
+  "id": "crest-of-fire",
+  "name": "Crest of Fire",
+  "category": "unique"
+ },
+ {
+  "id": "crossbow-enchiridion",
+  "name": "Crossbow Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "cudgel-whip",
+  "name": "Cudgel & Whip",
+  "category": "recipe"
+ },
+ {
+  "id": "cudgel-enchiridion",
+  "name": "Cudgel Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "curse-ii",
+  "name": "Curse II",
+  "category": "spell"
+ },
+ {
+  "id": "curse-iii",
+  "name": "Curse III",
+  "category": "spell"
+ },
+ {
+  "id": "cursed-1h-katana",
+  "name": "Cursed 1H Katana",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-1h-sword",
+  "name": "Cursed 1H Sword",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-2h-katana",
+  "name": "Cursed 2H Katana",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-2h-sword",
+  "name": "Cursed 2H Sword",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-axe",
+  "name": "Cursed Axe",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-blowgun",
+  "name": "Cursed Blowgun",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-bow",
+  "name": "Cursed Bow",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-crossbow",
+  "name": "Cursed Crossbow",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-cudgel",
+  "name": "Cursed Cudgel",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-dagger",
+  "name": "Cursed Dagger",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-fist",
+  "name": "Cursed Fist",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-fusil",
+  "name": "Cursed Fusil",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-hammer",
+  "name": "Cursed Hammer",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-instrument",
+  "name": "Cursed Instrument",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-spear",
+  "name": "Cursed Spear",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-spellbook",
+  "name": "Cursed Spellbook",
+  "category": "cursed"
+ },
+ {
+  "id": "cursed-whip",
+  "name": "Cursed Whip",
+  "category": "cursed"
+ },
+ {
+  "id": "daedalus-pinion",
+  "name": "Daedalus Pinion",
+  "category": "misc"
+ },
+ {
+  "id": "daedalus-rack",
+  "name": "Daedalus Rack",
+  "category": "misc"
+ },
+ {
+  "id": "dagdas-hammer",
+  "name": "Dagda’s Hammer",
+  "category": "relic"
+ },
+ {
+  "id": "dagger-enchiridion",
+  "name": "Dagger Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "dark-spear",
+  "name": "Dark Spear",
+  "category": "relic"
+ },
+ {
+  "id": "deadshot-iv",
+  "name": "Deadshot IV",
+  "category": "spell"
+ },
+ {
+  "id": "deluge-ii",
+  "name": "Deluge II",
+  "category": "spell"
+ },
+ {
+  "id": "diablos-spite-ii",
+  "name": "Diablo’s Spite II",
+  "category": "spell"
+ },
+ {
+  "id": "dragon-scale",
+  "name": "Dragon Scale",
+  "category": "relic"
+ },
+ {
+  "id": "dread-vapor",
+  "name": "Dread Vapor",
+  "category": "spell"
+ },
+ {
+  "id": "dread-vapor-ii",
+  "name": "Dread Vapor II",
+  "category": "spell"
+ },
+ {
+  "id": "durandal",
+  "name": "Durandal",
+  "category": "relic"
+ },
+ {
+  "id": "earthen-greaves",
+  "name": "Earthen Greaves",
+  "category": "relic"
+ },
+ {
+  "id": "earthquake",
+  "name": "Earthquake",
+  "category": "spell"
+ },
+ {
+  "id": "earthquake-ii",
+  "name": "Earthquake II",
+  "category": "spell"
+ },
+ {
+  "id": "enchanted-feather",
+  "name": "Enchanted Feather",
+  "category": "misc"
+ },
+ {
+  "id": "ensanguined-rood",
+  "name": "Ensanguined Rood",
+  "category": "unique"
+ },
+ {
+  "id": "escalating-sanat",
+  "name": "Escalating Sanat",
+  "category": "spell"
+ },
+ {
+  "id": "euros",
+  "name": "Euros",
+  "category": "relic"
+ },
+ {
+  "id": "fafnirs-heart",
+  "name": "Fafnir’s Heart",
+  "category": "relic"
+ },
+ {
+  "id": "falcon-feathercoat",
+  "name": "Falcon Feathercoat",
+  "category": "relic"
+ },
+ {
+  "id": "falcon-mail",
+  "name": "Falcon Mail",
+  "category": "relic"
+ },
+ {
+  "id": "familiars-mark",
+  "name": "Familiar’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "femakks-blowgun",
+  "name": "Femakk’s Blowgun",
+  "category": "relic"
+ },
+ {
+  "id": "fire-gauntlets",
+  "name": "Fire Gauntlets",
+  "category": "relic"
+ },
+ {
+  "id": "fire-snake-ii",
+  "name": "Fire Snake II",
+  "category": "spell"
+ },
+ {
+  "id": "firestorm-iv",
+  "name": "Firestorm IV",
+  "category": "spell"
+ },
+ {
+  "id": "firewyrms-mark",
+  "name": "Firewyrm’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "fist-enchiridion",
+  "name": "Fist Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "flame-flail",
+  "name": "Flame Flail",
+  "category": "relic"
+ },
+ {
+  "id": "footsoldiers-mark",
+  "name": "Footsoldier’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "fruede-helm",
+  "name": "Fruede Helm",
+  "category": "relic"
+ },
+ {
+  "id": "fruit-of-the-seraph",
+  "name": "Fruit of the Seraph",
+  "category": "misc"
+ },
+ {
+  "id": "fusil-enchiridion",
+  "name": "Fusil Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "fusiliers-mark",
+  "name": "Fusilier’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "gaia-strike-ii",
+  "name": "Gaia Strike II",
+  "category": "spell"
+ },
+ {
+  "id": "garb-of-the-sages",
+  "name": "Garb of the Sages",
+  "category": "relic"
+ },
+ {
+  "id": "gerzas-atabaque",
+  "name": "Gerza’s Atabaque",
+  "category": "relic"
+ },
+ {
+  "id": "gift-of-renewal",
+  "name": "Gift of Renewal",
+  "category": "spell"
+ },
+ {
+  "id": "gleamwyrms-mark",
+  "name": "Gleamwyrm’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "glistening-helm",
+  "name": "Glistening Helm",
+  "category": "unique"
+ },
+ {
+  "id": "gloomwyrms-mark",
+  "name": "Gloomwyrm’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "gnome-ii",
+  "name": "Gnome II",
+  "category": "spell"
+ },
+ {
+  "id": "golok",
+  "name": "Golok",
+  "category": "relic"
+ },
+ {
+  "id": "gorgon-head",
+  "name": "Gorgon Head",
+  "category": "unique"
+ },
+ {
+  "id": "gran-grimoire",
+  "name": "Gran Grimoire",
+  "category": "relic"
+ },
+ {
+  "id": "granites-mark",
+  "name": "Granite’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "greased-boots",
+  "name": "Greased Boots",
+  "category": "misc"
+ },
+ {
+  "id": "greased-ring",
+  "name": "Greased Ring",
+  "category": "relic"
+ },
+ {
+  "id": "hammer-enchiridion",
+  "name": "Hammer Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "heal-iv",
+  "name": "Heal IV",
+  "category": "spell"
+ },
+ {
+  "id": "heavens-fork",
+  "name": "Heaven’s Fork",
+  "category": "misc"
+ },
+ {
+  "id": "heavenly-judge",
+  "name": "Heavenly Judge",
+  "category": "spell"
+ },
+ {
+  "id": "heavenly-judge-ii",
+  "name": "Heavenly Judge II",
+  "category": "spell"
+ },
+ {
+  "id": "hellhound-ii",
+  "name": "Hellhound II",
+  "category": "spell"
+ },
+ {
+  "id": "helm-enchiridion",
+  "name": "Helm Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "heretics-mark",
+  "name": "Heretic’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "hoarfrost-greaves",
+  "name": "Hoarfrost Greaves",
+  "category": "relic"
+ },
+ {
+  "id": "holy-crown",
+  "name": "Holy Crown",
+  "category": "relic"
+ },
+ {
+  "id": "holy-shield",
+  "name": "Holy Shield",
+  "category": "spell"
+ },
+ {
+  "id": "huitzilopochtlis-rays",
+  "name": "Huitzilopochtli’s Rays",
+  "category": "relic"
+ },
+ {
+  "id": "ice-requiem",
+  "name": "Ice Requiem",
+  "category": "spell"
+ },
+ {
+  "id": "ice-requiem-ii",
+  "name": "Ice Requiem II",
+  "category": "spell"
+ },
+ {
+  "id": "iceblast-iv",
+  "name": "Iceblast IV",
+  "category": "spell"
+ },
+ {
+  "id": "iceover-ii",
+  "name": "Iceover II",
+  "category": "spell"
+ },
+ {
+  "id": "icewyrms-mark",
+  "name": "Icewyrm’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "ishana",
+  "name": "Ishana",
+  "category": "relic"
+ },
+ {
+  "id": "jiyglas-bow",
+  "name": "Ji’ygla’s Bow",
+  "category": "relic"
+ },
+ {
+  "id": "jiyglas-bracers",
+  "name": "Ji’ygla’s Bracers",
+  "category": "relic"
+ },
+ {
+  "id": "jiyglas-darkcoat",
+  "name": "Ji’ygla’s Darkcoat",
+  "category": "relic"
+ },
+ {
+  "id": "judgement-iv",
+  "name": "Judgement IV",
+  "category": "spell"
+ },
+ {
+  "id": "juggernauts-mark",
+  "name": "Juggernaut’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "katana-enchiridion",
+  "name": "Katana Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "keening-bowgun",
+  "name": "Keening Bowgun",
+  "category": "relic"
+ },
+ {
+  "id": "khalmid",
+  "name": "Khalmid",
+  "category": "relic"
+ },
+ {
+  "id": "kshuparaka",
+  "name": "Kshuparaka",
+  "category": "relic"
+ },
+ {
+  "id": "legguard-enchiridion",
+  "name": "Legguard Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "leilah",
+  "name": "Leilah",
+  "category": "relic"
+ },
+ {
+  "id": "leksars-beloved",
+  "name": "Leksar’s Beloved",
+  "category": "relic"
+ },
+ {
+  "id": "lightning-bow-iv",
+  "name": "Lightning Bow IV",
+  "category": "spell"
+ },
+ {
+  "id": "lightning-gauntlets",
+  "name": "Lightning Gauntlets",
+  "category": "relic"
+ },
+ {
+  "id": "livelas-harp",
+  "name": "Livela’s Harp",
+  "category": "relic"
+ },
+ {
+  "id": "longgun",
+  "name": "Longgun",
+  "category": "relic"
+ },
+ {
+  "id": "luminant-gauntlets",
+  "name": "Luminant Gauntlets",
+  "category": "relic"
+ },
+ {
+  "id": "magesteels-mark",
+  "name": "Magesteel’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "maguss-mark",
+  "name": "Magus’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "major-heal-iii",
+  "name": "Major Heal III",
+  "category": "spell"
+ },
+ {
+  "id": "malitzas-staff",
+  "name": "Malitza’s Staff",
+  "category": "relic"
+ },
+ {
+  "id": "meteor-strike-iv",
+  "name": "Meteor Strike IV",
+  "category": "spell"
+ },
+ {
+  "id": "moon-blade",
+  "name": "Moon Blade",
+  "category": "relic"
+ },
+ {
+  "id": "musical-instruments-i",
+  "name": "Musical Instruments I",
+  "category": "recipe"
+ },
+ {
+  "id": "musical-instruments-ii",
+  "name": "Musical Instruments II",
+  "category": "recipe"
+ },
+ {
+  "id": "musty-gauntlets",
+  "name": "Musty Gauntlets",
+  "category": "unique"
+ },
+ {
+  "id": "nathalork-mail",
+  "name": "Nathalork Mail",
+  "category": "relic"
+ },
+ {
+  "id": "nathalork-rockcoat",
+  "name": "Nathalork Rockcoat",
+  "category": "relic"
+ },
+ {
+  "id": "necroprentices-mark",
+  "name": "Necroprentice’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "negate-spell",
+  "name": "Negate Spell",
+  "category": "spell"
+ },
+ {
+  "id": "notos",
+  "name": "Notos",
+  "category": "relic"
+ },
+ {
+  "id": "nullify-strike",
+  "name": "Nullify Strike",
+  "category": "spell"
+ },
+ {
+  "id": "odiferous-waster",
+  "name": "Odiferous Waster",
+  "category": "unique"
+ },
+ {
+  "id": "ogre-armor",
+  "name": "Ogre Armor",
+  "category": "unique"
+ },
+ {
+  "id": "ogre-blade",
+  "name": "Ogre Blade",
+  "category": "unique"
+ },
+ {
+  "id": "ogre-helm",
+  "name": "Ogre Helm",
+  "category": "unique"
+ },
+ {
+  "id": "ogre-shield",
+  "name": "Ogre Shield",
+  "category": "unique"
+ },
+ {
+  "id": "ogresbane",
+  "name": "Ogresbane",
+  "category": "relic"
+ },
+ {
+  "id": "oracion",
+  "name": "Oracion",
+  "category": "relic"
+ },
+ {
+  "id": "oracles-mark",
+  "name": "Oracle’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "orichalcum",
+  "name": "Orichalcum",
+  "category": "misc"
+ },
+ {
+  "id": "pajra",
+  "name": "Pajra",
+  "category": "relic"
+ },
+ {
+  "id": "palace-guidebook",
+  "name": "Palace Guidebook",
+  "category": "misc"
+ },
+ {
+  "id": "palace-guidebook-ii",
+  "name": "Palace Guidebook II",
+  "category": "misc"
+ },
+ {
+  "id": "palace-guidebook-iii",
+  "name": "Palace Guidebook III",
+  "category": "misc"
+ },
+ {
+  "id": "pavana",
+  "name": "Pavana",
+  "category": "relic"
+ },
+ {
+  "id": "permafrost-bow",
+  "name": "Permafrost Bow",
+  "category": "relic"
+ },
+ {
+  "id": "petronel",
+  "name": "Petronel",
+  "category": "relic"
+ },
+ {
+  "id": "phoenix-flamecoat",
+  "name": "Phoenix Flamecoat",
+  "category": "relic"
+ },
+ {
+  "id": "phoenix-mail",
+  "name": "Phoenix Mail",
+  "category": "relic"
+ },
+ {
+  "id": "pinion-blade",
+  "name": "Pinion Blade",
+  "category": "relic"
+ },
+ {
+  "id": "pirates-mark",
+  "name": "Pirate’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "poised-arabesque",
+  "name": "Poised Arabesque",
+  "category": "spell"
+ },
+ {
+  "id": "princesss-mark",
+  "name": "Princess’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "prox",
+  "name": "Prox",
+  "category": "relic"
+ },
+ {
+  "id": "putrify-ii",
+  "name": "Putrify II",
+  "category": "spell"
+ },
+ {
+  "id": "rabanas-kemenche",
+  "name": "Rabana’s Kemenche",
+  "category": "relic"
+ },
+ {
+  "id": "rabanas-tanbur",
+  "name": "Rabana’s Tanbur",
+  "category": "relic"
+ },
+ {
+  "id": "raed",
+  "name": "Raed",
+  "category": "relic"
+ },
+ {
+  "id": "rahula",
+  "name": "Rahula",
+  "category": "relic"
+ },
+ {
+  "id": "reeking-armor",
+  "name": "Reeking Armor",
+  "category": "unique"
+ },
+ {
+  "id": "resurrect-ii",
+  "name": "Resurrect II",
+  "category": "spell"
+ },
+ {
+  "id": "rime-raven-ii",
+  "name": "Rime Raven II",
+  "category": "spell"
+ },
+ {
+  "id": "rimfire",
+  "name": "Rimfire",
+  "category": "misc"
+ },
+ {
+  "id": "ring-of-clouds",
+  "name": "Ring of Clouds",
+  "category": "relic"
+ },
+ {
+  "id": "ring-of-the-dead",
+  "name": "Ring of the Dead",
+  "category": "unique"
+ },
+ {
+  "id": "ripples-rod",
+  "name": "Ripple’s Rod",
+  "category": "relic"
+ },
+ {
+  "id": "roodbow",
+  "name": "Roodbow",
+  "category": "relic"
+ },
+ {
+  "id": "rune-axe",
+  "name": "Rune Axe",
+  "category": "relic"
+ },
+ {
+  "id": "sacrifice",
+  "name": "Sacrifice",
+  "category": "spell"
+ },
+ {
+  "id": "sagara",
+  "name": "Sagara",
+  "category": "relic"
+ },
+ {
+  "id": "sage-staff",
+  "name": "Sage Staff",
+  "category": "relic"
+ },
+ {
+  "id": "salamander",
+  "name": "Salamander",
+  "category": "spell"
+ },
+ {
+  "id": "salamander-ii",
+  "name": "Salamander II",
+  "category": "spell"
+ },
+ {
+  "id": "sand-spider-ii",
+  "name": "Sand Spider II",
+  "category": "spell"
+ },
+ {
+  "id": "sandstones-mark",
+  "name": "Sandstone’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "seal-of-rebirth",
+  "name": "Seal of Rebirth",
+  "category": "unique"
+ },
+ {
+  "id": "secrets-of-the-master",
+  "name": "Secrets of the Master",
+  "category": "recipe"
+ },
+ {
+  "id": "shadowed-greaves",
+  "name": "Shadowed Greaves",
+  "category": "relic"
+ },
+ {
+  "id": "shams",
+  "name": "Shams",
+  "category": "relic"
+ },
+ {
+  "id": "shaytans-bulova",
+  "name": "Shaytan’s Bulova",
+  "category": "relic"
+ },
+ {
+  "id": "shield-enchiridion",
+  "name": "Shield Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "shield-of-sages",
+  "name": "Shield of Sages",
+  "category": "relic"
+ },
+ {
+  "id": "shield-of-the-flames",
+  "name": "Shield of the Flames",
+  "category": "relic"
+ },
+ {
+  "id": "shield-of-the-loam",
+  "name": "Shield of the Loam",
+  "category": "relic"
+ },
+ {
+  "id": "shield-of-the-storm",
+  "name": "Shield of the Storm",
+  "category": "relic"
+ },
+ {
+  "id": "shield-of-the-tundra",
+  "name": "Shield of the Tundra",
+  "category": "relic"
+ },
+ {
+  "id": "shield-of-the-waves",
+  "name": "Shield of the Waves",
+  "category": "relic"
+ },
+ {
+  "id": "shield-of-the-winds",
+  "name": "Shield of the Winds",
+  "category": "relic"
+ },
+ {
+  "id": "shieldcraft",
+  "name": "Shieldcraft",
+  "category": "recipe"
+ },
+ {
+  "id": "shimmer-sword",
+  "name": "Shimmer Sword",
+  "category": "relic"
+ },
+ {
+  "id": "shriving-dance",
+  "name": "Shriving Dance",
+  "category": "spell"
+ },
+ {
+  "id": "sidhe-ring",
+  "name": "Sidhe Ring",
+  "category": "relic"
+ },
+ {
+  "id": "sidhe-shoes",
+  "name": "Sidhe Shoes",
+  "category": "misc"
+ },
+ {
+  "id": "sirocco-bow",
+  "name": "Sirocco Bow",
+  "category": "relic"
+ },
+ {
+  "id": "skull-mask",
+  "name": "Skull Mask",
+  "category": "relic"
+ },
+ {
+  "id": "snipe-bracers",
+  "name": "Snipe Bracers",
+  "category": "relic"
+ },
+ {
+  "id": "snipe-gators",
+  "name": "Snipe Gators",
+  "category": "relic"
+ },
+ {
+  "id": "snub-fusil",
+  "name": "Snub Fusil",
+  "category": "relic"
+ },
+ {
+  "id": "somber-chacarera",
+  "name": "Somber Chacarera",
+  "category": "spell"
+ },
+ {
+  "id": "sparkguard-boots",
+  "name": "Sparkguard Boots",
+  "category": "misc"
+ },
+ {
+  "id": "sparkguard-ring",
+  "name": "Sparkguard Ring",
+  "category": "relic"
+ },
+ {
+  "id": "sparksphere-iv",
+  "name": "Sparksphere IV",
+  "category": "spell"
+ },
+ {
+  "id": "spear-enchiridion",
+  "name": "Spear Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "spiritsurge-iv",
+  "name": "Spiritsurge IV",
+  "category": "spell"
+ },
+ {
+  "id": "springboard",
+  "name": "Springboard",
+  "category": "spell"
+ },
+ {
+  "id": "starfall-ii",
+  "name": "Starfall II",
+  "category": "spell"
+ },
+ {
+  "id": "stormwyrms-mark",
+  "name": "Stormwyrm’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "styx-shift",
+  "name": "Styx Shift",
+  "category": "spell"
+ },
+ {
+  "id": "supernova",
+  "name": "Supernova",
+  "category": "spell"
+ },
+ {
+  "id": "supernova-ii",
+  "name": "Supernova II",
+  "category": "spell"
+ },
+ {
+  "id": "supple-whip",
+  "name": "Supple Whip",
+  "category": "relic"
+ },
+ {
+  "id": "sweepblade",
+  "name": "Sweepblade",
+  "category": "relic"
+ },
+ {
+  "id": "sword-enchiridion",
+  "name": "Sword Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "sylphide-ii",
+  "name": "Sylphide II",
+  "category": "spell"
+ },
+ {
+  "id": "teleport",
+  "name": "Teleport",
+  "category": "spell"
+ },
+ {
+  "id": "tempest-bow",
+  "name": "Tempest Bow",
+  "category": "relic"
+ },
+ {
+  "id": "tempest-ii",
+  "name": "Tempest II",
+  "category": "spell"
+ },
+ {
+  "id": "thanatos-armor",
+  "name": "Thanatos Armor",
+  "category": "relic"
+ },
+ {
+  "id": "the-awakener",
+  "name": "The Awakener",
+  "category": "relic"
+ },
+ {
+  "id": "the-blade",
+  "name": "The Blade",
+  "category": "recipe"
+ },
+ {
+  "id": "the-bow",
+  "name": "The Bow",
+  "category": "recipe"
+ },
+ {
+  "id": "the-crossbow",
+  "name": "The Crossbow",
+  "category": "recipe"
+ },
+ {
+  "id": "the-fist",
+  "name": "The Fist",
+  "category": "recipe"
+ },
+ {
+  "id": "the-katana",
+  "name": "The Katana",
+  "category": "recipe"
+ },
+ {
+  "id": "thunder-bow",
+  "name": "Thunder Bow",
+  "category": "relic"
+ },
+ {
+  "id": "thunderbird-ii",
+  "name": "Thunderbird II",
+  "category": "spell"
+ },
+ {
+  "id": "thunderburst",
+  "name": "Thunderburst",
+  "category": "spell"
+ },
+ {
+  "id": "thunderburst-ii",
+  "name": "Thunderburst II",
+  "category": "spell"
+ },
+ {
+  "id": "thunderfire",
+  "name": "Thunderfire",
+  "category": "relic"
+ },
+ {
+  "id": "thunderflare-iv",
+  "name": "Thunderflare IV",
+  "category": "spell"
+ },
+ {
+  "id": "titania-mail",
+  "name": "Titania Mail",
+  "category": "relic"
+ },
+ {
+  "id": "tlalocs-bolt",
+  "name": "Tlaloc’s Bolt",
+  "category": "relic"
+ },
+ {
+  "id": "tornado-iv",
+  "name": "Tornado IV",
+  "category": "spell"
+ },
+ {
+  "id": "transcription",
+  "name": "Transcription",
+  "category": "recipe"
+ },
+ {
+  "id": "undine-ii",
+  "name": "Undine II",
+  "category": "spell"
+ },
+ {
+  "id": "ur-whale-mail",
+  "name": "Ur-Whale Mail",
+  "category": "relic"
+ },
+ {
+  "id": "vainateyas-talons",
+  "name": "Vainateya’s Talons",
+  "category": "relic"
+ },
+ {
+  "id": "vaisravana",
+  "name": "Vaisravana",
+  "category": "relic"
+ },
+ {
+  "id": "veritas",
+  "name": "Veritas",
+  "category": "relic"
+ },
+ {
+  "id": "vikrant-icecoat",
+  "name": "Vikrant Icecoat",
+  "category": "relic"
+ },
+ {
+  "id": "vikrant-mail",
+  "name": "Vikrant Mail",
+  "category": "relic"
+ },
+ {
+  "id": "viraats-mail",
+  "name": "Viraat’s Mail",
+  "category": "relic"
+ },
+ {
+  "id": "viraats-thundercoat",
+  "name": "Viraat’s Thundercoat",
+  "category": "relic"
+ },
+ {
+  "id": "vortex-ii",
+  "name": "Vortex II",
+  "category": "spell"
+ },
+ {
+  "id": "vulcan-lance-iv",
+  "name": "Vulcan Lance IV",
+  "category": "spell"
+ },
+ {
+  "id": "water-tiger-ii",
+  "name": "Water Tiger II",
+  "category": "spell"
+ },
+ {
+  "id": "waterwyrms-mark",
+  "name": "Waterwyrm’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "watery-greaves",
+  "name": "Watery Greaves",
+  "category": "relic"
+ },
+ {
+  "id": "wendigo-ii",
+  "name": "Wendigo II",
+  "category": "spell"
+ },
+ {
+  "id": "whale-whiskercoat",
+  "name": "Whale Whiskercoat",
+  "category": "relic"
+ },
+ {
+  "id": "whip-enchiridion",
+  "name": "Whip Enchiridion",
+  "category": "recipe"
+ },
+ {
+  "id": "wind-dervish-ii",
+  "name": "Wind Dervish II",
+  "category": "spell"
+ },
+ {
+  "id": "windwyrms-mark",
+  "name": "Windwyrm’s Mark",
+  "category": "classmark"
+ },
+ {
+  "id": "winged-boots",
+  "name": "Winged Boots",
+  "category": "misc"
+ },
+ {
+  "id": "winged-ring",
+  "name": "Winged Ring",
+  "category": "relic"
+ },
+ {
+  "id": "wisemans-staff",
+  "name": "Wiseman’s Staff",
+  "category": "relic"
+ },
+ {
+  "id": "wisplight-ii",
+  "name": "Wisplight II",
+  "category": "spell"
+ },
+ {
+  "id": "word-of-pain-iv",
+  "name": "Word of Pain IV",
+  "category": "spell"
+ },
+ {
+  "id": "wyrm-whisker",
+  "name": "Wyrm Whisker",
+  "category": "misc"
+ },
+ {
+  "id": "xolotls-canine",
+  "name": "Xolotl’s Canine",
+  "category": "relic"
+ },
+ {
+  "id": "yama",
+  "name": "Yama",
+  "category": "relic"
+ },
+ {
+  "id": "ysaar",
+  "name": "Ysaar",
+  "category": "relic"
+ },
+ {
+  "id": "zephyros",
+  "name": "Zephyros",
+  "category": "relic"
+ }
+]

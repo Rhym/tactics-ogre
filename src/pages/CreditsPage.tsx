@@ -8,6 +8,8 @@ interface Source {
   url?: string
   /** A way to support the author, shown as its own link under the detail. */
   tip?: { label: string; url: string }
+  /** The licence the work is shared under, linked under the detail. */
+  licence?: { label: string; url: string }
 }
 
 const groups: { title: string; sources: Source[] }[] = [
@@ -19,6 +21,32 @@ const groups: { title: string; sources: Source[] }[] = [
         detail:
           'Version 1.1, January 2023. The infographic this tracker is built on: every unit, the route each one needs, and what has to happen for them to join.',
         tip: { label: 'Tip Mori on Ko-fi', url: 'https://ko-fi.com/morimotes' },
+      },
+    ],
+  },
+  {
+    title: 'Loot tables',
+    sources: [
+      {
+        name: 'Asvel’s drop tables',
+        detail:
+          'Every drop on the Loot page, with its enemy, tile and rate, was data mined from the game by Asvel. Changed here: names tidied, repeated rows merged, battles labelled and regrouped.',
+        licence: {
+          label: 'Creative Commons Attribution 4.0',
+          url: 'https://creativecommons.org/licenses/by/4.0/',
+        },
+      },
+      {
+        name: 'Neoseeker’s Tactics Ogre: Reborn guide',
+        detail:
+          'The loot table pages by chautemoc, Wurmheart and Baravis, with Jimmy, Tibs, Katak and their commenters: Asvel’s tables in English, plus the notes on shops, special battles and reading positions.',
+        url: 'https://www.neoseeker.com/tactics-ogre-reborn/guides/Palace_of_the_Dead',
+      },
+      {
+        name: 'Dungeon Drop Table spreadsheet',
+        detail:
+          'A community spreadsheet of dungeon drops whose colour legend says which items are relics, uniques, cursed weapons, recipes and spells. The Loot page’s item categories and their colours follow it.',
+        url: 'https://docs.google.com/spreadsheets/d/1bh5rwYBDPVEyt1JXOcvCaOZpSdfI-EGrE8bhI4UFSsU',
       },
     ],
   },
@@ -98,6 +126,21 @@ export function CreditsPage() {
                   )}
                 </h3>
                 <p className="mt-1 text-sm text-pretty text-ink-muted">{source.detail}</p>
+                {source.licence && (
+                  <p className="mt-1 text-sm text-ink-muted">
+                    Shared under{' '}
+                    <a
+                      href={source.licence.url}
+                      target="_blank"
+                      rel="noreferrer license"
+                      className="font-semibold underline decoration-ink-muted/60 underline-offset-3 hover:decoration-ink"
+                    >
+                      {source.licence.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    .
+                  </p>
+                )}
                 {source.tip && (
                   <a
                     href={source.tip.url}

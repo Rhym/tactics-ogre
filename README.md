@@ -82,6 +82,21 @@ Textures, tints and shadows are baked into these files on purpose: blend modes a
 
 **Link preview** (`npm run og-image` → `public/og-image.jpg`) is the 1200 × 630 card shown when the site is shared. It uses the official _Reborn_ logo (`docs/reference/reborn-logo.jpg`, a JPEG on white that the script keys out), plus the generated art and portraits, so rerun it after `assets` or `portraits` if the map, stone or line-up changed. The lettering is Michroma, drawn from the font's glyph outlines by `scripts/font.ts`, because sharp's text rendering ignores font files on macOS.
 
+## Loot data
+
+The Loot page's drop tables come from the loot table pages of Neoseeker's _Tactics Ogre: Reborn_ guide (Asvel's datamine, CC BY 4.0). They are kept as CSV, one file per dungeon in `docs/reference/loot/`, with one row per drop; the README there lists the columns. `npm run loot` turns them into what the app loads: everything in `src/data/loot/generated/`, which is one JSON file per dungeon plus `items.json` and `enemies.json`, the catalogues the dungeon files refer to by id. It leaves out Krystallos Ore and Glass Pumpkins, which nearly every enemy carries (the CSV files keep them, as the source has them), stops on any row that doesn't add up, and prints the counts.
+
+To correct a table, edit its CSV and run `npm run loot`. Don't edit the generated files by hand. What kind of thing an item is (relic, unique, cursed weapon and so on) is set in `docs/reference/loot/items.csv`; the categories and their colours follow the legend of a community drop spreadsheet, linked in that folder's README.
+
+To add a dungeon:
+
+1. The site blocks automated fetches, so open the dungeon's loot table page, select all, copy, and paste it into a text file anywhere. Trimming the site's header, footer and comments is optional.
+2. Give the dungeon an entry in `scripts/loot.ts`: its name, the areas it splits into, which lines of the page are its headings, and any battles that need a label the page doesn't give them.
+3. Run `npm run loot:import <id> <pasted.txt>`. It writes `docs/reference/loot/<id>.csv`, and stops on any line of the page it can't place. From here the CSV is the copy to keep; the pasted text can go.
+4. Run `npm run loot`. It will stop and list any items the new dungeon drops that `items.csv` has no row for: add them. Then add the new dungeon's JSON to the list in `src/data/loot/index.ts`.
+
+Still to add: the campaign battles, Phorampa Wildwood and the Heavenly Generals.
+
 ## Deploy
 
 It's a static site: build command `npm run build`, output folder `dist`.

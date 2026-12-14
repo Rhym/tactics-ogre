@@ -1,0 +1,2778 @@
+{
+ "id": "shrines",
+ "name": "Shrines",
+ "short": "Shrines",
+ "areas": [
+  {
+   "id": "vaasa",
+   "title": "Temple of Vaasa"
+  },
+  {
+   "id": "lyuneram",
+   "title": "Temple of Lyuneram"
+  },
+  {
+   "id": "nestharot",
+   "title": "Temple of Nestharot"
+  },
+  {
+   "id": "xoshonell",
+   "title": "Temple of Xoshonell"
+  },
+  {
+   "id": "greuza",
+   "title": "Temple of Greuza"
+  },
+  {
+   "id": "hahnela",
+   "title": "Temple of Hahnela"
+  }
+ ],
+ "notes": [
+  "**First clear** battles are each shrine’s guardian and boss fights, with guaranteed drops. **Repeat visits** are what you meet there afterwards. The tables don’t name the two; this is the tracker’s reading of them.",
+  "Positions count from 0: the first number is how far down from the top of the map, the second how far in from the right. Raised tiles can throw the count off, and the guide’s authors call the method unconfirmed."
+ ],
+ "battles": [
+  {
+   "id": "shrines-boed-fortress-first-clear",
+   "area": "xoshonell",
+   "label": "Boed Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "lobos",
+     "pos": [
+      7,
+      4
+     ],
+     "drops": [
+      {
+       "item": "fruit-of-the-seraph",
+       "rate": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-boed-fortress-repeat-visits",
+   "area": "xoshonell",
+   "label": "Boed Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      2,
+      10
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-archer",
+     "pos": [
+      11,
+      5
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      11,
+      3
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-m",
+     "pos": [
+      3,
+      7
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      },
+      {
+       "item": "fusiliers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-m",
+     "pos": [
+      10,
+      1
+     ],
+     "drops": [
+      {
+       "item": "fusiliers-mark",
+       "rate": 15
+      },
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-within-boed-fortress",
+   "area": "xoshonell",
+   "label": "Within Boed Fortress",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      1,
+      4
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      5,
+      4
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "cyclops",
+     "pos": [
+      3,
+      16
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "cyclops",
+     "pos": [
+      1,
+      11
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-archer",
+     "pos": [
+      2,
+      10
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-xoshonell-b1",
+   "area": "xoshonell",
+   "label": "Temple of Xoshonell B1",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      8,
+      2
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      10,
+      2
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-juggernaut",
+     "pos": [
+      4,
+      9
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "orc-patriarch",
+     "pos": [
+      14,
+      5
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "ninja",
+     "pos": [
+      4,
+      6
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-xoshonell-b2",
+   "area": "xoshonell",
+   "label": "Temple of Xoshonell B2",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "cyclops",
+     "pos": [
+      5,
+      7
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      3,
+      3
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      3,
+      9
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-juggernaut",
+     "pos": [
+      14,
+      12
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "warlock",
+     "pos": [
+      9,
+      7
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "rogue-m",
+     "pos": [
+      11,
+      2
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-m",
+     "pos": [
+      7,
+      8
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-xoshonell-b3",
+   "area": "xoshonell",
+   "label": "Temple of Xoshonell B3",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "cyclops",
+     "pos": [
+      1,
+      8
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      1,
+      6
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      13,
+      2
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "flame-dragon",
+     "pos": [
+      7,
+      19
+     ],
+     "drops": [
+      {
+       "item": "firewyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      7,
+      17
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-m",
+     "pos": [
+      3,
+      15
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      },
+      {
+       "item": "fusiliers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-m",
+     "pos": [
+      3,
+      18
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-xoshonell-b4",
+   "area": "xoshonell",
+   "label": "Temple of Xoshonell B4",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "titan",
+     "pos": [
+      15,
+      3
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "flame-dragon",
+     "pos": [
+      18,
+      15
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      },
+      {
+       "item": "firewyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "orc-rune-fencer",
+     "pos": [
+      17,
+      11
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-m",
+     "pos": [
+      4,
+      25
+     ],
+     "drops": [
+      {
+       "item": "rimfire",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-xoshonell-first-clear",
+   "area": "xoshonell",
+   "label": "Sanctum of Xoshonell",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "ifrit",
+     "pos": [
+      9,
+      3
+     ],
+     "drops": [
+      {
+       "item": "fusil-enchiridion",
+       "rate": 100
+      },
+      {
+       "item": "shieldcraft",
+       "rate": 100
+      },
+      {
+       "item": "supernova",
+       "rate": 100
+      },
+      {
+       "item": "the-bow",
+       "rate": 100
+      }
+     ]
+    },
+    {
+     "enemy": "orc-hoplite",
+     "pos": [
+      7,
+      5
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "orc-hoplite",
+     "pos": [
+      11,
+      5
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-xoshonell-repeat-visits",
+   "area": "xoshonell",
+   "label": "Sanctum of Xoshonell",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "ifrit",
+     "pos": [
+      9,
+      3
+     ],
+     "drops": [
+      {
+       "item": "supernova-ii",
+       "rate": 5
+      },
+      {
+       "item": "oracles-mark",
+       "rate": 55
+      }
+     ]
+    },
+    {
+     "enemy": "orc-hoplite",
+     "pos": [
+      7,
+      5
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-ndamsa-fortress-first-clear",
+   "area": "hahnela",
+   "label": "Ndamsa Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "aeshan",
+     "pos": [
+      5,
+      3
+     ],
+     "drops": [
+      {
+       "item": "fruit-of-the-seraph",
+       "rate": 100
+      }
+     ]
+    },
+    {
+     "enemy": "cloud-dragon",
+     "pos": [
+      9,
+      4
+     ],
+     "drops": [
+      {
+       "item": "windwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "cloud-dragon",
+     "pos": [
+      7,
+      8
+     ],
+     "drops": [
+      {
+       "item": "windwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-ndamsa-fortress-repeat-visits",
+   "area": "hahnela",
+   "label": "Ndamsa Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      2,
+      10
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-within-ndamsa-fortress",
+   "area": "hahnela",
+   "label": "Within Ndamsa Fortress",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      2,
+      20
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      6,
+      20
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-hahnela-b1",
+   "area": "hahnela",
+   "label": "Temple of Hahnela B1",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      10,
+      11
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-hahnela-b2",
+   "area": "hahnela",
+   "label": "Temple of Hahnela B2",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "warlock",
+     "pos": [
+      3,
+      14
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-hahnela-b3",
+   "area": "hahnela",
+   "label": "Temple of Hahnela B3",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "cloud-dragon",
+     "pos": [
+      9,
+      3
+     ],
+     "drops": [
+      {
+       "item": "windwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-hahnela-b4",
+   "area": "hahnela",
+   "label": "Temple of Hahnela B4",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "cloud-dragon",
+     "pos": [
+      5,
+      10
+     ],
+     "drops": [
+      {
+       "item": "windwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "cloud-dragon",
+     "pos": [
+      6,
+      3
+     ],
+     "drops": [
+      {
+       "item": "windwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-hahnela-first-clear",
+   "area": "hahnela",
+   "label": "Sanctum of Hahnela",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "vainateya",
+     "pos": [
+      2,
+      6
+     ],
+     "drops": [
+      {
+       "item": "the-fist",
+       "rate": 100
+      },
+      {
+       "item": "the-crossbow",
+       "rate": 100
+      },
+      {
+       "item": "aeroflux",
+       "rate": 100
+      },
+      {
+       "item": "cudgel-whip",
+       "rate": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-hahnela-repeat-visits",
+   "area": "hahnela",
+   "label": "Sanctum of Hahnela",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "vainateya",
+     "pos": [
+      2,
+      6
+     ],
+     "drops": [
+      {
+       "item": "vainateyas-talons",
+       "rate": 5
+      },
+      {
+       "item": "enchanted-feather",
+       "rate": 8
+      },
+      {
+       "item": "aeroflux-ii",
+       "rate": 5
+      },
+      {
+       "item": "oracles-mark",
+       "rate": 55
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      7,
+      5
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      7,
+      7
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      12,
+      3
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "winged-rune-fencer",
+     "pos": [
+      12,
+      9
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-gecho-fortress-first-clear",
+   "area": "vaasa",
+   "label": "Gecho Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "barvan",
+     "pos": [
+      5,
+      5
+     ],
+     "drops": [
+      {
+       "item": "fruit-of-the-seraph",
+       "rate": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-gecho-fortress-repeat-visits",
+   "area": "vaasa",
+   "label": "Gecho Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "rune-fencer-m",
+     "pos": [
+      6,
+      2
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "warlock-ghost",
+     "pos": [
+      10,
+      8
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "warlock-ghost",
+     "pos": [
+      9,
+      11
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "clay-golem",
+     "pos": [
+      10,
+      10
+     ],
+     "drops": [
+      {
+       "item": "sandstones-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-within-gecho-fortress",
+   "area": "vaasa",
+   "label": "Within Gecho Fortress",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "clay-golem",
+     "pos": [
+      7,
+      22
+     ],
+     "drops": [
+      {
+       "item": "sandstones-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "clay-golem",
+     "pos": [
+      10,
+      9
+     ],
+     "drops": [
+      {
+       "item": "sandstones-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "stone-golem",
+     "pos": [
+      1,
+      14
+     ],
+     "drops": [
+      {
+       "item": "granites-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "valkyrie",
+     "pos": [
+      3,
+      2
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-vaasa-b1",
+   "area": "vaasa",
+   "label": "Temple of Vaasa B1",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "warlock-ghost",
+     "pos": [
+      15,
+      5
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "stone-golem",
+     "pos": [
+      10,
+      3
+     ],
+     "drops": [
+      {
+       "item": "granites-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "witch-ghost",
+     "pos": [
+      10,
+      2
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "stone-golem",
+     "pos": [
+      15,
+      2
+     ],
+     "drops": [
+      {
+       "item": "granites-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-vaasa-b2",
+   "area": "vaasa",
+   "label": "Temple of Vaasa B2",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "iron-golem",
+     "pos": [
+      9,
+      5
+     ],
+     "drops": [
+      {
+       "item": "black-irons-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "witch-ghost",
+     "pos": [
+      10,
+      5
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "stone-golem",
+     "pos": [
+      6,
+      10
+     ],
+     "drops": [
+      {
+       "item": "granites-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-vaasa-b3",
+   "area": "vaasa",
+   "label": "Temple of Vaasa B3",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "earth-dragon",
+     "pos": [
+      4,
+      2
+     ],
+     "drops": [
+      {
+       "item": "cragwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "iron-golem",
+     "pos": [
+      8,
+      4
+     ],
+     "drops": [
+      {
+       "item": "black-irons-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "warlock-ghost",
+     "pos": [
+      6,
+      4
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "warlock-ghost",
+     "pos": [
+      6,
+      12
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-vaasa-b4",
+   "area": "vaasa",
+   "label": "Temple of Vaasa B4",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "earth-dragon",
+     "pos": [
+      5,
+      6
+     ],
+     "drops": [
+      {
+       "item": "cragwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "earth-dragon",
+     "pos": [
+      7,
+      5
+     ],
+     "drops": [
+      {
+       "item": "cragwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "witch",
+     "pos": [
+      1,
+      12
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "iron-golem",
+     "pos": [
+      12,
+      11
+     ],
+     "drops": [
+      {
+       "item": "black-irons-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-vaasa-first-clear",
+   "area": "vaasa",
+   "label": "Sanctum of Vaasa",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "nathalork",
+     "pos": [
+      20,
+      6
+     ],
+     "drops": [
+      {
+       "item": "armorcraft",
+       "rate": 100
+      },
+      {
+       "item": "earthquake",
+       "rate": 100
+      }
+     ]
+    },
+    {
+     "enemy": "warlock-ghost",
+     "pos": [
+      20,
+      4
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "iron-golem",
+     "pos": [
+      16,
+      6
+     ],
+     "drops": [
+      {
+       "item": "black-irons-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-vaasa-repeat-visits",
+   "area": "vaasa",
+   "label": "Sanctum of Vaasa",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "nathalork",
+     "pos": [
+      20,
+      6
+     ],
+     "drops": [
+      {
+       "item": "nathalork-mail",
+       "rate": 5
+      },
+      {
+       "item": "orichalcum",
+       "rate": 8
+      },
+      {
+       "item": "earthquake-ii",
+       "rate": 5
+      },
+      {
+       "item": "oracles-mark",
+       "rate": 55
+      }
+     ]
+    },
+    {
+     "enemy": "warlock-ghost",
+     "pos": [
+      20,
+      4
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "iron-golem",
+     "pos": [
+      16,
+      6
+     ],
+     "drops": [
+      {
+       "item": "black-irons-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "iron-golem",
+     "pos": [
+      10,
+      6
+     ],
+     "drops": [
+      {
+       "item": "black-irons-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-geyld-fortress-first-clear",
+   "area": "greuza",
+   "label": "Geyld Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "anaberg",
+     "pos": [
+      2,
+      3
+     ],
+     "drops": [
+      {
+       "item": "fruit-of-the-seraph",
+       "rate": 100
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      3,
+      7
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      4,
+      11
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      8,
+      3
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-geyld-fortress-repeat-visits",
+   "area": "greuza",
+   "label": "Geyld Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      12,
+      2
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      2,
+      2
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-within-geyld-fortress",
+   "area": "greuza",
+   "label": "Within Geyld Fortress",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      2,
+      7
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "valkyrie",
+     "pos": [
+      9,
+      3
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "valkyrie",
+     "pos": [
+      15,
+      11
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      7,
+      12
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-greuza-b1",
+   "area": "greuza",
+   "label": "Temple of Greuza B1",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "rune-fencer-m",
+     "pos": [
+      2,
+      4
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "valkyrie",
+     "pos": [
+      12,
+      4
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-greuza-b2",
+   "area": "greuza",
+   "label": "Temple of Greuza B2",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      7,
+      6
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      25,
+      9
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "rune-fencer-m",
+     "pos": [
+      27,
+      6
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-greuza-b3",
+   "area": "greuza",
+   "label": "Temple of Greuza B3",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "rune-fencer-m",
+     "pos": [
+      9,
+      25
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      9,
+      13
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "valkyrie",
+     "pos": [
+      10,
+      11
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-hoplite",
+     "pos": [
+      6,
+      25
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-greuza-b4",
+   "area": "greuza",
+   "label": "Temple of Greuza B4",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      14,
+      12
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "flood-dragon",
+     "pos": [
+      14,
+      5
+     ],
+     "drops": [
+      {
+       "item": "waterwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "rune-fencer-m",
+     "pos": [
+      8,
+      9
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "valkyrie",
+     "pos": [
+      12,
+      12
+     ],
+     "drops": [
+      {
+       "item": "princesss-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-greuza-first-clear",
+   "area": "greuza",
+   "label": "Sanctum of Greuza",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "tlaloc",
+     "pos": [
+      5,
+      9
+     ],
+     "drops": [
+      {
+       "item": "axe",
+       "rate": 100
+      },
+      {
+       "item": "codex-of-jewelry-iv",
+       "rate": 100
+      },
+      {
+       "item": "dread-vapor",
+       "rate": 100
+      }
+     ]
+    },
+    {
+     "enemy": "octopus",
+     "pos": [
+      5,
+      5
+     ],
+     "drops": [
+      {
+       "item": "ancient-wood",
+       "rate": 31,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "octopus",
+     "pos": [
+      5,
+      13
+     ],
+     "drops": [
+      {
+       "item": "ancient-wood",
+       "rate": 31,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "octopus",
+     "pos": [
+      10,
+      7
+     ],
+     "drops": [
+      {
+       "item": "ancient-wood",
+       "rate": 31,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "octopus",
+     "pos": [
+      10,
+      11
+     ],
+     "drops": [
+      {
+       "item": "ancient-wood",
+       "rate": 31,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      6,
+      7
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      6,
+      11
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-greuza-repeat-visits",
+   "area": "greuza",
+   "label": "Sanctum of Greuza",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "tlaloc",
+     "pos": [
+      5,
+      9
+     ],
+     "drops": [
+      {
+       "item": "tlalocs-bolt",
+       "rate": 5
+      },
+      {
+       "item": "ancient-wood",
+       "rate": 8
+      },
+      {
+       "item": "dread-vapor-ii",
+       "rate": 5
+      },
+      {
+       "item": "oracles-mark",
+       "rate": 55
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-patriarch",
+     "pos": [
+      7,
+      9
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lizard-juggernaut",
+     "pos": [
+      7,
+      6
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-lhazan-fortress-first-clear",
+   "area": "lyuneram",
+   "label": "Lhazan Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "sibyl-josephine",
+     "pos": [
+      5,
+      5
+     ],
+     "drops": [
+      {
+       "item": "fruit-of-the-seraph",
+       "rate": 100
+      }
+     ]
+    },
+    {
+     "enemy": "frost-dragon",
+     "pos": [
+      3,
+      8
+     ],
+     "drops": [
+      {
+       "item": "icewyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-lhazan-fortress-repeat-visits",
+   "area": "lyuneram",
+   "label": "Lhazan Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      2,
+      1
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-m",
+     "pos": [
+      2,
+      7
+     ],
+     "drops": [
+      {
+       "item": "fusiliers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-lhazan-fortress-repeat-visits-line-up-2",
+   "area": "lyuneram",
+   "label": "Lhazan Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits, line-up 2"
+   },
+   "enemies": [
+    {
+     "enemy": "octopus",
+     "pos": [
+      2,
+      21
+     ],
+     "drops": [
+      {
+       "item": "ancient-wood",
+       "rate": 31,
+       "qty": 3
+      }
+     ]
+    },
+    {
+     "enemy": "octopus",
+     "pos": [
+      4,
+      26
+     ],
+     "drops": [
+      {
+       "item": "ancient-wood",
+       "rate": 31,
+       "qty": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-within-lhazan-fortress",
+   "area": "lyuneram",
+   "label": "Within Lhazan Fortress",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "fusilier-m",
+     "pos": [
+      22,
+      22
+     ],
+     "drops": [
+      {
+       "item": "fusiliers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-lyuneram-b1",
+   "area": "lyuneram",
+   "label": "Temple of Lyuneram B1",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "lamia-hoplite",
+     "pos": [
+      4,
+      19
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      3,
+      17
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-lyuneram-b2",
+   "area": "lyuneram",
+   "label": "Temple of Lyuneram B2",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "fusilier-f",
+     "pos": [
+      6,
+      12
+     ],
+     "drops": [
+      {
+       "item": "fusiliers-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-hoplite",
+     "pos": [
+      7,
+      8
+     ],
+     "drops": [
+      {
+       "item": "footsoldiers-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-lyuneram-b3",
+   "area": "lyuneram",
+   "label": "Temple of Lyuneram B3",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "frost-dragon",
+     "pos": [
+      9,
+      7
+     ],
+     "drops": [
+      {
+       "item": "icewyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-lyuneram-b4",
+   "area": "lyuneram",
+   "label": "Temple of Lyuneram B4",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      8,
+      31
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-juggernaut",
+     "pos": [
+      1,
+      28
+     ],
+     "drops": [
+      {
+       "item": "juggernauts-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-lyuneram-first-clear",
+   "area": "lyuneram",
+   "label": "Sanctum of Lyuneram",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "lygenstzel",
+     "pos": [
+      7,
+      2
+     ],
+     "drops": [
+      {
+       "item": "transcription",
+       "rate": 100
+      },
+      {
+       "item": "codex-of-jewelry-iv",
+       "rate": 100
+      },
+      {
+       "item": "ice-requiem",
+       "rate": 100
+      },
+      {
+       "item": "the-katana",
+       "rate": 100
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      5,
+      3
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      9,
+      3
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-lyuneram-repeat-visits",
+   "area": "lyuneram",
+   "label": "Sanctum of Lyuneram",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "lygenstzel",
+     "pos": [
+      7,
+      2
+     ],
+     "drops": [
+      {
+       "item": "enchanted-feather",
+       "rate": 8
+      },
+      {
+       "item": "ice-requiem-ii",
+       "rate": 5
+      },
+      {
+       "item": "oracles-mark",
+       "rate": 55
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-witch",
+     "pos": [
+      6,
+      7
+     ],
+     "drops": [
+      {
+       "item": "maguss-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "lamia-matriarch",
+     "pos": [
+      10,
+      1
+     ],
+     "drops": [
+      {
+       "item": "chiefs-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-qadriga-fortress-first-clear",
+   "area": "nestharot",
+   "label": "Qadriga Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "leon",
+     "pos": [
+      4,
+      5
+     ],
+     "drops": [
+      {
+       "item": "fruit-of-the-seraph",
+       "rate": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-qadriga-fortress-repeat-visits",
+   "area": "nestharot",
+   "label": "Qadriga Fortress",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      6,
+      8
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      12,
+      1
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-within-qadriga-fortress",
+   "area": "nestharot",
+   "label": "Within Qadriga Fortress",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      1,
+      18
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-nestharot-b1",
+   "area": "nestharot",
+   "label": "Temple of Nestharot B1",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      12,
+      6
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      18,
+      9
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-f",
+     "pos": [
+      8,
+      2
+     ],
+     "drops": [
+      {
+       "item": "fusiliers-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-f",
+     "pos": [
+      11,
+      2
+     ],
+     "drops": [
+      {
+       "item": "fusiliers-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-nestharot-b2",
+   "area": "nestharot",
+   "label": "Temple of Nestharot B2",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "fusilier-f",
+     "pos": [
+      7,
+      3
+     ],
+     "drops": [
+      {
+       "item": "fusiliers-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "fusilier-f",
+     "pos": [
+      7,
+      7
+     ],
+     "drops": [
+      {
+       "item": "fusiliers-mark",
+       "rate": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-nestharot-b3",
+   "area": "nestharot",
+   "label": "Temple of Nestharot B3",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "fusilier-f",
+     "pos": [
+      12,
+      3
+     ],
+     "drops": [
+      {
+       "item": "fusiliers-mark",
+       "rate": 15
+      }
+     ]
+    },
+    {
+     "enemy": "thunder-dragon",
+     "pos": [
+      4,
+      16
+     ],
+     "drops": [
+      {
+       "item": "stormwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-temple-of-nestharot-b4",
+   "area": "nestharot",
+   "label": "Temple of Nestharot B4",
+   "chapter": 4,
+   "enemies": [
+    {
+     "enemy": "thunder-dragon",
+     "pos": [
+      14,
+      13
+     ],
+     "drops": [
+      {
+       "item": "stormwyrms-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "thunder-dragon",
+     "pos": [
+      8,
+      10
+     ],
+     "drops": [
+      {
+       "item": "stormwyrms-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-nestharot-first-clear",
+   "area": "nestharot",
+   "label": "Sanctum of Nestharot",
+   "chapter": 4,
+   "variant": {
+    "kind": "story",
+    "label": "First clear"
+   },
+   "enemies": [
+    {
+     "enemy": "xolotl",
+     "pos": [
+      17,
+      8
+     ],
+     "drops": [
+      {
+       "item": "the-blade",
+       "rate": 100
+      },
+      {
+       "item": "thunderburst",
+       "rate": 100
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      15,
+      7
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    },
+    {
+     "enemy": "gremlin-familiar",
+     "pos": [
+      17,
+      6
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrines-sanctum-of-nestharot-repeat-visits",
+   "area": "nestharot",
+   "label": "Sanctum of Nestharot",
+   "chapter": 4,
+   "variant": {
+    "kind": "alt",
+    "label": "Repeat visits"
+   },
+   "enemies": [
+    {
+     "enemy": "xolotl",
+     "pos": [
+      17,
+      8
+     ],
+     "drops": [
+      {
+       "item": "xolotls-canine",
+       "rate": 5
+      },
+      {
+       "item": "wyrm-whisker",
+       "rate": 8
+      },
+      {
+       "item": "thunderburst-ii",
+       "rate": 5
+      },
+      {
+       "item": "oracles-mark",
+       "rate": 55
+      }
+     ]
+    },
+    {
+     "enemy": "faerie-familiar",
+     "pos": [
+      15,
+      9
+     ],
+     "drops": [
+      {
+       "item": "familiars-mark",
+       "rate": 8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
