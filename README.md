@@ -97,6 +97,15 @@ To add a dungeon:
 
 Still to add: the campaign battles, Phorampa Wildwood and the Heavenly Generals.
 
+### Equipment stats
+
+Tapping an item's name opens its drawer: what it is, its stats and effects, where it drops (best rate first), its set, and what a material goes into. The stats come from a community equipment spreadsheet (linked on the Credits page), kept in `docs/reference/equipment/`:
+
+- `weapons.csv` and `armour.csv`: the sheet's Weapon List and Armor List tabs, with the sheet's own column names, one row per item. `npm run loot:equipment` fetches them again (add `--force` to write over the files) and stops if a tab comes back with fewer rows than it had.
+- `sets.csv`: the five set bonuses, tidied by hand to one row per set (`set, pieces, bonus, effect, requirement`, with the pieces separated by semicolons). The sheet spreads each effect over several rows, so this one isn't fetched.
+
+`npm run loot` matches the sheet to the loot items by name (case, apostrophes and spacing aside) and writes `src/data/loot/generated/gear.json` with just the items that drop, plus each item's type in `items.json` for the tables. It stops if a relic or cursed weapon has no row in the sheet, if a unique has none and isn't listed as not being equipment (`NOT_EQUIPMENT` in `src/data/loot/equipment.ts`), or if a set names a piece the sheet doesn't have. The drawer and `gear.json` load as a chunk of their own, so they don't slow down the tables.
+
 ## Deploy
 
 It's a static site: build command `npm run build`, output folder `dist`.

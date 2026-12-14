@@ -16,6 +16,78 @@ export interface LootItem {
   id: string
   name: string
   category: LootCategory
+  /** What sort of equipment it is ("2H Sword", "Helm"), where the equipment sheet lists it. */
+  type?: string
+}
+
+/** A label and its value, as the item drawer lists them: ["WT", 11], ["On use", "Bolt x3"]. */
+export type GearPair = [label: string, value: number | string]
+
+/**
+ * What a piece of equipment is and does, from the community equipment sheet: one entry of
+ * generated/gear.json. Only what drops in the loot tables is kept.
+ */
+export interface LootGear {
+  slot: 'weapon' | 'armour'
+  type: string
+  /** The sheet's rarity: Relic, Unique, Cursed, Rare or Crafted. */
+  rarity?: string
+  /** How many classes can equip it; the sheet doesn't say which. */
+  classes?: number
+  /** The headline number: ATK for a weapon, DEF for armour. */
+  lead?: GearPair
+  /** Range, WT, RT and the rest of the numbers that aren't attributes. */
+  meta: GearPair[]
+  /** The attributes in GEAR_ATTRS order, null where the item has none, so positions hold. */
+  attrs: (number | null)[]
+  /** Damage bonuses, written out: "Slashing 30", "Air 30", "vs Dragon 35". */
+  bonus: string[]
+  /** Armour's resistances, by group, non-zero only. */
+  resist?: { physical?: GearPair[]; elemental?: GearPair[]; racial?: GearPair[] }
+  effects: GearPair[]
+  /** Set id. */
+  set?: string
+}
+
+/** The attributes of a piece of equipment, in the order the game's status screen lists them. */
+export const GEAR_ATTRS = [
+  'HP',
+  'MP',
+  'STR',
+  'VIT',
+  'DEX',
+  'AGI',
+  'AVD',
+  'INT',
+  'MND',
+  'RES',
+  'LUK',
+] as const
+
+/** Something named in the equipment data, and its item id where it drops in the loot tables. */
+export interface GearRef {
+  name: string
+  id?: string
+  qty?: number
+}
+
+export interface GearSet {
+  name: string
+  /** What the set grants: "Dragonslayer (action skill, 35 MP)". */
+  bonus: string
+  effect: string
+  requirement: string
+  pieces: (GearRef & { type: string })[]
+}
+
+/** generated/gear.json: the equipment sheet, cut down to what the loot tables drop. */
+export interface GearData {
+  /** By item id. */
+  items: Record<string, LootGear>
+  /** By set id. */
+  sets: Record<string, GearSet>
+  /** By material item id: what it goes into. */
+  usedIn: Record<string, GearRef[]>
 }
 
 /** An enemy that drops something: one entry of generated/enemies.json. */

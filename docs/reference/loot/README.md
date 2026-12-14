@@ -53,3 +53,7 @@ The categories follow the colour legend of the community [Dungeon Drop Table spr
 Every item the dungeon files drop needs a row here, and every row has to be dropped somewhere; the build stops otherwise. Krystallos Ore and Glass Pumpkins are the exception: nearly every enemy carries them, so the dungeon files keep their rows as the source has them, but the build leaves them out of the app, and they have no row here.
 
 `npm run loot` stops on any row that doesn't add up (an unknown area, a unit whose rows disagree on the enemy or tile, a rate over 100, the same drop twice) and names the line.
+
+## Equipment stats
+
+The item drawer's stats, sets and crafting lists come from a separate community spreadsheet, kept in `../equipment/`. The README at the project root explains those files under "Equipment stats". One correction to these tables came from its recipe lists: Tlaloc's first-clear drop at the Sanctum of Greuza, which the source gives as "Axe", is the recipe book "Axe, Spear & Hammer", cut off at its comma.

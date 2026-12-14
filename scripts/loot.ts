@@ -3,6 +3,7 @@
  *
  *   node scripts/loot.ts                                build the JSON from the CSV files
  *   node scripts/loot.ts import <id> <pasted.txt>       make a dungeon's CSV from a guide page
+ *   node scripts/loot.ts equipment                      fetch the equipment sheet's tabs
  *
  * The CSV files are what is kept: one row per drop, laid out as src/data/loot/csv.ts describes,
  * plus items.csv, which says what kind of thing each item is.
@@ -24,6 +25,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fromCsv, itemCategories, toCsv } from '../src/data/loot/csv.ts'
+import { buildGear, EQUIPMENT_SHEET, EQUIPMENT_TABS, tidyTab } from '../src/data/loot/equipment.ts'
 import { withoutFiller } from '../src/data/loot/items.ts'
 import {
   newCatalogue,
@@ -36,6 +38,7 @@ import type { LootEnemy, LootItem } from '../src/data/loot/types.ts'
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SOURCES = path.join(ROOT, 'docs/reference/loot')
 const OUT = path.join(ROOT, 'src/data/loot/generated')
+const EQUIPMENT = path.join(ROOT, 'docs/reference/equipment')
 
 /* ── Palace of the Dead ─────────────────────────────────────────────────────────────────── */
 
@@ -304,20 +307,62 @@ function build() {
     .filter(([id]) => usedItems.has(id))
     .map(([id, name]) => ({ id, name, category: categories.get(name)! }))
     .sort(byName)
+
+  // What the equipment among them is and does, for the item drawer. The tables show the type.
+  const equipment = (file: string) => readFileSync(path.join(EQUIPMENT, `${file}.csv`), 'utf8')
+  const gear = buildGear(
+    { weapons: equipment('weapons'), armour: equipment('armour'), sets: equipment('sets') },
+    items,
+  )
+  for (const item of items) {
+    const type = gear.items[item.id]?.type
+    if (type) item.type = type
+  }
+  writeFileSync(path.join(OUT, 'gear.json'), JSON.stringify(gear) + '\n')
   const enemies: LootEnemy[] = [...catalogue.enemies]
     .filter(([id]) => usedEnemies.has(id))
     .map(([id, name]) => ({ id, name }))
     .sort(byName)
   write('items', items)
   write('enemies', enemies)
-  console.log(`${items.length} items, ${enemies.length} enemies`)
+  console.log(
+    `${items.length} items, ${enemies.length} enemies; ${Object.keys(gear.items).length} with equipment stats`,
+  )
+}
+
+/**
+ * The equipment sheet's weapon and armour tabs → docs/reference/equipment/. Each tab comes as
+ * CSV of the sheet's shown values ("20%" rather than 0.2). sets.csv is kept by hand.
+ */
+async function importEquipment(force: boolean) {
+  mkdirSync(EQUIPMENT, { recursive: true })
+  for (const tab of EQUIPMENT_TABS) {
+    const out = path.join(EQUIPMENT, `${tab.file}.csv`)
+    if (existsSync(out) && !force) {
+      console.error(`${path.relative(ROOT, out)} is already there. Pass --force to write over it.`)
+      process.exit(1)
+    }
+    const url = `https://docs.google.com/spreadsheets/d/${EQUIPMENT_SHEET}/gviz/tq?tqx=out:csv&gid=${tab.gid}`
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(`${tab.file}: the sheet answered ${response.status}`)
+    const { csv, rows } = tidyTab(await response.text(), tab.type)
+    if (rows < tab.rows)
+      throw new Error(`${tab.file}: ${rows} rows where there were ${tab.rows}; rows were lost`)
+    writeFileSync(out, csv)
+    console.log(`${path.relative(ROOT, out)}: ${rows} items`)
+  }
+  console.log('Now run: npm run loot')
 }
 
 const [command, ...args] = process.argv.slice(2)
 if (command === 'import') {
   const rest = args.filter((a) => a !== '--force')
   importPage(rest[0], rest[1], args.includes('--force'))
+} else if (command === 'equipment') {
+  await importEquipment(args.includes('--force'))
 } else if (command) {
-  console.error(`Unknown command "${command}". Run with no arguments to build, or with "import".`)
+  console.error(
+    `Unknown command "${command}". Run with no arguments to build, or with "import" or "equipment".`,
+  )
   process.exit(1)
 } else build()

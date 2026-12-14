@@ -143,17 +143,22 @@ describe('the loot page', () => {
     for (const name of ['Palace of the Dead', 'San Bronsa', 'Shrines', 'Pirate’s Graveyard'])
       expect(screen.getByRole('region', { name })).toBeInTheDocument()
     expect(screen.getByText('254 battles')).toBeInTheDocument()
-    // A battle is a block of table rows: each drop, who carries it, their tile, then the rate,
-    // with nothing to open or press, and no ore or pumpkins.
+    // A battle is a block of table rows: each drop with its type, who carries it, their tile,
+    // then the rate, with nothing to open or press but the item's name, and no ore or pumpkins.
     const b64 = screen.getByRole('heading', { name: 'B64' }).closest('tbody')!
     expect(b64).toHaveTextContent(/grab Boreas here/)
     expect(b64).toHaveTextContent(
-      'Relic: BoreasIncubus18,735%Gryphon18,12Cockatrice14,14Cyclops13,0',
+      'Relic: Boreas1H AxeIncubus18,735%Gryphon18,12Cockatrice14,14Cyclops13,0',
     )
     expect(b64).not.toHaveTextContent('Krystallos Ore')
     expect(b64.querySelectorAll('button')).toHaveLength(0)
     const [item, rate] = [...b64.querySelectorAll('[rowspan="4"]')]
-    expect([item.textContent, rate.textContent]).toEqual(['Relic: Boreas', '35%'])
+    expect([item.textContent, rate.textContent]).toEqual(['Relic: Boreas1H Axe', '35%'])
+    // The name is a real link to the item's drawer, so it opens in a new tab too.
+    expect(within(item as HTMLElement).getByRole('link', { name: 'Boreas' })).toHaveAttribute(
+      'href',
+      '/loot?item=boreas',
+    )
     // The item heads the rows it spans, and no more.
     expect(item).toHaveAttribute('scope', 'row')
     // Battles sit under their area's heading, or straight under the dungeon's where it has one.
@@ -183,7 +188,7 @@ describe('the loot page', () => {
     expect(screen.queryByRole('region', { name: 'San Bronsa' })).not.toBeInTheDocument()
     const palace = screen.getByRole('region', { name: 'Palace of the Dead' })
     // The item once, beside the four enemies that carry it.
-    expect(palace).toHaveTextContent('Relic: BoreasIncubus18,735%Gryphon18,12')
+    expect(palace).toHaveTextContent('Relic: Boreas1H AxeIncubus18,735%Gryphon18,12')
     expect(palace.querySelectorAll('mark')).toHaveLength(1)
     expect(palace).not.toHaveTextContent('Glass Pumpkin')
   })
@@ -225,6 +230,62 @@ describe('the loot page', () => {
     expect(button).not.toHaveAttribute('inert')
     fireEvent.click(button)
     expect(main.scrollTop).toBe(0)
+  })
+
+  it('opens an item’s drawer from its name, and Escape closes it', async () => {
+    renderAt('/loot?q=boreas')
+    fireEvent.click(await screen.findByRole('link', { name: 'Boreas' }))
+    const drawer = await screen.findByRole('dialog', { name: 'Boreas' })
+    // The title takes the focus, so a screen reader starts with the item's name.
+    expect(screen.getByRole('heading', { name: 'Boreas' })).toHaveFocus()
+    expect(drawer).toHaveTextContent('Relic · 1H Axe')
+    // Where to farm it comes first, before any scrolling.
+    expect(drawer).toHaveTextContent('Best: 35% · PoTD B64 · Incubus')
+    expect(drawer).toHaveTextContent('ATK')
+    expect(within(drawer).getByRole('heading', { name: /where it drops/i })).toBeInTheDocument()
+    fireEvent.keyDown(drawer, { key: 'Escape' })
+    expect(await screen.findByText('4 drops in 1 battle')).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    // The search survives the trip.
+    expect(await search()).toHaveValue('boreas')
+  })
+
+  it('taps through to another piece of a set, back, and closes all the way', async () => {
+    renderAt('/loot?q=ogre+blade')
+    fireEvent.click((await screen.findAllByRole('link', { name: 'Ogre Blade' }))[0])
+    const drawer = await screen.findByRole('dialog', { name: 'Ogre Blade' })
+    expect(drawer).toHaveTextContent('Unique · 2H Sword · Ogre set')
+    // The open piece isn't a link; the others that drop are.
+    expect(within(drawer).queryByRole('link', { name: 'Ogre Blade' })).not.toBeInTheDocument()
+    fireEvent.click(within(drawer).getByRole('link', { name: 'Ogre Shield' }))
+    expect(await screen.findByRole('dialog', { name: 'Ogre Shield' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Ogre Shield' })).toHaveFocus()
+    // A way back that doesn't rely on a back button, which an installed iPhone app lacks.
+    fireEvent.click(screen.getByRole('button', { name: 'Ogre Blade' }))
+    expect(await screen.findByRole('dialog', { name: 'Ogre Blade' })).toBeInTheDocument()
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('link', { name: 'Ogre Helm' }))
+    await screen.findByRole('dialog', { name: 'Ogre Helm' })
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(await screen.findByText(/drops? in \d+ battles?/)).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('opens a linked item, and closes onto the tables', async () => {
+    renderAt('/loot?item=orichalcum')
+    const drawer = await screen.findByRole('dialog', { name: 'Orichalcum' })
+    expect(within(drawer).getByRole('heading', { name: 'Used to make' })).toBeInTheDocument()
+    expect(drawer).toHaveTextContent('Daedalus Blade')
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(await screen.findByText('254 battles')).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('says when an item link is out of date', async () => {
+    renderAt('/loot?item=no-such-thing')
+    expect(await screen.findByText('That item link is out of date.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Show all loot' }))
+    expect(await screen.findByText('254 battles')).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('says when nothing matches, and clears', async () => {

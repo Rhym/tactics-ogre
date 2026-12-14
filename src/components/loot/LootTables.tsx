@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority'
 import { SkullIcon, StarIcon } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { memo, type ReactNode } from 'react'
 import { RichText } from '@/components/RichText'
 import { SectionBar } from '@/components/SectionBar'
 import {
@@ -19,7 +19,7 @@ import {
   type DungeonGroup,
   type ItemGroup,
 } from '@/lib/loot'
-import { tintVariants } from './tint'
+import { bandTintVariants, itemLinkClass, tintVariants } from './tint'
 
 const pillVariants = cva(
   'inline-flex items-center gap-1 rounded-sm px-1.5 py-[0.1875rem] text-[0.6875rem] leading-none font-bold tracking-wide uppercase',
@@ -45,26 +45,15 @@ const variantTone: Record<LootVariant['kind'], 'slate' | 'blood' | 'quiet'> = {
 /**
  * The band that heads a battle (or, by item, an item) inside a table. On a phone it stays at the
  * top of the screen while its rows scroll under it, so a long table always says where you are.
- * Its colour is solid for that reason: rows must not show through. Its lines above and below
- * go on the band's inner box, since a table's own borders don't travel with a sticky cell; that
- * way it keeps its bottom edge while the rows slide under it.
+ * Its colour (`bandTintVariants`) is solid for that reason: rows must not show through. Its lines
+ * above and below go on the band's inner box, since a table's own borders don't travel with a
+ * sticky cell; that way it keeps its bottom edge while the rows slide under it. Sticky or
+ * relative, it is positioned, so an item link's tap area can fill it.
  */
-const bandStone = 'bg-[color-mix(in_oklch,var(--stone-card),var(--stone-line)_42%)]'
-const bandVariants = cva('z-10 p-0 text-left font-normal max-md:sticky max-md:top-0', {
-  variants: {
-    // A battle's band is plain stone; an item's takes the colour of what the item is.
-    tone: {
-      stone: bandStone,
-      relic: 'bg-loot-relic',
-      unique: 'bg-loot-unique',
-      cursed: 'bg-loot-cursed',
-      recipe: 'bg-loot-recipe',
-      spell: 'bg-loot-spell',
-      classmark: 'bg-loot-classmark',
-      misc: bandStone,
-    },
-  },
-})
+const bandClass = 'z-10 p-0 text-left font-normal max-md:sticky max-md:top-0 md:relative'
+
+/** An item drawer's address, for a link's href. */
+export type ItemHref = (id: string) => string
 
 /** The line between columns: on the left of every cell but the first. */
 const dividerClass = 'border-l border-stone-line/60'
@@ -74,7 +63,12 @@ const dividerClass = 'border-l border-stone-line/60'
  * the further enemies carrying a drop follow without one.
  */
 const rowVariants = cva('', {
-  variants: { first: { true: 'border-t border-stone-line/60', false: '' } },
+  variants: {
+    first: { true: 'border-t border-stone-line/60', false: '' },
+    // A drop with one carrier gets a row of at least 24px, so its name is room enough to tap
+    // (WCAG target size); with more carriers, their rows add up to that anyway.
+    single: { true: 'h-6', false: '' },
+  },
 })
 
 /** Marks the part of a name the search matched. */
@@ -127,27 +121,66 @@ function BattlePills({ battle, coda }: { battle: LootBattle; coda: boolean }) {
 }
 
 /**
+ * A panel of drops on the page, or in the item drawer (`compact`).
+ *
+ * On the page, the browser skips laying out and painting cards that are off screen, which
+ * roughly halves the time to open the page or clear a search on a phone. They are all still in
+ * the page, so find in page still reaches every row. 1500px is a stand-in height until a card
+ * is first drawn. The drawer holds one small table, which would only get a wrong scroll height
+ * from that, so it opts out.
+ */
+const dropTableVariants = cva('stone-card overflow-clip', {
+  variants: {
+    compact: {
+      false: '[contain-intrinsic-size:auto_1500px] [content-visibility:auto]',
+      true: '',
+    },
+  },
+  defaultVariants: { compact: false },
+})
+
+/**
+ * Column widths. With room to spare, the enemy keeps to a fixed width so its tile stays beside
+ * it; in the drawer, which is never wider than 512px, the phone widths hold at every size.
+ */
+const enemyColVariants = cva('', {
+  variants: { compact: { false: 'sm:w-60', true: '' } },
+  defaultVariants: { compact: false },
+})
+const tileColVariants = cva('w-11', {
+  variants: { compact: { false: 'sm:w-16', true: '' } },
+  defaultVariants: { compact: false },
+})
+const rateColVariants = cva('w-[3.125rem]', {
+  variants: { compact: { false: 'sm:w-20', true: '' } },
+  defaultVariants: { compact: false },
+})
+
+/**
  * One panel of drops: four columns sized for a phone first. What drops comes first and who
  * carries it next, sharing the room; the tile and the rate are narrow, fixed, and last.
  * `what` names the first column.
- *
- * The browser skips laying out and painting cards that are off screen, which roughly halves the
- * time to open the page or clear a search on a phone. They are all still in the page, so find
- * in page still reaches every row. 1500px is a stand-in height until a card is first drawn.
  */
-function DropTable({ what, children }: { what: string; children: ReactNode }) {
+export function DropTable({
+  what,
+  compact = false,
+  children,
+}: {
+  what: string
+  compact?: boolean
+  children: ReactNode
+}) {
   return (
-    <div className="stone-card overflow-clip [contain-intrinsic-size:auto_1500px] [content-visibility:auto]">
+    <div className={dropTableVariants({ compact })}>
       <table className="w-full table-fixed text-[0.8125rem] leading-5 sm:text-sm sm:leading-6">
         <colgroup>
           <col />
-          {/* With room to spare, the enemy keeps to a fixed width so its tile stays beside it. */}
-          <col className="sm:w-60" />
-          <col className="w-11 sm:w-16" />
-          <col className="w-[3.125rem] sm:w-20" />
+          <col className={enemyColVariants({ compact })} />
+          <col className={tileColVariants({ compact })} />
+          <col className={rateColVariants({ compact })} />
         </colgroup>
         <thead>
-          <tr className="text-left text-xs leading-5 text-ink-muted sm:leading-6 *:font-semibold">
+          <tr className="text-left text-xs leading-5 text-ink-muted *:font-semibold sm:leading-6">
             <th scope="col" className="pr-1 pl-2 sm:pl-4">
               {what}
             </th>
@@ -172,7 +205,7 @@ function DropTable({ what, children }: { what: string; children: ReactNode }) {
  * The rows for some drops. A drop's name and rate are said once, either side of every enemy
  * that carries it, each on a row of its own with the tile it starts on.
  */
-function DropRows({
+export function DropRows({
   lines,
   mark,
   lead,
@@ -187,12 +220,15 @@ function DropRows({
 }) {
   return lines.map((line, i) =>
     line.rows.map((row, j) => (
-      <tr key={`${i}.${j}`} className={rowVariants({ first: j === 0 && i > 0 })}>
+      <tr
+        key={`${i}.${j}`}
+        className={rowVariants({ first: j === 0 && i > 0, single: line.rows.length === 1 })}
+      >
         {j === 0 && (
           <th
             rowSpan={line.rows.length}
             scope="row"
-            className={`pr-1 pl-2 text-left align-top font-normal wrap-break-word text-ink sm:pl-4 ${tintVariants({ category: tint?.(line) })}`}
+            className={`relative pr-1 pl-2 text-left align-top font-normal wrap-break-word text-ink sm:pl-4 ${tintVariants({ category: tint?.(line) })}`}
           >
             {lead(line)}
           </th>
@@ -217,23 +253,59 @@ function DropRows({
   )
 }
 
+/**
+ * An item's name as a link to its drawer. The click itself is handled once, on the tables'
+ * wrapper (see LootPage), so the href is only for opening in a new tab and for the address.
+ */
+function ItemLink({ id, href, children }: { id: string; href: ItemHref; children: ReactNode }) {
+  return (
+    <a href={href(id)} data-item={id} className={itemLinkClass}>
+      {children}
+    </a>
+  )
+}
+
+/** The kind of equipment, under its name: "2H Sword". */
+const ItemType = ({ type }: { type?: string }) =>
+  type && <span className="block text-xs leading-4 text-ink-muted">{type}</span>
+
+/** Where a drop is, as the By item view and the item drawer write it. */
+export function PlaceLead({ line, bare }: { line: DropLine; bare: boolean }) {
+  return (
+    <>
+      {!bare && <span className="text-ink-muted">{line.dungeon.short} · </span>}
+      {line.battle.label}
+      {line.battle.variant && (
+        <span className="text-ink-muted"> ({line.battle.variant.label})</span>
+      )}
+      <Qty qty={line.qty} />
+    </>
+  )
+}
+
 /** One battle: its band, its note, then every drop with who carries it and where they stand. */
 function Battle({
   group: { battle, lines },
   level: Heading,
   coda,
   mark,
+  itemHref,
 }: {
   group: BattleGroup
   /** h3 straight under the dungeon, h4 under an area's heading. */
   level: 'h3' | 'h4'
   coda: boolean
   mark: RegExp | null
+  itemHref: ItemHref
 }) {
   return (
     <tbody>
       <tr>
-        <th colSpan={4} scope="rowgroup" className={bandVariants({ tone: 'stone' })}>
+        <th
+          colSpan={4}
+          scope="rowgroup"
+          className={`${bandClass} ${bandTintVariants({ tone: 'stone' })}`}
+        >
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-y border-stone-line px-2 py-0.5 sm:px-4">
             <Heading className="font-bold text-ink">{battle.label}</Heading>
             <BattlePills battle={battle} coda={coda} />
@@ -259,8 +331,11 @@ function Battle({
             {/* The colour says what kind of thing it is; so do these words, for a screen reader. */}
             <span className="sr-only">{categoryNames[line.item.category]}: </span>
             {line.best && <BestMark />}
-            <Marked text={line.item.name} mark={mark} />
+            <ItemLink id={line.item.id} href={itemHref}>
+              <Marked text={line.item.name} mark={mark} />
+            </ItemLink>
             <Qty qty={line.qty} />
+            <ItemType type={line.item.type} />
           </>
         )}
       />
@@ -270,17 +345,22 @@ function Battle({
 
 /**
  * The tables as the dungeons are laid out: one table an area, with a band for each battle and
- * everything under it in plain sight. Nothing opens, closes or is pressed: it is for reading.
+ * everything under it in plain sight. Nothing opens or closes; an item's name opens its drawer.
+ *
+ * Memoised, as is ItemView: the page re-renders whenever the address changes, which includes
+ * opening and closing the drawer, and two thousand rows needn't come along.
  */
-export function FloorView({
+export const FloorView = memo(function FloorView({
   groups,
   notes,
   mark,
+  itemHref,
 }: {
   groups: DungeonGroup[]
   /** Whether to give each dungeon's notes: left out while a search is on. */
   notes: boolean
   mark: RegExp | null
+  itemHref: ItemHref
 }) {
   return groups.map(({ dungeon, areas }) => {
     const coda = codaSpan(dungeon)
@@ -316,6 +396,7 @@ export function FloorView({
                   level={titled ? 'h4' : 'h3'}
                   coda={coda === 'some' && group.battle.chapter === 'coda'}
                   mark={mark}
+                  itemHref={itemHref}
                 />
               ))}
             </DropTable>
@@ -324,21 +405,23 @@ export function FloorView({
       </section>
     )
   })
-}
+})
 
 /**
  * The same drops turned round: one table a category, a band for each item, and under it every
- * place the item drops, best rate first.
+ * place the item drops, best rate first. The whole band opens the item's drawer.
  */
-export function ItemView({
+export const ItemView = memo(function ItemView({
   groups,
   bare,
   mark,
+  itemHref,
 }: {
   groups: ItemGroup[]
   /** One dungeon is on show, so places needn't say which. */
   bare: boolean
   mark: RegExp | null
+  itemHref: ItemHref
 }) {
   return groups.map(({ category, items }) => (
     <section key={category} aria-label={categoryLabels[category]} className="space-y-2">
@@ -347,10 +430,19 @@ export function ItemView({
         {items.map(({ item, lines }) => (
           <tbody key={item.id}>
             <tr>
-              <th colSpan={4} scope="rowgroup" className={bandVariants({ tone: category })}>
+              <th
+                colSpan={4}
+                scope="rowgroup"
+                className={`${bandClass} ${bandTintVariants({ tone: category })}`}
+              >
                 <div className="flex items-baseline justify-between gap-x-3 border-y border-stone-line px-2 py-0.5 sm:px-4">
                   <h3 className="font-semibold text-ink">
-                    <Marked text={item.name} mark={mark} />
+                    <ItemLink id={item.id} href={itemHref}>
+                      <Marked text={item.name} mark={mark} />
+                    </ItemLink>
+                    {item.type && (
+                      <span className="text-xs font-normal text-ink-muted"> · {item.type}</span>
+                    )}
                   </h3>
                   <span className="shrink-0 text-xs text-ink-muted tabular-nums">
                     {lines.length} {lines.length === 1 ? 'place' : 'places'}
@@ -361,20 +453,11 @@ export function ItemView({
             <DropRows
               lines={lines}
               mark={mark}
-              lead={(line) => (
-                <>
-                  {!bare && <span className="text-ink-muted">{line.dungeon.short} · </span>}
-                  {line.battle.label}
-                  {line.battle.variant && (
-                    <span className="text-ink-muted"> ({line.battle.variant.label})</span>
-                  )}
-                  <Qty qty={line.qty} />
-                </>
-              )}
+              lead={(line) => <PlaceLead line={line} bare={bare} />}
             />
           </tbody>
         ))}
       </DropTable>
     </section>
   ))
-}
+})

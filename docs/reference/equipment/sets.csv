@@ -1,0 +1,6 @@
+set,pieces,bonus,effect,requirement
+Dragonslayer,Dragon Claws; Dragon Blades; Dragon Fang; Balmung; Dragon Axe; Terre Axe; Bentisca; Dragon Hammer; Sanguine Hammer; Dragon Scale; Ancient Dragon Scale; Wyrmscale Helm; Wyrmscale Armor; Wyrmscale Sleeves; Sparkguard Boots,"Dragonslayer: an action skill, 35 MP",×4 final damage of basic attacks and finishers against dragons and hydras,Any 3 pieces
+Evil Deeds,Dagda's Hammer; Skull Mask; Thanatos Armor,"Evil Deeds: an action skill, 70 MP","Always inflicts Hobble, Frighten and Slow on adjacent enemies",All 3 pieces
+Ji'ygla,Ji'ygla's Bow; Ji'ygla's Darkcoat; Ji'ygla's Bracers,Damage multiplier (passive),×1.5 final damage of basic ranged attacks and elemental shots,All 3 pieces
+Ogre,Ogre Blade; Ogre Shield; Ogre Helm; Ogre Armor,Stat calculation modifier (passive),×1.2 to offense value and total ATK; ×1.2 to toughness value and total DEF,"Helm and armour, plus the blade or the shield"
+Reeking,Odiferous Waster; Glistening Helm; Reeking Armor; Musty Gauntlets,Enemy AI modifier (passive),Moves its wearer to the bottom of the enemy AI's targeting list,Any 3 pieces

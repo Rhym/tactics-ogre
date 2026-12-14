@@ -52,7 +52,7 @@ export type DungeonMeta = Omit<LootDungeon, 'battles'>
 const KINDS: LootVariant['kind'][] = ['story', 'special', 'fork', 'alt']
 
 /** Quotes a cell where the format needs it. */
-const cell = (value: string | number | undefined) => {
+export const cell = (value: string | number | undefined) => {
   const s = String(value ?? '')
   return /[",\r\n]/.test(s) || s !== s.trim() ? `"${s.replaceAll('"', '""')}"` : s
 }

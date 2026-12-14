@@ -1,0 +1,299 @@
+Weapon Type,Rarity,Name,Physical Bonus/Cap,Elemental Bonus/Cap,Racial Bonus/Cap,Range,WT,RT,ATK,HP,MP,LUK,STR,VIT,DEX,AGI,AVD,INT,MND,RES,Skill Bonus,On-Hit Effect,Infliction Rate,On-Use Effect,Battle Ability,Spell Range,Hidden Effect,Class Access,Obtain From,Craft From,Ingredient 1,Ingredient 2,Ingredient 3,Ingredient 4
+Fist,Crafted,Leather Cestus +1,7 Crushing,,,1,6,27,56,5,,,1,,,,3,,,,,,,,Counterattack I,,,9 Classes,,Melee Weapons I,Leather Cestus x1,Leather x3,-,-
+Fist,Crafted,Bronze Knuckles +1,7 Crushing,,,1,7,29,64,6,,,2,,,2,,,,,,,,,Counterattack I,,,9 Classes,,Melee Weapons I,Bronze Knuckles x1,Bronze Ingot x2,Leather x1,-
+Fist,Crafted,Iron Claws +1,8 Piercing,,,1,7,30,72,4,,,1,2,,,-1,,,,,,,,Counterattack I,,,9 Classes,,Melee Weapons I,Iron Claws x1,Iron Ingot x2,Leather x1,-
+Fist,Crafted,Cat Bagh Nakh +1,8 Slashing,,5 Beast,1,8,32,80,5,,,1,1,,1,,,-1,,,Poisoned,40%,,Counterattack I,,,9 Classes,,Melee Weapons I,Cat Bagh Nakh x1,Beast Fang x1,Beast Claw x1,Poison Cloud x1
+Fist,Crafted,Baldur Claws +1,9 Piercing,,5 Faerie,1,8,34,88,4,5,-1,,2,1,,,4,,,,,,,Counterattack II,,Anti-Undead,9 Classes,,Melee Weapons II,Baldur Claws x1,Silver Ingot x1,Baldur Ingot x2,-
+Fist,Crafted,Katara +1,9 Piercing,,,1,8,35,96,5,,,1,2,1,,,,,,,,,,Counterattack II,,,9 Classes,,Melee Weapons II,Katara x1,Iron Ingot x1,Steel Ingot x2,-
+Fist,Crafted,Tiger Bagh Nakh +1,10 Slashing,,,1,8,37,104,8,,-1,2,,,1,2,,,,,Poisoned,40%,,Counterattack II,,,9 Classes,,Melee Weapons II,Tiger Bagh Nakh x1,Beast Fang x1,Beast Claw x1,Poison Cloud x1
+Fist,Crafted,Damascus Claws +1,10 Piercing,,5 Golem,1,9,38,109,6,,,2,3,,,,,1,3,,Stunned,20%,,Counterattack II,,,9 Classes,,The Fist,Damascus Claws x1,Steel Ingot x1,Wootz Steel x2,-
+Fist,Crafted,Dragon Claws,9 Crushing,,10 Dragon,1,9,37,104,8,,,2,,1,,2,,,1,,,,,Counterattack III,,Dragonslayer Set,9 Classes,Dungeon Enemies,The Fist,Wyrm Fang x1,Wyrm Claw x1,Wyrm Scale x1,-
+Fist,Crafted,Dragon Blades,11 Crushing,15 Fire,15 Dragon,1,9,38,112,8,,,2,,1,,2,,,1,,Fire Averse,20%,Sparksphere II x1,Counterattack III,,Dragonslayer Set,9 Classes,,Fist Enchiridion,Dragon Claws x1,Wyrmscale Sleeves x1,Wyrm Horn x1,Inferno Orb x1
+Fist,Crafted,Jamadhar,9 Crushing,,,1,9,37,107,7,,,3,1,2,,,,-1,,,,,,Counterattack III,,,9 Classes,Dungeon Enemies,The Fist,Steel Ingot x1,Wootz Steel x1,Golden Ingot x1,Water Krystallos x1
+Fist,Crafted,Vishnu's Katara,11 Slashing,15 Water,,1,10,39,115,7,,,3,1,2,,,,-1,,,Water Averse,20%,,Counterattack III,,,9 Classes,,Fist Enchiridion,Jamadhar x1,Wootz Steel x1,Golden Ingot x1,Cataract Orb x1
+Fist,Crafted,Hellhound Claws,10 Crushing,,,1,10,38,110,6,,,3,1,2,1,1,,,-2,,,,,Counterattack III,,,9 Classes,,The Fist,Tooth & Claw x2,Wootz Steel x1,Dark Krystallos x1,-
+Fist,Crafted,Kerberos Claws,12 Crushing,15 Dark,,1,10,40,118,6,,,3,1,2,1,1,,,-2,,Dark Averse,20%,Word of Pain II x1,Counterattack III,,,9 Classes,,The Fist,Hellhound Claws x1,Tooth & Claw x1,Wootz Steel x1,Gloom Orb x1
+Fist,Crafted,Daedalus Knuckles,11 Crushing,15 Earth,,1,10,39,116,7,,15,4,2,,,,2,,,,Earth Averse,20%,,Counterattack III,,,9 Classes,,Secrets of the Master,Daedalus Pinion x1,Daedalus Rack x1,Skyiron x1,Dust Orb x1
+Fist,Rare,Vainateya's Talons,12 Slashing,15 Air,,1,11,42,126,9,,,4,2,3,,3,2,,5,,Air Averse,20%,Sylphide II x1,Counterattack IV,,,9 Classes,Ndamsa Fortress,,,,,
+Fist,Relic,Huitzilopochtli's Rays,28 Crushing,30 Light,,1,11,42,131,13,,5,5,3,3,,,,4,,,Light Averse,20%,Judgement III x 3,Counterattack IV,,Anti-Undead,9 Classes,Palace of the Dead,,,,,
+Fist,Relic,Vaisravana,29 Crushing,30 Ice,,1,11,44,140,115,,,14,12,12,8,8,5,13,6,Fists +30,Stunned,20%,,Counterattack IV,,,9 Classes,Palace of the Dead,,,,,
+Fist,Relic,Trueno's Scales,30 Piercing,30 Lightning,35 Dragon,1,11,45,145,120,,,15,12,12,9,10,5,14,7,Fists +30,Lightning Averse,20%,Tempest Blade x3,Counterattack IV,,,9 Classes,CODA 4,,,,,
+Fist,Cursed,Cursed Fist,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack IV,,,9 Classes,Palace of the Dead,,,,,
+Dagger,Crafted,Sticker +1,6 Piercing,,,1,2,10,40,,,,,,1,,3,,,,,,,,Parry I,,,20 Classes,,Melee Weapons I,Sticker x1,Bronze Ingot x2,Toneriwood x1,-
+Dagger,Crafted,Battle Knife +1,7 Piercing,,,1,2,11,47,,,,1,,2,1,1,,,,,,,,Parry I,,,12 Classes,,Melee Weapons I,Battle Knife x1,Bronze Ingot x2,Toneriwood x1,-
+Dagger,Crafted,Dirk +1,6 Piercing,,5 Beast,1,2,13,54,2,,,,,1,2,4,,,,,Silenced,20%,,Parry I,,,12 Classes,,Melee Weapons I,Dirk x1,Bronze Ingot x1,Iron Ingot x1,Bridle x1
+Dagger,Crafted,Butcher Knife +1,6 Slashing,,,1,3,14,61,,,,,2,,,,,1,2,,,,,Parry I,,,11 Classes,,Melee Weapons I,Butcher Knife x1,Iron Ingot x2,Birnewood x1,-
+Dagger,Crafted,Baldur Dagger +1,7 Slashing,,5 Divine,1,3,16,68,,5,-1,,2,1,,,4,,,,,,,Parry I,,Anti-Undead,20 Classes,,Melee Weapons II,Baldur Dagger x1,Silver Ingot x1,Baldur Ingot x1,Leather x1
+Dagger,Crafted,Kris +1,7 Piercing,,,1,3,17,75,5,,,,,2,,1,,,,,,,,Parry I,,,11 Classes,,Melee Weapons II,Kris x1,Silver Ingot x1,Iron Ingot x1,Ananawood x1
+Dagger,Crafted,Kidney Spike +1,7 Piercing,,,1,4,18,82,1,,-1,,1,1,,2,,,,,,,,Parry I,,,11 Classes,,Melee Weapons II,Kidney Spike x1,Iron Ingot x1,Steel Ingot x1,Ananawood x1
+Dagger,Crafted,Damascus Dagger +1,8 Slashing,,5 Golem,1,4,20,89,,,,1,,2,,,,,3,,Stunned,20%,,Parry I,,,20 Classes,,The Blade,Damascus Dagger x1,Steel Ingot x1,Wootz Steel x1,Baobawood x1
+Dagger,Crafted,Valiant's Dagger,7 Piercing,,,1,4,19,86,,,,,3,3,,2,,,2,,,,,Parry I,,,11 Classes,,The Blade,Wootz Steel x2,Baobawood x1,Light Krystallos x1,-
+Dagger,Crafted,Brilliant Dagger,9 Piercing,7 Light,10 Umbra,1,4,21,96,,,,,3,3,,2,,,2,,Light Averse,20%,,Parry I,,Anti-Undead,11 Classes,,Dagger Enchiridion,Valiant's Dagger x1,Wootz Steel x1,Golden Ingot x1,Radiant Orb x1
+Dagger,Crafted,Marauder Knife,8 Slashing,7 Water,,1,4,21,93,,,,2,,2,1,,,2,1,,Water Averse,20%,,Parry I,,,11 Classes,,The Blade,Steel Ingot x1,Wootz Steel x1,Platinum Ingot x1,Water Krystallos x1
+Dagger,Crafted,Predator Knife,10 Slashing,15 Ice,,1,4,23,103,,,,2,,2,1,,,2,1,,Ice Averse,20%,,Parry I,,,11 Classes,,Dagger Enchiridion,Marauder Knife x1,Jamadhar x1,Platinum Ingot x1,Black Ice Orb x1
+Dagger,Crafted,Dragon Fang,9 Piercing,15 Earth,20 Dragon,1,4,23,107,10,,,,,6,,3,,5,,,Poisoned,45%,Poison Cloud x1,Parry I,,Dragonslayer Set,11 Classes,,Dagger Enchiridion,Wyrm Fang x1,Wyrm Horn x1,Wyrm Thighbone x1,Dust Orb x1
+Dagger,Rare,Xolotl's Canine,7 Piercing,15 Lightning,,1,4,22,100,,,,,3,5,,,,5,,,Lightning Averse,20%,,Parry I,,,11 Classes,Qadriga Fortress,,,,,
+Dagger,Relic,Pinion Blade,25 Piercing,30 Air,,1,5,25,114,,,,2,,5,2,,,,5,,Air Averse,20%,Torndado II x 3,Parry II,,,11 Classes,Palace of the Dead,,,,,
+Dagger,Relic,Assassin Blade,27 Slashing,30 Dark,,1,5,26,121,6,,15,,5,5,,2,,3,,,Dark Averse,20%,Meteor Strike II x3,Parry II,,,11 Classes,Palace of the Dead,,,,,
+Dagger,Relic,Yama,28 Piercing,30 Fire,,1,5,29,133,90,,5,6,5,18,7,11,5,6,11,Daggers +30,Fire Averse,20%,Firestorm II x3,Parry II,,,11 Classes,Pirate's Graveyard,,,,,
+Dagger,Cursed,Cursed Dagger,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,Parry II,,,17 Classes,Palace of the Dead,,,,,
+1H Sword,Crafted,Short Sword +1,5 Slashing,,,1,4,19,46,,,,2,,,,,,,,,,,,Parry I,,,13 Classes,,Melee Weapons I,Short Sword x1,Bronze Ingot x1,Toneriwood x1,Leather x1
+1H Sword,Crafted,Gladius +1,6 Piercing,,,1,5,21,57,,,,1,,2,,,,,,,,,,Parry I,,,13 Classes,,Melee Weapons I,Gladius x1,Bronze Ingot x1,Toneriwood x1,Leather x1
+1H Sword,Crafted,Rapier +1,6 Piercing,,5 Golem,1,5,22,62,,,,,2,1,,,,,,,Falsestrike,25%,,Parry I,,,13 Classes,,Melee Weapons I,Rapier x1,Iron Ingot x1,Toneriwood x1,Haunt's Tome x1
+1H Sword,Crafted,Shamshir +1,6 Slashing,,5 Human,1,6,23,65,2,,,1,,,1,,,,,,,,,Parry I,,,13 Classes,,Melee Weapons I,Shamshir x1,Iron Ingot x1,Birnewood x1,Leather x1
+1H Sword,Crafted,Baldur Sword +1,7 Slashing,,5 Phantom,1,6,24,72,,5,-1,,2,1,,,4,,,,,,,Parry II,,Anti-Undead,13 Classes,,Melee Weapons II,Baldur Sword x1,Silver Ingot x1,Baldur Ingot x1,Birnewood x1
+1H Sword,Crafted,Cutlass +1,7 Slashing,,,1,6,26,79,4,,,2,,,1,,,2,,,Falsestrike,35%,,Parry II,,,13 Classes,,Melee Weapons II,Cutlass x1,Iron Ingot x1,Steel Ingot x1,Haunt's Tome x1
+1H Sword,Crafted,Khora +1,8 Slashing,,,1,6,27,86,,,,1,,2,1,,,,1,,,,,Parry II,,,13 Classes,,Melee Weapons II,Khora x1,Iron Ingot x1,Steel Ingot x1,Ananawood x1
+1H Sword,Crafted,Damascus Sword +1,8 Slashing,,5 Golem,1,7,28,92,2,,,,3,,,1,,,3,,Stunned,20%,,Parry II,,,13 Classes,,The Blade,Damascus Sword x1,Steel Ingot x1,Wootz Steel x1,Baobawood x1
+1H Sword,Crafted,Walloon Sword,6 Piercing,,,1,6,27,87,,,-1,2,,1,2,,,,,,,,,Parry II,,,13 Classes,Dungeon Enemies,The Blade,Shamshir +1 x1,Steel Ingot x1,Golden Ingot x1,Lightning Krystallos x1
+1H Sword,Crafted,Lightning Sword,8 Piercing,7 Lightning,5 Umbra,1,7,29,95,,,-1,2,,1,2,,,,,,Lightning Averse,20%,,Parry III,,,13 Classes,,Sword Enchiridion,Walloon Sword x1,Baldur Ingot x1,Lightning Krystallos x1,Storm Orb x1
+1H Sword,Crafted,Ice Blade,7 Slashing,7 Ice,,1,7,28,90,,2,,2,4,,,,,2,,,Ice Averse,20%,,Parry III,,,13 Classes,Dungeon Enemies,The Blade,Steel Ingot x1,Wootz Steel x1,Baobawood x1,Ice Krystallos x1
+1H Sword,Crafted,Isberg,9 Slashing,15 Ice,,1,7,30,98,,2,,2,4,,,,,2,,,Ice Averse,20%,,Parry III,,,13 Classes,,Sword Enchiridion,Ice Blade x1,Steel Ingot x1,Wootz Steel x1,Black Ice Orb x1
+1H Sword,Crafted,Kukri,7 Slashing,,,1,7,29,93,,,,3,2,1,,,,,,,,,,Parry III,,,13 Classes,Dungeon Enemies,The Blade,Steel Ingot x1,Wootz Steel x1,Baobawood x1,Fire Krystallos x1
+1H Sword,Crafted,Fandango,9 Slashing,15 Fire,5 Phantom,1,8,30,101,,,,3,2,1,,,,,,,Fire Averse,20%,,Parry III,,,13 Classes,,Sword Enchiridion,Kukri x1,Wootz Steel x2,Inferno Orb x1,-
+1H Sword,Crafted,Daedalus Blade,9 Slashing,15 Lightning,,1,9,33,116,,,,5,,2,,1,,,,,Lightning Averse,20%,Lightning Bow III x1,Parry III,,,13 Classes,,Secrets of the Master,Daedalus Pinion x1,Daedalus Rack x1,Orichalcum x1,Storm Orb x1
+1H Sword,Relic,Oracion,22 Slashing,30 Light,30 Phantom,1,9,34,120,,,,4,5,1,,,2,,8,,Light Averse,20%,Exorcism II x 3,Parry III,,Anti-Undead,13 Classes,Palace of the Dead,,,,,
+1H Sword,Relic,Fafnir's Heart,23 Slashing,30 Dark,35 Dragon,1,10,35,124,5,,,4,2,3,,3,,,,,Dark Averse,20%,Word of Pain III x 3,Parry III,,,13 Classes,Palace of the Dead,,,,,
+1H Sword,Relic,Leksar's Beloved,27 Slashing,30 Fire,35 Divine,1,10,36,128,,,,5,5,3,,,,6,1,,Fire Averse,20%,Sparksphere III x 3,Parry III,,,13 Classes,Ruins of San Bronsa,,,,,
+1H Sword,Relic,Kumbhira,28 Slashing,30 Earth,,1,10,37,137,90,,-10,14,6,13,6,13,6,14,6,1H Swords +30,Earth Averse,20%,,Parry III,,,13 Classes,Phorampa Wildwood,,,,,
+1H Sword,Relic,Nifrit Sword,30 Slashing,30 Water,,1,8,38,142,102,,,15,8,7,7,7,8,6,8,1H Swords +30,Poisoned,50%,Venomous Strike x3,Counterattack III,,,13 Classes,CODA 4,,,,,
+1H Sword,Relic,Ambicion,30 Slashing,30 Light,35 Human,1,8,39,145,110,10,,18,11,13,8,13,7,8,13,1H Swords +30,Light Averse,20%,Apocalypse x 3,Counterattack III,,Anti-Undead,13 Classes,CODA 4,,,,,
+1H Sword,Relic,Brynhildr,30 Slashing,30 Light,35 Umbra,1,9,40,150,115,15,10,18,12,14,8,13,12,15,7,1H Swords +30,Light Averse,20%,Resurrect II x3,Counterattack III,,Anti-Undead,13 Classes,CODA 4,,,,,
+1H Sword,Unique,Lombardia,7 Slashing,15 Lightning,,1,8,30,99,5,,,2,4,,,,3,,4,,Lightning Averse,20%,,Counterattack III,,,13 Classes,-,,,,,
+1H Sword,Unique,Odiferous Waster,3 Crushing,,,1,8,31,104,,5,-5,4,5,2,,,,,5,,,,,Parry III,,Reeking Set,13 Classes,Palace of the Dead,,,,,
+1H Sword,Unique,Brynhildr,12 Slashing,15 Light,10 Umbra,1,9,32,112,15,15,10,4,6,2,,,5,3,,,Light Averse,20%,Resurrect x3,Parry III,,Anti-Undead,13 Classes,-,,,,,
+1H Sword,Cursed,Cursed 1H Sword,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,Parry III,,,13 Classes,Palace of the Dead,,,,,
+2H Sword,Crafted,Broadsword +1,6 Slashing,,,1,6,28,59,5,,,4,,-1,,-1,,,,,,,,Counterattack I,,,9 Classes,,Melee Weapons I,Broadsword x1,Bronze Ingot x2,Toneriwood x1,-
+2H Sword,Crafted,Viking Sword +1,5 Piercing,,,1,7,29,67,,,,3,1,,-1,,,,,,,,,Counterattack I,,,9 Classes,,Melee Weapons I,Viking Sword x1,Bronze Ingot x1,Toneriwood x1,Leather x1
+2H Sword,Crafted,Zweihander +1,6 Crushing,,5 Phantoms,1,7,31,75,,,,3,2,,,-1,,-1,,,Breached,25%,,Counterattack I,,,9 Classes,,Melee Weapons I,Zweihander x1,Iron Ingot x1,Birnewood x1,Dynast-King's Mead x1
+2H Sword,Crafted,Baldur Blade +1,7 Slashing,,5 Umbra,1,8,33,83,,5,-1,,2,1,,,4,,,,,,,Counterattack II,,Anti-Undead,9 Classes,,Melee Weapons I,Baldur Blade x1,Silver Ingot x1,Baldur Ingot x1,Birnewood x1
+2H Sword,Crafted,Bastard Sword +1,6 Slashing,,,1,8,34,91,2,,,3,,2,,,,,1,,,,,Counterattack II,,,9 Classes,,Melee Weapons II,Bastard Sword x1,Iron Ingot x1,Steel Ingot x1,Ananawood x1
+2H Sword,Crafted,Claymore +1,7 Slashing,,,1,8,36,99,,,,,,,2,1,,,4,,Breached,35%,,Counterattack II,,,9 Classes,,Melee Weapons II,Claymore x1,Iron Ingot x1,Steel Ingot x1,Dynast-King's Mead x1
+2H Sword,Crafted,Falx +1,8 Slashing,,,1,8,37,107,,,,2,1,,,,2,,,,,,,Counterattack II,,,9 Classes,,Melee Weapons II,Falx x1,Steel Ingot x1,Golden Ingot x1,Ananawood x1
+2H Sword,Crafted,Damascus Blade +1,8 Slashing,,5 Golem,1,9,38,112,,,,,2,,1,2,,,1,,Stunned,20%,,Counterattack II,,,9 Classes,,The Blade,Damascus Blade x1,Steel Ingot x1,Wootz Steel x1,Baobawood x1
+2H Sword,Crafted,Desert Blade,7 Slashing,7 Earth,,1,9,37,107,,,,2,,1,,,,2,,,Earth Averse,20%,,Counterattack III,,,9 Classes,Dungeon Enemies,The Blade,Steel Ingot x1,Wootz Steel x1,Baobawood x1,Earth Krystallos x1
+2H Sword,Crafted,Gaia Blade,9 Slashing,15 Earth,,1,10,39,115,,,,2,,1,,,,2,,,Earth Averse,20%,Vulcan Lance III x1,Counterattack III,,,9 Classes,,2-H Sword Enchiridion,Desert Blade x1,Steel Ingot x1,Wootz Steel x1,Dust Orb x1
+2H Sword,Crafted,The Headsman,6 Slashing,7 Dark,5 Human,1,9,38,110,,,-3,3,2,,2,,,,,,Dark Averse,20%,,Counterattack III,,,9 Classes,,The Blade,Steel Ingot x1,Wootz Steel x1,Baobawood x1,Dark Krystallos x1
+2H Sword,Crafted,The Dark Headsman,8 Slashing,15 Dark,5 Umbra,1,10,40,118,,,-3,3,2,,2,,,,,,Dark Averse,20%,,Counterattack III,,,9 Classes,,2-H Sword Enchiridion,The Headsman x1,Wootz Steel x1,Platinum Ingot x1,Gloom Orb x1
+2H Sword,Crafted,Rhomphaia,7 Crushing,,,1,10,39,113,,,,2,3,1,,3,,2,1,,,,,Counterattack III,,,9 Classes,Dungeon Enemies,The Blade,Steel Ingot x1,Wootz Steel x2,Lightning Krystallos x1,-
+2H Sword,Crafted,Grasshewer Blade,9 Crushing,15 Lightning,10 Beast,1,11,40,121,,,,2,3,1,,3,,2,1,,Lightning Averse,20%,,Counterattack III,,,9 Classes,,2-H Sword Enchiridion,Rhomphaia x1,Steel Ingot x1,Wootz Steel x1,Storm Orb x1
+2H Sword,Relic,Notos,23 Slashing,30 Air,30 Divine,1,10,39,116,10,10,,,4,2,2,1,4,,,,Air Averse,20%,Deadshot III x3,Counterattack III,,,9 Classes,Palace of the Dead,,,,,
+2H Sword,Relic,Durandal,24 Slashing,30 Light,30 Umbra,1,11,42,131,,5,,5,2,3,,,,4,5,,Light Averse,20%,,Counterattack IV,,Anti-Undead,9 Classes,Palace of the Dead,,,,,
+2H Sword,Relic,Moon Blade,26 Slashing,30 Ice,,1,12,43,135,15,5,5,6,5,,,5,2,,,,Ice Averse,20%,Avalanche II x3,Counterattack IV,,,9 Classes,Palace of the Dead,,,,,
+2H Sword,Relic,Ishana,27 Slashing,30 Water,,1,12,45,143,105,,-5,10,13,16,12,5,7,10,6,2H Swords +30,Water Averse,20%,,Counterattack IV,,,9 Classes,Palace of the Dead,,,,,
+2H Sword,Relic,Balmung,30 Slashing,30 Air,35 Dragon,1,11,46,148,110,,-5,15,14,16,12,11,7,10,10,2H Swords +30,Air Averse,20%,Crushing Blow x3,Counterattack IV,,Dragonslayer Set,9 Classes,CODA 4,,,,,
+2H Sword,Unique,Ogre Blade,8 Slashing,15 Dark,,1,11,41,127,5,,,4,10,3,,-5,,,-6,,Dark Averse,20%,Bodysnatch x1,Counterattack III,,Ogre Set,8 Classes,Palace of the Dead,,,,,
+2H Sword,Cursed,Cursed 2H Sword,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack IV,,,9 Classes,Palace of the Dead,,,,,
+1H Axe,Crafted,Hand Axe +1,3 Slashing,,,1,5,20,52,,,,1,2,,,1,,,,,,,,Parry I,,,14 Classes,,Melee Weapons I,Hand Axe x1,Bronze Ingot x2,Toneriwood x1,-
+1H Axe,Crafted,Battle Axe +1,4 Slashing,,,1,5,22,60,6,,,,,,1,,,,,,Misstep,25%,,Parry I,,,14 Classes,,Melee Weapons I,Battle Axe x1,Bronze Ingot x1,Toneriwood x1,Skulldust Nostrum x1
+1H Axe,Crafted,Tabar Zin +1,6 Slashing,,,1,6,25,77,,,,1,,2,1,,,,,,,,,Parry II,,,14 Classes,,Melee Weapons II,Tabar Zin x1,Iron Ingot x1,Steel Ingot x1,Ananawood x1
+1H Axe,Crafted,Chakmak +1,5 Slashing,,5 Human,1,6,27,84,4,,,,,1,,2,,,1,,Misstep,35%,,Parry II,,,14 Classes,,Melee Weapons II,Chakmak x1,Iron Ingot x1,Steel Ingot x1,Skulldust Nostrum x1
+1H Axe,Crafted,Balbriggan,5 Piercing,,,1,7,29,96,,,,3,,2,,,,2,,,,,,Parry III,,,14 Classes,Dungeon Enemies,"Axe, Spear & Hammer",Steel Ingot x1,Wootz Steel x1,Baobawood x1,Lightning Krystallos x1
+1H Axe,Crafted,Trovaon,7 Piercing,7 Lightning,,1,7,31,104,,,,3,,2,,,,2,,,Lightning Averse,20%,,Parry III,,,14 Classes,,Axe Enchiridion,Balbriggan x1,Wootz Steel x2,Storm Orb x1,-
+1H Axe,Relic,Boreas,23 Slashing,30 Air,30 Divine,1,8,33,116,,5,,2,,5,,3,,2,4,,Air Averse,20%,Deadshot III x3,Parry III,,,14 Classes,Palace of the Dead,,,,,
+1H Axe,Relic,Rune Axe,27 Slashing,30 Water,,1,10,35,126,3,,5,2,,4,4,,,7,5,,Water Averse,20%,Aquablast III x3,Parry III,,,14 Classes,Palace of the Dead,,,,,
+2H Axe,Crafted,Heavy Axe +1,5 Slashing,,5 Reptile,1,7,31,76,,,,1,2,,,,,,,,,,,Counterattack I,,,9 Classes,,Melee Weapons I,Heavy Axe x1,Iron Ingot x1,Toneriwood x1,Leather x1
+2H Axe,Crafted,Baldur Axe +1,7 Slashing,,5 Phantom,1,8,33,84,,5,-1,,2,1,,,4,,,,,,,Counterattack II,,Anti-Undead,9 Classes,,Melee Weapons I,Baldur Axe x1,Silver Ingot x1,Baldur Ingot x1,Birnewood x1
+2H Axe,Crafted,Guisarme +1,7 Slashing,,,1,9,38,110,,3,,2,,,,,2,,,,,,,Counterattack II,,,9 Classes,,Melee Weapons II,Guisarme x1,Steel Ingot x1,Golden Ingot x1,Ananawood x1
+2H Axe,Crafted,Damascus Axe +1,8 Slashing,,5 Golem,1,9,39,115,5,,,,1,,2,,,,,,Stunned,20%,,Counterattack II,,,9 Classes,,"Axe, Spear & Hammer",Damascus Axe x1,Steel Ingot x1,Wootz Steel x1,Baobawood x1
+2H Axe,Crafted,Dragon Axe,6 Slashing,,10 Dragon,1,10,38,110,,2,-2,1,,3,,,,,2,,,,,Counterattack III,,Dragonslayer Set,9 Classes,Dungeon Enemies,"Axe, Spear & Hammer",Wyrm Fang x1,Wyrm Claw x1,Wyrm Scale x1,-
+2H Axe,Crafted,Terre Axe,8 Slashing,10 Earth,15 Dragon,1,10,40,118,,2,-2,1,,3,,,,,2,,Earth Averse,20%,Vulcan Lance II x1,Counterattack III,,Dragonslayer Set,9 Classes,,Axe Enchiridion,Dragon Axe x1,Wyrm Horn x1,Wootz Steel x1,Dust Orb x1
+2H Axe,Crafted,Stardust,9 Slashing,15 Light,,1,11,40,121,20,,,3,3,2,,5,,4,,,Light Averse,20%,,Counterattack III,,Anti-Undead,9 Classes,,Axe Enchiridion,Damascus Axe +1 x1,Skyiron x1,Platinum Ingot x1,Radiant Orb x1
+2H Axe,Relic,Prox,21 Slashing,30 Fire,30 Umbra,1,11,40,120,5,,,5,,2,4,,,5,,,Fire Averse,20%,,Counterattack III,,,9 Classes,Palace of the Dead,,,,,
+2H Axe,Relic,Shaytan's Bulova,25 Slashing,30 Dark,35 Faerie,1,11,42,129,8,14,-5,4,5,2,,2,5,,,,Dark Averse,20%,Drain Mind x3,Counterattack IV,,,9 Classes,Palace of the Dead,,,,,
+2H Axe,Relic,Kshuparaka,24 Slashing,30 Ice,,1,11,43,137,100,,,12,13,13,12,5,5,6,14,Axes +30,Ice Averse,20%,,Counterattack IV,,,9 Classes,Palace of the Dead,,,,,
+2H Axe,Relic,Glamrock,30 Slashing,30 Dark,,1,10,44,142,120,,,13,13,13,13,15,6,11,15,Axes +30,Dark Averse,20%,Dark Prison x3,Counterattack IV,,,9 Classes,CODA 4,,,,,
+2H Axe,Cursed,Cursed Axe,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack IV,,,9 Classes,Palace of the Dead,,,,,
+Spear,Crafted,Bronze Spear +1,6 Piercing,,,1-2,6,26,52,5,,,2,,,,,,,2,,,,,Counterattack I,,,7 Classes,,Melee Weapons I,Bronze Spear x1,Bronze Ingot x2,Toneriwood x1,-
+Spear,Crafted,Xyston +1,6 Piercing,,,1-2,6,28,61,,4,,1,2,,,,,,,,,,,Counterattack I,,,7 Classes,,Melee Weapons I,Xyston x1,Bronze Ingot x1,Toneriwood x1,Leather x1
+Spear,Crafted,Voulge +1,7 Piercing,,5 Golem,1-2,7,30,68,2,,,,,3,2,,,,,,Breached,25%,,Counterattack I,,,7 Classes,,Melee Weapons I,Voulge x1,Iron Ingot x1,Toneriwood x1,Dynast-King's Mead x1
+Spear,Crafted,Baldur Spear +1,7 Piercing,,5 Umbra,1-2,7,31,76,,5,-1,,2,1,,,4,,,,,,,Counterattack II,,Anti-Undead,7 Classes,,Melee Weapons II,Baldur Spear x1,Silver Ingot x1,Baldur Ingot x1,Birnewood x1
+Spear,Crafted,Scorpion +1,6 Piercing,,,1-2,8,33,84,,,,2,1,,,1,,2,,,Poisoned,25%,,Counterattack II,,,7 Classes,,Melee Weapons II,Scorpion x1,Iron Ingot x1,Birnewood x1,Nightshade Extract x1
+Spear,Crafted,Trident +1,7 Piercing,,,1-2,8,34,92,5,,,,2,1,,,,,5,,,,,Counterattack II,,,7 Classes,,Melee Weapons II,Trident x1,Iron Ingot x1,Steel Ingot x1,Ananawood x1
+Spear,Crafted,Bardiche +1,8 Piercing,,,2-3,8,36,100,,,,1,2,,,2,,1,,,,,,Counterattack II,,,7 Classes,,Melee Weapons II,Bardiche x1,Steel Ingot x2,Ananawood x1,-
+Spear,Crafted,Damascus Spear +1,8 Piercing,,5 Golem,2-3,9,37,105,,,,3,,,2,,1,,2,,Stunned,20%,,Counterattack II,,,7 Classes,,"Axe, Spear & Hammer",Damascus Spear x1,Steel Ingot x1,Wootz Steel x1,Baobawood x1
+Spear,Crafted,Poleaxe,7 Piercing,,,2-3,8,36,100,4,,,1,,2,,,,3,1,,,,,Counterattack III,,,7 Classes,Dungeon Enemies,"Axe, Spear & Hammer",Steel Ingot x1,Wootz Steel x1,Baobawood x1,Earth Krystallos x1
+Spear,Crafted,Hache,9 Piercing,7 Earth,,2-3,9,38,108,4,,,1,,2,,,,3,1,,Earth Averse,20%,,Counterattack III,,,7 Classes,,Spear Enchiridion,Poleaxe x1,Steel Ingot x1,Wootz Steel x1,Dust Orb x1
+Spear,Crafted,Corne Licorne,6 Piercing,7 Light,5 Umbra,2-3,9,37,103,,5,-3,1,3,1,,,1,1,,,Light Averse,20%,,Counterattack III,,Anti-Undead,7 Classes,,"Axe, Spear & Hammer",Unicorn Horn x1,Baldur Spear x1,Platinum Ingot x1,Light Krystallos x1
+Spear,Crafted,Holy Lance,8 Piercing,15 Light,10 Umbra,2-3,10,38,111,,5,-3,1,3,1,,,1,1,,,Light Averse,20%,,Counterattack III,,Anti-Undead,7 Classes,,Spear Enchiridion,Corne Licorne x1,Unicorn Horn x1,Wootz Steel x1,Radiant Orb x1
+Spear,Crafted,Ignis,9 Piercing,15 Fire,,2-3,10,39,114,3,,,3,2,,,2,,,5,,Fire Averse,20%,,Counterattack III,,,7 Classes,,Spear Enchiridion,Damascus Spear +1 x1,Wootz Steel x1,Fire Krystallos x1,Inferno Orb x1
+Spear,Rare,Tlaloc's Bolt,10 Piercing,15 Water,,2-3,11,41,123,,13,,,3,5,,,8,,,,Water Averse,20%,,Counterattack III,,,7 Classes,Geyld Fortress,,,,,
+Spear,Relic,Zephyros,23 Piercing,30 Air,,2-3,10,38,109,5,5,,1,3,,4,,4,3,,,Air Averse,20%,,Counterattack III,,,7 Classes,Ruins of San Bronsa,,,,,
+Spear,Relic,Bentisca,24 Piercing,30 Ice,30 Dragon,2-3,10,40,119,10,,,3,,2,,,,4,5,,Ice Averse,20%,Iceblast III x3,Counterattack III,,Dragonslayer Set,7 Classes,Palace of the Dead,,,,,
+Spear,Relic,Dark Spear,26 Piercing,30 Dark,,2-3,11,41,127,5,8,-5,4,4,3,3,2,,,4,,Dark Averse,20%,Paralytic Wave x3,Counterattack III,,,7 Classes,Palace of the Dead,,,,,
+Spear,Relic,Pavana,28 Piercing,30 Lightning,30 Human,2-3,11,43,136,100,,,13,14,11,6,9,7,12,10,Spears +30,Lightning Averse,20%,,Counterattack III,,,7 Classes,Ruins of San Bronsa,,,,,
+Spear,Relic,Volcaetus,30 Piercing,30 Fire,,2-3,10,44,141,103,,,14,15,12,,11,7,13,15,Spears +30,Fire Averse,20%,Fiery Death x3,Counterattack III,,,7 Classes,CODA 4,,,,,
+Spear,Cursed,Cursed Spear,,,,2-3,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack III,,,7 Classes,Palace of the Dead,,,,,
+1H Hammer,Crafted,Halt Hammer +1,5 Crushing,,,1,5,22,58,,,,3,,,,-3,,,,,,,,Parry I,,,11 Classes,,Melee Weapons I,Halt Hammer x1,Bronze Ingot x2,Toneriwood x1,-
+1H Hammer,Crafted,Caldia,1 Crushing,,,1,4,14,18,,3,5,,,4,,,5,1,5,,,,Charm x1,Parry I,,,23 Classes,,Melee Weapons I,Enchanted Feather x1,Zolia Draught x1,Dark Krystallos x1,Cotton Thread x1
+1H Hammer,Crafted,Iron Fan,5 Crushing,,5 Human,1,6,23,64,,3,5,,,4,,,5,1,5,,Stunned,20%,,Parry I,,,13 Classes,,Melee Weapons I,Caldia x1,Iron Ingot x2,Nightshade Extract x1,-
+1H Hammer,Crafted,Morning Star +1,6 Crushing,,5 Reptile,1,6,24,72,2,,,2,,,,,,1,,,,,,Parry I,,,11 Classes,,Melee Weapons I,Morning Star x1,Iron Ingot x2,Leather x1,-
+1H Hammer,Crafted,War Hammer +1,6 Piercing,,,1,6,28,90,,,,4,,2,,,,,,,,,,Parry II,,,11 Classes,,Melee Weapons II,War Hammer x1,Iron Ingot x1,Steel Ingot x1,Ananawood x1
+1H Hammer,Crafted,Spiked Flail +1,8 Crushing,,,1,7,31,104,2,,,2,,1,,,,2,,,,,,Parry II,,,11 Classes,,Melee Weapons II,Spiked Flail x1,Steel Ingot x2,Ananawood x1,-
+1H Hammer,Crafted,Dragon Hammer,7 Crushing,,5 Dragon,1,8,32,108,,,5,2,,,,4,,1,,,,,,Parry III,,Dragonslayer Set,11 Classes,,"Axe, Spear & Hammer",Wyrm Thighbone x1,Wyrm Fang x1,Wootz Steel x1,Wyrm Scale x1
+1H Hammer,Crafted,Sanguine Hammer,9 Crushing,,10 Dragon,1,8,33,116,,,5,2,,,,4,,1,,,,,Paralytic Wave x1,Parry III,,Dragonslayer Set,11 Classes,,Hammer Enchiridion,Dragon Hammer x1,Wyrm Horn x1,Wyrm Whisker x1,Gloom Orb x1
+1H Hammer,Relic,Aqua Hammer,24 Crushing,22 Water,,1,8,34,122,8,,,3,2,,2,4,,,2,,Water Averse,20%,,Parry III,,,11 Classes,Palace of the Dead,,,,,
+1H Hammer,Relic,Flame Flail,25 Crushing,30 Fire,,1,8,36,132,,,5,,2,,2,2,,4,,,Fire Averse,20%,Sparksphere III x3,Parry III,,,11 Classes,Palace of the Dead,,,,,
+1H Hammer,Relic,Vajra,28 Crushing,25 Lightning,,1,13,43,164,100,,,7,16,12,13,5,5,6,7,Hammers +30,Lightning Averse,20%,,Parry III,,,11 Classes,Phorampa Wildwood,,,,,
+2H Hammer,Crafted,Baldur Hammer +1,7 Crushing,,5 Divine,1,8,36,100,,5,-1,,2,1,,,4,,,,Silenced,20%,,Counterattack II,,Anti-Undead,11 Classes,,Melee Weapons I,Baldur Hammer x1,Silver Ingot x1,Baldur Ingot x1,Nightshade Extract x1
+2H Hammer,Crafted,War Maul +1,7 Crushing,,,1,9,39,117,,,,1,2,,,,1,,,,,,,Counterattack II,,,11 Classes,,Melee Weapons II,War Maul x1,Silver Ingot x1,Steel Ingot x1,Ananawood x1
+2H Hammer,Crafted,Damascus Hammer +1,8 Crushing,,,1,10,42,130,,2,,,3,1,2,,,,2,,Stunned,20%,,Counterattack II,,,11 Classes,,"Axe, Spear & Hammer",Damascus Hammer x1,Steel Ingot x1,Wootz Steel x1,Baobawood x1
+2H Hammer,Crafted,Yggdrasil Gnarl,7 Crushing,,,1,11,43,136,,3,,,4,2,,,1,1,2,,,,,Counterattack III,,,11 Classes,,"Axe, Spear & Hammer",Ancient Wood x1,Wootz Steel x1,Platinum Ingot x1,Ice Krystallos x1
+2H Hammer,Crafted,Glacies,9 Crushing,7 Ice,10 Beast,1,11,45,143,,3,,,4,2,,,1,1,2,,Ice Averse,20%,,Counterattack III,,,11 Classes,,Hammer Enchiridion,Yggdrasil Gnarl x1,Wyrm Thighbone x1,Wootz Steel x1,Black Ice Orb x1
+2H Hammer,Relic,Euros,24 Crushing,30 Air,,1,12,46,149,,,,,,,,,,,3,,Air Averse,20%,,Counterattack III,,,11 Classes,Palace of the Dead,,,,,
+2H Hammer,Relic,Dagda's Hammer,27 Crushing,30 Dark,,1,12,46,151,8,12,,3,5,,,,5,3,8,,Dark Averse,20%,Petriburst x3,Counterattack III,,Evil Deeds Set,3 Classes,Palace of the Dead,,,,,
+2H Hammer,Relic,Veritas,27 Crushing,30 Light,30 Phantom,1,13,47,155,,,5,,3,5,5,3,,,2,,Light Averse,20%,Spiritsurge III x3,Counterattack III,,Anti-Undead,11 Classes,Ruins of San Bronsa,,,,,
+2H Hammer,Relic,Sanscion,30 Crushing,30 Earth,35 Reptile,1,11,50,169,110,5,,18,16,13,13,15,9,6,11,Hammers +30,Earth Averse,20%,Angel of Death x3,Counterattack III,,,11 Classes,CODA 4,,,,,
+2H Hammer,Cursed,Cursed Hammer,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack III,,,11 Classes,Palace of the Dead,,,,,
+1H Katana,Crafted,Superior Hisyu,3 Piercing,,,1,3,15,62,,,,,,3,1,,,2,,,,,,Parry I,,,2 Classes,,Melee Weapons I,Hisyu x1,Iron Ingot x2,Toneriwood x1,-
+1H Katana,Crafted,Superior Wakizashi,3 Slashing,,5 Human,1,3,16,67,,,,1,,,2,,,,,,,,,Parry I,,,2 Classes,,Melee Weapons I,Wakizashi x1,Iron Ingot x1,Toneriwood x1,Cotton Thread x1
+1H Katana,Crafted,Superior Jitte,3 Crushing,,,1,3,17,72,,,,2,1,,,2,,,,,,,,Parry I,,,2 Classes,,Melee Weapons I,Jitte x1,Iron Ingot x1,Birnewood x1,Cotton Thread x1
+1H Katana,Crafted,Superior Spiritblade,4 Slashing,,5 Phantom,1,4,18,77,,5,-1,,2,1,,,4,,,,,,,Parry II,,Anti-Undead,2 Classes,,Melee Weapons I,Spiritblade x1,Silver Ingot x1,Baldur Ingot x1,Birnewood x1
+1H Katana,Crafted,Superior Ninja Sword,4 Slashing,,,1,4,19,82,5,,,2,3,,,,,2,,,,,,Parry II,,,2 Classes,,Melee Weapons II,Ninja Sword x1,Iron Ingot x1,Steel Ingot x1,Birnewood x1
+1H Katana,Crafted,Superior Moon Sickle,4 Slashing,,,1,4,20,87,,,,,1,,,3,,,2,,,,,Parry II,,,2 Classes,,Melee Weapons II,Moon Sickle x1,Steel Ingot x1,Hagane Steel x1,Ananawood x1
+1H Katana,Crafted,Superior Sai,5 Piercing,,,1,4,21,92,1,,6,2,,1,,,5,,,,,,,Parry II,,,2 Classes,,Melee Weapons II,Sai x1,Steel Ingot x1,Hagane Steel x1,Silken Thread x1
+1H Katana,Crafted,Superior Muso Blade,5 Slashing,,5 Golem,1,4,22,97,,,,,2,,2,,1,,,,Stunned,20%,,Parry II,,,2 Classes,,The Katana,Muso Blade x1,Hagane Steel x1,Wootz Steel x1,Silver Thread x1
+1H Katana,Crafted,Tigerblade,4 Slashing,,,1,4,22,93,4,,10,,3,1,,1,,,,,,,,Parry II,,,2 Classes,Dungeon Enemies,The Katana,Hagane Steel x1,Wootz Steel x1,Baobawood x1,Earth Krystallos x1
+1H Katana,Crafted,Superior Tigerblade,6 Slashing,,,1,4,24,104,4,,10,,3,1,,1,,,,,,,,Parry II,,,2 Classes,,Katana Enchiridion,Tigerblade x1,Hagane Steel x1,Wootz Steel x1,Dust Orb x1
+1H Katana,Crafted,Ghostblade,4 Slashing,,,1,4,23,101,,,,,2,3,,,,1,4,,,,,Parry II,,,2 Classes,,The Katana,Muso Blade x1,Hagane Steel x1,Golden Thread x1,Water Krystallos x1
+1H Katana,Crafted,Superior Ghostblade,6 Slashing,10 Water,,1,4,24,105,,,,,2,3,,,,1,4,,Water Averse,20%,Aquablast II x1,Parry II,,,2 Classes,,Katana Enchiridion,Ghostblade x1,Hagane Steel x1,Wootz Steel x1,Cataract Orb x1
+1H Katana,Crafted,Brahma,5 Slashing,5 Earth,,1,4,23,102,5,,,1,3,1,,1,,,,,Earth Averse,20%,Vulcan Lance III x1,Parry II,,,2 Classes,,The Katana,Ghostblade x1,Hagane Steel x1,Wootz Steel x1,Earth Krystallos x1
+1H Katana,Crafted,Superior Brahma,7 Slashing,10 Light,10 Umbra,1,5,24,106,5,,,1,3,1,,1,,,,,Light Averse,20%,,Parry II,,Anti-Undead,2 Classes,,Katana Enchiridion,Brahma x1,Hagane Steel x1,Platinum Ingot x1,Radiant Orb x1
+1H Katana,Relic,The Awakener,21 Slashing,30 Ice,25 Reptile,1,5,24,106,,,-5,,,2,,,,5,3,,Ice Averse,20%,Iceblast III x3,Parry II,,,2 Classes,Palace of the Dead,,,,,
+1H Katana,Relic,Thunderfire,22 Slashing,30 Lightning,,1,5,25,109,5,,,,3,2,2,,2,,,,Lightning Averse,20%,Lightning Bow III x3,Parry II,,,2 Classes,Palace of the Dead,,,,,
+1H Katana,Relic,Golok,23 Slashing,30 Air,30 Dragon,1,5,25,112,,,,,,3,,,6,,2,,Air Averse,20%,Deadshot IV x3,Parry II,,,2 Classes,Palace of the Dead,,,,,
+1H Katana,Relic,Shimmer Sword,24 Slashing,30 Fire,30 Divine,1,6,26,115,10,,,2,5,3,,,5,,4,,Fire Averse,20%,Firestorm II x3,Parry II,,,2 Classes,Palace of the Dead,,,,,
+1H Katana,Relic,Bakasura,25 Slashing,30 Dark,,1,6,28,123,106,,,13,11,10,6,12,12,9,5,1H Katanas +30,Dark Averse,20%,,Parry II,,,2 Classes,Ruins of San Bronsa,,,,,
+1H Katana,Cursed,Cursed 1H Katana,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,Parry II,,,2 Classes,Palace of the Dead,,,,,
+2H Katana,Crafted,Superior Tachi,5 Slashing,,,1,8,33,83,,,,2,,,,1,,,,,,,,Counterattack I,,,2 Classes,,Melee Weapons I,Tachi x1,Iron Ingot x2,Toneriwood x1,-
+2H Katana,Crafted,Sawblade,6 Crushing,,,1,8,34,88,,,,1,,2,,,,,,,,,,Counterattack I,,,2 Classes,,Melee Weapons I,Siege Sword x1,Iron Ingot x1,Toneriwood x1,Cotton Thread x1
+2H Katana,Crafted,Superior Nodachi,5 Slashing,,5 Human,1,8,35,93,,,,1,2,,,1,,,,,,,,Counterattack I,,,2 Classes,,Melee Weapons I,Nodachi x1,Iron Ingot x1,Birnewood x1,Cotton Thread x1
+2H Katana,Crafted,Superior Mageblade,6 Slashing,,5 Umbra,1,8,36,98,,5,-1,,2,1,,,4,,,,Silenced,20%,,Counterattack II,,Anti-Undead,2 Classes,,Melee Weapons II,Mageblade x1,Silver Ingot x1,Baldur Ingot x1,Birnewood x1
+2H Katana,Crafted,Superior Cane Blade,6 Slashing,,,1,8,37,103,,,,2,,3,,1,,1,,,,,,Counterattack II,,,2 Classes,,Melee Weapons II,Cane Blade x1,Steel Ingot x1,Hagane Steel x1,Ananawood x1
+2H Katana,Crafted,Superior Dechevalier,7 Slashing,,,1,9,38,108,,,,,2,,1,,,,2,,,,,Counterattack II,,,2 Classes,,Melee Weapons II,Dechevalier x1,Steel Ingot x1,Hagane Steel x1,Silken Thread x1
+2H Katana,Crafted,Laquersteel Blade,7 Slashing,,,1,9,39,113,,,-5,1,1,2,,,,2,,,,,,Counterattack II,,,2 Classes,,Melee Weapons II,Blacksteel Blade x1,Steel Ingot x1,Hagane Steel x1,Silver Thread x1
+2H Katana,Crafted,Superior Helm Halver,8 Slashing,,5 Golem,1,9,39,115,5,,,2,,1,,,1,,,,Stunned,20%,,Counterattack II,,,2 Classes,,The Katana,Helm Halver x1,Hagane Steel x1,Wootz Steel x1,Silver Thread x1
+2H Katana,Crafted,Oakblade,6 Slashing,,,1,9,38,110,,,,2,1,,2,,,,3,,,,,Counterattack II,,,2 Classes,Dungeon Enemies,The Katana,Hagane Steel x1,Wootz Steel x1,Silver Thread x1,Water Krystallos x1
+2H Katana,Crafted,Nene Bane,8 Slashing,,,1,10,40,118,,,,2,1,,2,,,,3,,,,,Counterattack II,,,2 Classes,,2-H Katana Enchiridion,Oakblade x1,Hagane Steel x1,Golden Thread x1,Cataract Orb x1
+2H Katana,Crafted,Whispertouch Blade,7 Slashing,10 Dark,,1,10,39,113,,,,2,,2,,,3,1,,,Dark Averse,20%,,Counterattack II,,,2 Classes,,The Katana,Muso Blade x1,Hagane Steel x1,Golden Thread x1,Air Krystallos x1
+2H Katana,Crafted,Firefly,7 Slashing,10 Air,,1,11,40,121,,,,2,,2,,,3,1,,,Air Averse,20%,,Counterattack II,,,2 Classes,,2-H Katana Enchiridion,Whispertouch Blade x1,Hagane Steel x1,Wootz Steel x1,Gale Orb x1
+2H Katana,Crafted,Macauhuitl,8 Slashing,10 Earth,10 Beast,1,10,39,116,,,,2,3,1,3,1,,,4,,Earth Averse,20%,,Counterattack II,,,2 Classes,,The Katana,Tigerblade x1,Hagane Steel x1,Wootz Steel x1,Lightning Krystallos x1
+2H Katana,Crafted,Bringer of Light,8 Slashing,10 Lightning,,1,11,41,124,,,,2,3,1,3,1,,,4,,Lightning Averse,20%,,Counterattack II,,,2 Classes,,2-H Katana Enchiridion,Macauhuitl x1,Hagane Steel x1,Platinum Ingot x1,Storm Orb x1
+2H Katana,Relic,Crescent Sword,23 Slashing,30 Water,,1,11,40,120,,,5,3,2,,4,,5,,6,,Water Averse,20%,,Counterattack II,,,2 Classes,Palace of the Dead,,,,,
+2H Katana,Relic,Beadbound Blade,26 Slashing,30 Ice,,1,11,42,128,5,,,,5,2,,1,1,,1,,Ice Averse,20%,Iceblast III x3,Counterattack II,,,2 Classes,Palace of the Dead,,,,,
+2H Katana,Relic,Ogresbane,25 Slashing,30 Light,30 Phantom,1,12,43,136,3,,,4,2,,1,,2,,3,,Light Averse,20%,,Counterattack II,,Anti-Undead,2 Classes,Palace of the Dead,,,,,
+2H Katana,Relic,Sweepblade,26 Slashing,30 Dark,30 Human,1,12,45,144,10,,,2,6,2,,1,,3,1,,Dark Averse,20%,Hellhound x3,Counterattack II,,,2 Classes,Palace of the Dead,,,,,
+2H Katana,Relic,Asura,27 Slashing,30 Fire,25 Dragon,1,12,47,157,100,,,11,12,13,7,7,5,13,5,2H Katanas +30,Fire Averse,20%,Firestorm IV x3,Counterattack II,,,2 Classes,Palace of the Dead,,,,,
+2H Katana,Cursed,Cursed 2H Katana,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack II,,,2 Classes,Palace of the Dead,,,,,
+1H Cudgel,Crafted,Mage Staff +1,3 Crushing,,5 Divine,1,4,10,1,,8,,,,,,1,5,2,,,,,,,Spell Range +2,,14 Classes,,Melee Weapons I,Mage Staff x1,Unicorn Horn x1,Enchanted Feather x1,Silver Ingot x1
+1H Cudgel,Crafted,Magus Staff +1,2 Crushing,,,1,5,10,1,,10,,,1,,,,8,1,,,,,,,Spell Range +3,,14 Classes,,Melee Weapons II,Magus Staff x1,Baldur Ingot x1,Verdant Gems x1,Black Gems x1
+1H Cudgel,Crafted,Staff of Restoration,2 Crushing,5 Light,5 Phantom,1,6,10,1,,12,,,3,,,,5,9,,,,,Heal (300) x3,,Spell Range +5,Anti-Undead,11 Classes,,Cudgel & Whip,Exarch's Staff +1 x1,Heal III x1,Unicorn Horn x1,Light Krystallos x1
+1H Cudgel,Crafted,Staff of Purification,2 Crushing,5 Light,5 Phantom,1,6,10,1,,12,,,3,,,,9,5,,,,,Exorcism x3,,Spell Range +5,Anti-Undead,11 Classes,,Cudgel & Whip,Exarch's Staff +1 x1,Enchanted Feather x1,Exorcism x1,Light Krystallos x1
+1H Cudgel,Crafted,Wand of Air,2 Crushing,5 Air,,1,6,10,1,,16,,,3,,,,11,4,2,,Air Averse,20%,MP Charge (100) x3,,Spell Range +5,,13 Classes,,Cudgel Enchiridion,Magus Staff +1 x1,Golden Ingot x1,Platinum Ingot x1,Gale Orb x1
+1H Cudgel,Crafted,Wand of Earth,2 Crushing,5 Earth,,1,6,10,1,,16,,,3,,,,11,4,2,,Earth Averse,20%,MP Charge (100) x3,,Spell Range +5,,13 Classes,,Cudgel Enchiridion,Magus Staff +1 x1,Golden Ingot x1,Platinum Ingot x1,Dust Orb x1
+1H Cudgel,Crafted,Wand of Lightning,2 Crushing,5 Lightning,,1,6,10,1,,16,,,3,,,,11,4,2,,Lightning Averse,20%,MP Charge (100) x3,,Spell Range +5,,13 Classes,,Cudgel Enchiridion,Magus Staff +1 x1,Golden Ingot x1,Platinum Ingot x1,Storm Orb x1
+1H Cudgel,Crafted,Wand of Water,2 Crushing,5 Water,,1,6,10,1,,16,,,3,,,,11,4,2,,Water Averse,20%,MP Charge (100) x3,,Spell Range +5,,13 Classes,,Cudgel Enchiridion,Magus Staff +1 x1,Golden Ingot x1,Platinum Ingot x1,Cataract Orb x1
+1H Cudgel,Crafted,Wand of Fire,2 Crushing,5 Fire,,1,6,10,1,,16,,,3,,,,11,4,2,,Fire Averse,20%,MP Charge (100) x3,,Spell Range +5,,13 Classes,,Cudgel Enchiridion,Magus Staff +1 x1,Golden Ingot x1,Platinum Ingot x1,Inferno Orb x1
+1H Cudgel,Crafted,Wand of Ice,2 Crushing,5 Ice,,1,6,10,1,,16,,,3,,,,11,4,2,,Ice Averse,20%,MP Charge (100) x3,,Spell Range +5,,13 Classes,,Cudgel Enchiridion,Magus Staff +1 x1,Golden Ingot x1,Platinum Ingot x1,Black Ice Orb x1
+1H Cudgel,Relic,Malitza's Staff,16 Crushing,,20 Umbra,1,6,10,1,10,,,3,6,,,3,8,8,10,,,,MP Charge (100) x3,,Spell Range +5,,13 Classes,Palace of the Dead,,,,,
+1H Cudgel,Relic,Ripple's Rod,18 Crushing,25 Light,25 Human,1,7,10,1,5,20,10,1,6,,,,12,7,,,Light Averse,20%,MP Charge (100) x3,,Spell Range +5,Anti-Undead,15 Classes,Palace of the Dead,,,,,
+1H Cudgel,Relic,Sagara,27 Crushing,30 Dark,,1,11,33,113,115,,5,16,5,14,10,12,17,17,13,Cudgels +30,Dark Averse,20%,MP Charge (100) x3,,Spell Range +5,,23 Classes,Palace of the Dead,,,,,
+2H Cudgel,Crafted,Sybil's Staff +1,3 Crushing,,5 Phantom,1,5,16,1,,5,,,1,,,,2,4,3,,,,,,Spell Range +1,Anti-Undead,15 Classes,,Melee Weapons I,Sybil's Staff x1,Silver Ingot x2,Toneriwood x1,-
+2H Cudgel,Crafted,Baldur Mace +1,8 Crushing,,5 Beast,1,6,26,52,8,5,-1,3,2,,,,4,-2,,,,,,,Spell Range +2,Anti-Undead,14 Classes,,Melee Weapons I,Baldur Mace x1,Silver Ingot x1,Baldur Ingot x1,Leather x1
+2H Cudgel,Crafted,Exarch's Staff +1,4 Crushing,,,1,6,16,1,,8,,,2,,,,2,7,,,Silenced,20%,,,Spell Range +2,,14 Classes,,Melee Weapons II,Exarch's Staff x1,Ancient Wood x1,Baldur Ingot x1,White Gems x1
+2H Cudgel,Crafted,Damascus Mace +1,9 Crushing,,5 Golem,1,8,33,84,5,,,4,,3,,,,,,,Stunned,20%,,,Spell Range +4,,14 Classes,,Cudgel & Whip,Damascus Mace x1,Steel Ingot x1,Wootz Steel x2,
+2H Cudgel,Relic,Sage Staff,18 Crushing,30 Light,,1,10,16,1,,25,,,4,,,,13,13,10,,Light Averse,20%,MP Charge (100) x3,,Spell Range +5,Anti-Undead,15 Classes,Palace of the Dead,,,,,
+2H Cudgel,Relic,Wiseman's Staff,20 Crushing,30 Dark,,1,10,16,1,15,35,,,6,,,3,15,15,3,,Dark Averse,20%,MP Charge (100) x3,,Spell Range +5,,15 Classes,Palace of the Dead,,,,,
+2H Cudgel,Cursed,Cursed Cudgel,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,,Spell Range +5,,23 Classes,Palace of the Dead,,,,,
+Whip,Crafted,Bullwhip +1,5 Crushing,,5 Beast,1-2,7,31,74,,,,3,2,,,,,,,,,,,Counterattack II,,,8 Classes,,Melee Weapons I,Bullwhip x1,Leather x2,Toneriwood x1,-
+Whip,Crafted,Spiked Laurel +1,6 Crushing,,,1-2,8,36,98,4,,,,3,2,,,,,1,,,,,Counterattack II,,,8 Classes,,Melee Weapons II,Spiked Laurel x1,Steel Ingot x2,Leather x1,-
+Whip,Crafted,Clearcrack Whip,7 Crushing,,,1-2,9,38,110,,,,3,,2,2,,6,,,,,,Drain Mind x3,Counterattack III,,,8 Classes,,Cudgel & Whip,Silver Ingot x1,Baldur Ingot x2,Light Krystallos x1,-
+Whip,Crafted,Holy Comet,6 Crushing,10 Light,5 Phantom,1-2,9,40,118,5,,,3,4,2,,3,,,4,,,,,Counterattack III,,Anti-Undead,8 Classes,Dungeon Enemies,Whip Enchiridion,Clearcrack Whip x1,Unicorn Horn x1,Enchanted Feather x1,Radiant Orb x1
+Whip,Crafted,Blood Whip,9 Crushing,10 Dark,,1-2,11,43,134,,,,6,,4,,,-5,3,,,,,Drain Heart x3,Counterattack III,,,8 Classes,,Whip Enchiridion,Clearcrack Whip x1,Tooth & Claw x1,Wyrm Whisker x1,Gloom Orb x1
+Whip,Relic,Supple Whip,25 Crushing,,20 Human,1-2,8,43,136,,10,15,,,8,,,,,5,,Cursed,20%,,Counterattack IV,,,8 Classes,Palace of the Dead,,,,,
+Whip,Relic,Cat o' Nine Tails,27 Crushing,30 Dark,30 Dragon,1-2,12,44,140,,,-5,8,3,,,3,,2,,,,,,Counterattack IV,,,8 Classes,Ruins of San Bronsa,,,,,
+Whip,Relic,Rose Whip,30 Crushing,30 Ice,35 Beast,1-2,10,45,145,,,8,15,16,17,8,8,6,8,6,Whips +30,Charmed,10%,Demon Rose x3,Counterattack IV,,,6 Classes,CODA 4,,,,,
+Whip,Cursed,Cursed Whip,,,,1-2,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack IV,,,8 Classes,Palace of the Dead,,,,,
+1H Spellbook,Crafted,Biblion Anatomiae,10 Crushing,,15 Human,1,5,10,1,,15,,-5,,,,,10,5,6,,,,,,Spell Range +3,,8 Classes,,Transcription,Parchment x2,Ink x1,Gold Leaf x1,
+1H Spellbook,Crafted,Biblion Teratos,10 Crushing,,15 Beast,1,5,10,1,,15,,-5,,,,,10,5,6,,,,,,Spell Range +3,,8 Classes,,Transcription,Parchment x2,Ink x1,Gold Leaf x1,
+1H Spellbook,Crafted,Biblion Herpetou,10 Crushing,,15 Reptile,1,5,10,1,,15,,-5,,,,,10,5,6,,,,,,Spell Range +3,,8 Classes,,Transcription,Parchment x2,Ink x1,Gold Leaf x1,
+1H Spellbook,Crafted,Biblion Drakontos,10 Crushing,,15 Dragon,1,5,10,1,,15,,-5,,,,,10,5,6,,,,,,Spell Range +3,,8 Classes,,Transcription,Parchment x2,Ink x1,Gold Leaf x1,
+1H Spellbook,Crafted,Biblion Sacri,10 Crushing,,15 Divine,1,5,10,1,,15,,-5,,,,,10,5,6,,,,,,Spell Range +3,,8 Classes,,Transcription,Parchment x2,Ink x1,Gold Leaf x1,
+1H Spellbook,Crafted,Biblion Daemonis,10 Crushing,,15 Umbra,1,5,10,1,,15,,-5,,,,,10,5,6,,,,,,Spell Range +3,,8 Classes,,Transcription,Parchment x2,Ink x1,Gold Leaf x1,
+1H Spellbook,Crafted,Biblion Spiritus,10 Crushing,,15 Faerie,1,5,10,1,,15,,-5,,,,,10,5,6,,,,,,Spell Range +3,,8 Classes,,Transcription,Parchment x2,Ink x1,Gold Leaf x1,
+1H Spellbook,Crafted,Biblion Thanatos,10 Crushing,,15 Phantom,1,5,10,1,,15,,-5,,,,,10,5,6,,,,,,Spell Range +3,,8 Classes,,Transcription,Parchment x2,Ink x1,Gold Leaf x1,
+1H Spellbook,Crafted,Biblion Pupparis,10 Crushing,,15 Golem,1,5,10,1,,15,,-5,,,,,10,5,6,,,,,,Spell Range +3,,8 Classes,,Transcription,Parchment x2,Ink x1,Gold Leaf x1,
+2H Spellbook,Relic,Gran Grimoire,30 Crushing,25 Dark,,1,9,16,1,30,5,5,,10,3,,,14,14,4,,,,MP Charge (100) x3,Counterattack III,Spell Range +5,,8 Classes,Palace of the Dead,,,,,
+2H Spellbook,Cursed,Cursed Spellbook,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,,Spell Range +5,,8 Classes,Palace of the Dead,,,,,
+1H Instrument,Crafted,Pandeiro +1,1 Crushing,,,1,4,19,44,,15,,,,,,,,2,,,,,Ardent Conga x5,Parry II,,,Songstress,,Musical Instruments I,Pandeiro x1,Beasthide x1,Birnewood x1,Steel Ingot x1
+2H Instrument,Rare,Bolon,2 Crushing,,,1,6,27,53,,10,,,1,,,,,3,,,,,Weakening Joropo x5,Counterattack II,,,Songstress,Ruins of San Bronsa,,,,,
+2H Instrument,Rare,Cavaquinho,3 Crushing,,,1,7,30,71,,20,,,,2,,,,4,,,,,Taunting Mambo x5,Counterattack II,,,Songstress,Ruins of San Bronsa,,,,,
+2H Instrument,Crafted,Bolon +1,2 Crushing,,,1,6,28,62,,10,,,1,,,,,3,,,,,Weakening Joropo x5,Counterattack II,,,Songstress,,Musical Instruments I,Bolon x1,Beasthide x1,Ananawood x1,Steel Ingot x1
+2H Instrument,Crafted,Cavaquinho +1,3 Crushing,,,1,8,32,80,,20,,,,2,,,,4,,,,,Taunting Mambo x5,Counterattack II,,,Songstress,,Musical Instruments II,Cavaquinho x1,Baobawood x1,Steel Ingot x1,Golden Ingot x1
+2H Instrument,Relic,Gerza's Atabaque,19 Crushing,30 Fire,,1,8,34,89,,15,,4,,,,,,5,,,,,Stirring Folclore x5,Counterattack II,,,Songstress,Palace of the Dead,,,,,
+2H Instrument,Relic,Rabana's Kemenche,19 Crushing,30 Earth,,1,8,36,98,,23,,3,2,,,,,6,,,,,Somber Chacarera x5,Counterattack II,,,Songstress,Palace of the Dead,,,,,
+2H Instrument,Relic,Rabana's Tanbur,20 Crushing,30 Dark,,1,8,37,107,5,16,,,1,,,2,,8,,,,,Escalating Sanat x5,Counterattack II,,,Songstress,Ruins of San Bronsa,,,,,
+2H Instrument,Relic,Livela's Harp,20 Crushing,30 Light,,1,9,39,116,,21,,,,,3,,,10,5,,,,Poised Arabesque x5,Counterattack II,,Anti-Undead,Songstress,Ruins of San Bronsa,,,,,
+2H Instrument,Cursed,Cursed Instrument,,,,1,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack II,,,Songstress,Palace of the Dead,,,,,
+Blowgun,Crafted,Stundart Blowgun,9 Piercing,,5 Reptile,2-4,5,22,35,,,15,,,8,6,8,,,,,Stunned,30%,,,,,5 Classes,,Ways of the Gerges,Gerges Blowgun x1,Iron Ingot x1,Nightshade Extract x1,Paralytic Wave x1
+Blowgun,Crafted,Wortdart Blowgun,9 Piercing,,5 Reptile,2-4,5,22,37,,,10,2,1,10,8,3,,,,,Charmed,20%,,,,,5 Classes,,Ways of the Gerges,Gerges Blowgun x1,Iron Ingot x1,Nightshade Extract x1,Charm x1
+Blowgun,Crafted,Baldur Blowgun,9 Piercing,,5 Umbra,3-5,6,25,45,4,,-1,5,2,1,,,8,,3,,,,,,,,5 Classes,,Ways of the Gerges,Silver Ingot x1,Baldur Ingot x2,Golden Ingot x1,-
+Blowgun,Crafted,Frogdart Blowgun,10 Piercing,,5 Reptile,2-4,6,23,39,,,,,,9,7,6,,2,2,,Poisoned,40%,,,,,5 Classes,,Ways of the Gerges,Gerges Blowgun x1,Iron Ingot x1,Nightshade Extract x1,Poison Cloud x1
+Blowgun,Crafted,Mutedart Blowgun,10 Piercing,,5 Reptile,2-4,6,24,41,,,,,,10,6,4,3,1,,,Silenced,30%,,,,,5 Classes,,Ways of the Gerges,Gerges Blowgun x1,Iron Ingot x1,Nightshade Extract x1,Birnewood x1
+Blowgun,Crafted,Petridart Blowgun,11 Piercing,,5 Reptile,3-5,6,24,43,,,,15,6,,,4,,,,,Petrified,20%,,,,,5 Classes,,Ways of the Gerges,Gerges Blowgun x1,Iron Ingot x1,Nightshade Extract x1,Petriburst x1
+Blowgun,Crafted,Damascus Blowgun,12 Piercing,,5 Golem,3-5,8,33,69,15,,,,8,,6,8,,,,,,,,,,,5 Classes,,Ranged Weapons II,Baldur Blowgun x1,Wootz Steel x1,Golden Ingot x1,Platinum Ingot x1
+Blowgun,Relic,Femakk's Blowgun,28 Piercing,30 Light,25 Phantom,3-5,9,40,89,,14,,,,6,7,,,4,6,,,,Spiritsurge III x3,,,Anti-Undead,5 Classes,Palace of the Dead,,,,,
+Blowgun,Relic,Rahula,30 Piercing,30 Dark,30 Human,3-5,11,51,123,105,5,,15,5,16,7,6,11,13,14,Blowguns +30,,,Meteor Strike IV x3,,,,5 Classes,Ruins of San Bronsa,,,,,
+Blowgun,Cursed,Cursed Blowgun,,,,3-4,,,,,,,,,,,,,,,,,,Snapdragon x1,,,,5 Classes,Palace of the Dead,,,,,
+1H Bow,Crafted,Shortbow +1,12 Piercing,,,3-6,4,18,42,,,,,,1,,2,,,,,Stunned,20%,,,,,11 Classes,,Ranged Weapons I,Shortbow x1,Toneriwood x2,Hempen Thread x1,-
+1H Bow,Crafted,Baldur Bow +1,13 Piercing,,5 Golem,3-6,6,21,57,,5,-1,,2,1,,,4,,,,Silenced,20%,,,,Anti-Undead,11 Classes,,Ranged Weapons II,Baldur Bow x1,Silver Ingot x1,Baldur Ingot x1,Hempen Thread x1
+1H Bow,Crafted,Damascus Bow +1,14 Piercing,,10 Golem,3-6,6,26,81,5,,,,5,,,,,4,1,,Stunned,20%,,,,,11 Classes,,The Bow,Damascus Bow x1,Steel Ingot x1,Wootz Steel x2,-
+1H Bow,Crafted,Ixquimilli's Bow,15 Piercing,15 Ice,,5-8,9,30,99,2,,,,,5,,,1,,5,,,,,Counterattack III,,,11 Classes,,The Bow,Cupido Bow x1,Steel Ingot x1,Wootz Steel x1,Ice Krystallos x1
+1H Bow,Crafted,Garuda Bow,15 Piercing,15 Air,15 Beast,6-9,9,32,108,,,,,4,1,,,,,,,Air Averse,20%,,Counterattack III,,,11 Classes,,Bow Enchiridion,Ixquimilli's Bow x1,Enchanted Feather x1,Wootz Steel x1,Gale Orb x1
+1H Bow,Crafted,Indra's Bow,16 Piercing,15 Lightning,15 Reptile,4-7,10,33,117,,,,5,,2,,,1,1,,,Lightning Averse,20%,,Counterattack III,,,11 Classes,,Bow Enchiridion,Garuda Bow x1,Baldur Ingot x1,Wootz Steel x1,Storm Orb x1
+2H Bow,Crafted,Great Bow +1,12 Piercing,,,4-7,6,25,47,,,,,,2,,,,,,,,,,Counterattack I,,,3 Classes,,Ranged Weapons I,Great Bow x1,Toneriwood x1,Beast Horn x1,Hempen Thread x1
+2H Bow,Crafted,Longbow +1,13 Piercing,,5 Reptile,5-8,6,27,53,,,,1,-1,2,1,,,,,,,,,Counterattack I,,,3 Classes,,Ranged Weapons I,Longbow x1,Birnewood x1,Iron Ingot x1,Hempen Thread x1
+2H Bow,Crafted,Composite Bow +1,14 Piercing,,,4-7,8,30,71,,,,,,2,1,,,,,,,,,Counterattack II,,,3 Classes,,Ranged Weapons II,Composite Bow x1,Iron Ingot x1,Steel Ingot x2,-
+2H Bow,Crafted,Siege Bow +1,14 Piercing,,,5-8,8,32,80,,,,4,,,,2,,,,,,,,Counterattack II,,,3 Classes,,Ranged Weapons II,Siege Bow x1,Iron Ingot x1,Steel Ingot x2,-
+2H Bow,Crafted,Cupido Bow,14 Piercing,,,4-7,8,34,90,,,,3,,2,1,,,,,,Charmed,10%,,Counterattack III,,,3 Classes,,The Bow,Crescente x1,Steel Ingot x1,Golden Ingot x1,Fire Krystallos x1
+2H Bow,Rare,Crescente,12 Piercing,,,4-7,8,33,85,,,,3,,2,1,,,,,,,,,Counterattack III,,,3 Classes,Palace of the Dead,,,,,
+2H Bow,Relic,Permafrost Bow,28 Piercing,22 Ice,,5-8,8,35,94,2,,,,,5,,,1,,5,,,,,Counterattack III,,,3 Classes,Palace of the Dead,,,,,
+2H Bow,Relic,Tempest Bow,28 Piercing,22 Air,25 Beast,6-9,9,37,103,,,,,4,1,,,,,,,,,,Counterattack III,,,3 Classes,Palace of the Dead,,,,,
+2H Bow,Relic,Thunder Bow,29 Piercing,22 Lightning,25 Reptile,4-7,9,38,112,,,,5,,2,,,1,1,,,,,,Counterattack III,,,3 Classes,Palace of the Dead,,,,,
+2H Bow,Relic,Brimstone Bow,30 Piercing,30 Fire,30 Human,5-8,10,40,120,,,,3,7,2,,,,3,1,,Fire Averse,20%,,Counterattack III,,,3 Classes,Palace of the Dead,,,,,
+2H Bow,Relic,Sirocco Bow,30 Piercing,30 Earth,,5-8,10,41,123,5,,,,9,3,,4,,,,,Earth Averse,20%,,Counterattack III,,,3 Classes,Palace of the Dead,,,,,
+2H Bow,Relic,Ji'ygla's Bow,31 Piercing,30 Dark,,6-9,11,41,126,,,,1,,4,,2,3,,5,,Dark Averse,20%,,Counterattack III,,Ji'ygla Set,3 Classes,Palace of the Dead,,,,,
+2H Bow,Relic,Centeotl's Rib,31 Piercing,30 Water,30 Dragon,6-9,11,42,129,10,,,4,,4,3,4,,,5,,Water Averse,20%,Acid Rain III x3,Counterattack III,,,3 Classes,Ruins of San Bronsa,,,,,
+2H Bow,Relic,Pajra,32 Piercing,30 Light,30 Phantom,6-9,11,43,137,100,,,11,11,7,16,6,5,13,6,Bows +30,Light Averse,20%,,Counterattack III,,Anti-Undead,3 Classes,Ruins of San Bronsa,,,,,
+2H Bow,Cursed,Cursed Bow,,,,3-8,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack III,,,3 Classes,Palace of the Dead,,,,,
+1H Crossbow,Crafted,Crossbow +1,13 Piercing,,,3-6,4,19,45,,,,,,,2,,,,,,,,,,,,17 Classes,,Ranged Weapons I,Crossbow x1,Toneriwood x2,Bronze Ingot x1,
+1H Crossbow,Crafted,Baldur Crossbow +1,13 Piercing,,5 Divine,3-6,6,22,59,,5,-1,,2,1,,,4,,,,Silenced,20%,,,,Anti-Undead,17 Classes,,Ranged Weapons II,Baldur Crossbow x1,Silver Ingot x1,Baldur Ingot x2,
+1H Crossbow,Crafted,Damascus Crossbow +1,14 Piercing,,5 Golem,3-6,7,28,91,,,,,,4,,1,,,2,,Stunned,20%,,,,,17 Classes,,The Crossbow,Damascus Crossbow x1,Steel Ingot x1,Wootz Steel x2,
+2H Crossbow,Crafted,Stonebow +1,14 Crushing,,,3-6,6,26,49,,,,3,1,,,,,,,,,,,Counterattack I,,,7 Classes,,Ranged Weapons I,Stonebow x1,Birnewood x1,Bronze Ingot x1,Inferior Ore x1
+2H Crossbow,Crafted,Bowgun +1,14 Piercing,,5 Beast,4-7,7,27,56,6,,,2,,,,2,,,1,,Stunned,20%,,Counterattack I,,,7 Classes,,Ranged Weapons I,Bowgun x1,Birnewood x1,Bronze Ingot x1,Iron Ingot x1
+2H Crossbow,Crafted,Heavy Crossbow +1,13 Piercing,,,4-7,8,31,73,3,,,3,,2,,,,,2,,,,,Counterattack II,,,7 Classes,,Ranged Weapons II,Heavy Crossbow x1,Iron Ingot x2,Steel Ingot x1,-
+2H Crossbow,Crafted,Arbalest +1,14 Piercing,,,4-7,8,32,82,,,,,4,,,,,5,,,,,,Counterattack II,,,7 Classes,,Ranged Weapons II,Arbalest x1,Iron Ingot x1,Steel Ingot x2,-
+2H Crossbow,Crafted,Steelbow +1,14 Crushing,,,5-8,8,34,91,3,,,1,1,,2,,,,,,,,,Counterattack II,,,7 Classes,,Ranged Weapons II,Steelbow x1,Steel Ingot x3,-,-
+2H Crossbow,Crafted,Al-iklil,15 Piercing,5 Light,10 Umbra,5-8,9,36,100,5,,,1,2,,,,1,,,,Light Averse,20%,,Counterattack III,,Anti-Undead,7 Classes,,Crossbow Enchiridion,Damascus Crossbow +1 x1,Wootz Steel x1,Golden Ingot x1,Radiant Orb x1
+2H Crossbow,Crafted,Daedalus Bowgun,20 Piercing,,,5-8,10,38,109,,,,5,,1,,2,,,,,,,,Counterattack III,,,7 Classes,,Secrets of the Master,Al-iklil x1,Daedalus Pinion x1,Daedalus Rack x1,Orichalcum x1
+2H Crossbow,Relic,Roodbow,28 Piercing,20 Light,20 Phantom,4-7,8,35,95,5,,,1,2,,,,1,,,,Light Averse,20%,,Counterattack III,,Anti-Undead,7 Classes,Palace of the Dead,,,,,
+2H Crossbow,Relic,Keening Bowgun,28 Piercing,,25 Beast,5-7,9,37,104,,,,5,,1,,2,,,,,,,,Counterattack III,,,7 Classes,Palace of the Dead,,,,,
+2H Crossbow,Relic,Asmak,29 Piercing,25 Water,25 Dragon,5-8,9,39,114,,,,,3,4,,,2,2,,,Water Averse,20%,Acid Rain III x3,Counterattack III,,,7 Classes,Palace of the Dead,,,,,
+2H Crossbow,Relic,Shams,30 Piercing,25 Fire,,5-8,10,39,116,6,,,5,,5,,1,,,,,Fire Averse,20%,,Counterattack III,,,7 Classes,Palace of the Dead,,,,,
+2H Crossbow,Relic,Leilah,29 Piercing,25 Dark,,5-8,10,40,119,,,-5,2,5,,4,,,,3,,Dark Averse,20%,,Counterattack III,,,7 Classes,Palace of the Dead,,,,,
+2H Crossbow,Relic,Khalmid,31 Piercing,25 Earth,25 Reptile,5-8,11,40,120,10,,,3,1,6,,,,5,,,Earth Averse,20%,,Counterattack III,,,7 Classes,Palace of the Dead,,,,,
+2H Crossbow,Relic,Ysaar,31 Piercing,30 Air,,5-8,11,41,124,,,,5,8,2,,,3,,,,Air Averse,20%,,Counterattack III,,,7 Classes,Palace of the Dead,,,,,
+2H Crossbow,Relic,Barad,32 Piercing,30 Ice,,5-8,11,42,128,12,,,2,6,,7,2,,,2,,Ice Averse,20%,,Counterattack III,,,7 Classes,Ruins of San Bronsa,,,,,
+2H Crossbow,Relic,Raed,32 Piercing,30 Lightning,30 Beast,5-8,11,43,134,,,,5,5,3,,4,,5,,,Lightning Averse,20%,,Counterattack III,,,7 Classes,Ruins of San Bronsa,,,,,
+2H Crossbow,Cursed,Cursed Crossbow,,,,3-7,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack III,,,7 Classes,Palace of the Dead,,,,,
+1H Fusil,Crafted,Rimfire,11 Piercing,,,1-4,6,26,80,2,,,,,3,,,,,,,,,,,,,2 Classes,,The Fusil,Steel Ingot x2,Blackpowder x1,Birnewood x1,-
+1H Fusil,Crafted,Rimfire +1,13 Piercing,,,1-4,6,27,84,2,,,,,3,,,,,,,,,,,,,2 Classes,,Fusil Enchiridion,Rimfire x1,Wootz Steel x1,Blackpowder x1,Beast Horn x1
+1H Fusil,Relic,Petronel,33 Piercing,,,3-5,8,33,115,,,,3,,3,,,,,,,,,,,,,2 Classes,Palace of the Dead,,,,,
+1H Fusil,Relic,Snub Fusil,35 Piercing,,,1-4,10,38,140,10,,,4,,6,4,,,,1,,,,,,,,2 Classes,Palace of the Dead,,,,,
+2H Fusil,Crafted,Commander's Gun,13 Piercing,,,4-7,9,36,100,,,,,,1,,,,5,3,,,,,Counterattack II,,,2 Classes,,The Fusil,Steel Ingot x2,Blackpowder x1,Ananawood x1,-
+2H Fusil,Crafted,Commander's Gun +1,15 Piercing,,,4-7,10,38,110,,,,,,1,,,,5,3,,,,,Counterattack II,,,2 Classes,,Fusil Enchiridion,Commander's Gun x1,Wootz Steel x1,Blackpowder x1,Wyrm Horn x1
+2H Fusil,Crafted,Musket,15 Piercing,,,5-8,10,40,120,8,,,1,,2,,,,,,,,,,Counterattack II,,,2 Classes,,The Fusil,Steel Ingot x2,Blackpowder x1,Baobawood x1,-
+2H Fusil,Crafted,Musket +1,17 Piercing,,,5-8,11,42,130,8,,,1,,2,,,,,,,,,,Counterattack II,,,2 Classes,,Fusil Enchiridion,Musket x1,Wootz Steel x1,Blackpowder x1,Unicorn Horn x1
+2H Fusil,Relic,Banduq-i-chaqmaqi,34 Piercing,,,5-8,12,48,160,5,,,5,,3,,2,,2,,,,,,Counterattack III,,,2 Classes,Palace of the Dead,,,,,
+2H Fusil,Relic,Longgun,36 Piercing,,,6-9,13,52,180,9,,,5,,5,,3,,2,,,,,,Counterattack III,,,2 Classes,Ruins of San Bronsa,,,,,
+2H Fusil,Cursed,Cursed Fusil,,,,3-9,,,,,,,,,,,,,,,,,,Snapdragon x1,Counterattack II,,,2 Classes,Palace of the Dead,,,,,

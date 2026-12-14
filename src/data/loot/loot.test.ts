@@ -5,9 +5,13 @@ import {
   findsById,
   isBestRate,
   lootRows,
+  GEAR_ATTRS,
+  type GearData,
   type LootBattle,
 } from '@/data/loot'
 import { CSV_COLUMNS, fromCsv, itemCategories, parseCsv, toCsv, type DungeonMeta } from './csv'
+import { buildGear } from './equipment'
+import gearJson from './generated/gear.json'
 import { withoutFiller } from './items'
 import { newCatalogue, parseDungeon, type DungeonConfig } from './parse'
 
@@ -508,5 +512,80 @@ describe('the CSV files', () => {
     expect(() => read('Thing,relic,sheet\nThing,misc,guess')).toThrow(
       /line 3: "Thing" is listed twice/,
     )
+  })
+})
+
+describe('the equipment data', () => {
+  const equipmentFiles = import.meta.glob<string>('../../../docs/reference/equipment/*.csv', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  })
+  const file = (name: string) => equipmentFiles[`../../../docs/reference/equipment/${name}.csv`]
+  const gear = gearJson as unknown as GearData
+
+  it('is what the generated gear was built from', () => {
+    const items = finds.map(({ id, name, category }) => ({ id, name, category }))
+    const built = buildGear(
+      { weapons: file('weapons'), armour: file('armour'), sets: file('sets') },
+      items,
+    )
+    expect(built).toEqual(gear)
+  })
+
+  it('covers every relic and cursed weapon, and gives the tables their type', () => {
+    for (const item of finds.filter((i) => i.category === 'relic' || i.category === 'cursed')) {
+      expect(gear.items[item.id], item.name).toBeDefined()
+      expect(item.type, item.name).toBe(gear.items[item.id].type)
+    }
+  })
+
+  it('refers only to items and sets that exist', () => {
+    const refs = [
+      ...Object.values(gear.sets).flatMap((s) => s.pieces),
+      ...Object.values(gear.usedIn).flat(),
+    ]
+    for (const ref of refs.filter((r) => r.id)) expect(findsById[ref.id!], ref.name).toBeDefined()
+    for (const [id, g] of Object.entries(gear.items))
+      if (g.set) expect(gear.sets[g.set], id).toBeDefined()
+  })
+
+  it('reads a row as the drawer shows it', () => {
+    const aegis = gear.items.aegis
+    expect(aegis).toMatchObject({ slot: 'armour', type: 'Shield', rarity: 'Relic', classes: 8 })
+    expect(aegis.lead).toEqual(['DEF', 37])
+    expect(aegis.meta).toEqual([
+      ['ATK', 55],
+      ['Range', 1],
+      ['WT', 5],
+      ['RT', 21],
+    ])
+    // Every attribute keeps its place, null where the item has none.
+    expect(aegis.attrs).toHaveLength(GEAR_ATTRS.length)
+    expect(aegis.attrs[GEAR_ATTRS.indexOf('RES')]).toBe(10)
+    expect(aegis.attrs[GEAR_ATTRS.indexOf('STR')]).toBeNull()
+    expect(aegis.bonus).toEqual(['Crushing 8', 'Light 15'])
+    expect(aegis.resist?.physical).toEqual([
+      ['Crush', 18],
+      ['Slash', 17],
+      ['Pierce', 12],
+    ])
+    // The infliction rate goes with its effect, as a percentage.
+    expect(gear.items['ogre-blade'].effects).toContainEqual(['On hit', 'Dark Averse (20%)'])
+    expect(gear.items['ogre-blade'].set).toBe('ogre')
+  })
+
+  it('stops on a name that doesn’t add up', () => {
+    const items = finds.map(({ id, name, category }) => ({ id, name, category }))
+    const files = { weapons: file('weapons'), armour: file('armour'), sets: file('sets') }
+    expect(() =>
+      buildGear(
+        { ...files, weapons: files.weapons.replace(',Aqua Hammer,', ',Aqua Hamer,') },
+        items,
+      ),
+    ).toThrow(/relic "Aqua Hammer" has no row/)
+    expect(() =>
+      buildGear({ ...files, sets: files.sets.replace('Ogre Helm;', 'Ogre Hat;') }, items),
+    ).toThrow(/"Ogre Hat" \(Ogre\) isn't in the equipment sheet/)
   })
 })

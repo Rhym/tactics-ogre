@@ -1,8 +1,9 @@
 import { SearchIcon, StarIcon, XIcon } from 'lucide-react'
-import { useDeferredValue, useMemo, useState, type ReactNode } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router'
+import { lazy, Suspense, useDeferredValue, useMemo, useState, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { BackToTop } from '@/components/BackToTop'
 import { FilterGroup, filterChipClass } from '@/components/FilterGroup'
+import { clickedItem } from '@/components/loot/itemClick'
 import { FloorView, ItemView } from '@/components/loot/LootTables'
 import { tintVariants } from '@/components/loot/tint'
 import { Button } from '@/components/ui/button'
@@ -27,6 +28,22 @@ import {
 const OWN = { loot: true }
 
 /**
+ * What the page keeps with an open item's entry in the history. `depth` counts the drawer's own
+ * entries, so closing can step back past all of them; `deep` says the drawer was opened by a
+ * link from elsewhere, so there is nothing of the page's behind it to step back to; `from` is
+ * the item a tap-through came from.
+ */
+interface LootState {
+  loot: true
+  depth?: number
+  deep?: boolean
+  from?: string
+}
+
+/** The item drawer and its stats load on their own, once a finger or the focus nears an item. */
+const ItemSheet = lazy(() => import('@/components/loot/ItemSheet'))
+
+/**
  * The page keeps what it's showing in the address (`/loot?q=boreas&view=item`), so a refresh or
  * a link brings it back. Its own state leads and the address follows; arriving by a link or the
  * nav starts it again from the address, which is what the key is for.
@@ -41,6 +58,8 @@ export function LootPage() {
 
 function Loot() {
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
+  const history = (useLocation().state ?? {}) as Partial<LootState>
   const [query, setQuery] = useState(() => parseQuery(params))
   // Typing stays quick: the tables catch up a moment behind the search box.
   const shown = useDeferredValue(query)
@@ -52,6 +71,42 @@ function Loot() {
   )
   const items = useMemo(() => (shown.view === 'item' ? groupByItem(rows) : []), [rows, shown])
   const mark = useMemo(() => markPattern(shown.q), [shown.q])
+
+  // The open item lives in the address (`?item=balmung`), so Back closes the drawer and a link
+  // can open it. The tables never read it: they are memoised, and the drawer re-renders alone.
+  const itemId = params.get('item')
+  const [sheetWanted, setSheetWanted] = useState(itemId !== null)
+  const wantSheet = () => setSheetWanted(true)
+  const itemHref = useMemo(() => {
+    const base = queryParams(shown).toString()
+    return (id: string) => `/loot?${base ? `${base}&` : ''}item=${encodeURIComponent(id)}`
+  }, [shown])
+
+  function openItem(id: string) {
+    const next = new URLSearchParams(params)
+    next.set('item', id)
+    const state: LootState =
+      itemId === null
+        ? { loot: true, depth: 1 }
+        : {
+            loot: true,
+            depth: (history.depth ?? 0) + 1,
+            // Opened by a link from elsewhere when the item before had no depth of its own.
+            deep: history.deep ?? !history.depth,
+            from: itemId,
+          }
+    navigate({ search: `?${next}` }, { state })
+  }
+
+  function closeItem() {
+    if (history.depth && !history.deep) {
+      navigate(-history.depth)
+      return
+    }
+    const next = new URLSearchParams(params)
+    next.delete('item')
+    setParams(next, { replace: true, state: OWN })
+  }
 
   function update(patch: Partial<LootQuery>) {
     const next = { ...query, ...patch }
@@ -161,21 +216,45 @@ function Loot() {
         )}
       </div>
 
-      {nothing ? (
-        <div className="banner-card space-y-3 p-4 text-sm">
-          <p>Nothing in the tables matches that.</p>
-          <Button
-            variant="outline"
-            className="border-banner-ink/50 bg-transparent text-banner-ink hover:bg-banner-ink/10 hover:text-banner-ink"
-            onClick={() => update({ ...emptyQuery, view: query.view })}
-          >
-            Clear search and filters
-          </Button>
-        </div>
-      ) : shown.view === 'item' ? (
-        <ItemView groups={items} bare={shown.dungeon !== ''} mark={mark} />
-      ) : (
-        <FloorView groups={floors} notes={!isSearching(shown)} mark={mark} />
+      {/* One click handler for every item link in the tables; see clickedItem. */}
+      <div
+        className="space-y-4"
+        onClick={(e) => {
+          const id = clickedItem(e)
+          if (id) openItem(id)
+        }}
+        onPointerDown={wantSheet}
+        onFocus={wantSheet}
+      >
+        {nothing ? (
+          <div className="banner-card space-y-3 p-4 text-sm">
+            <p>Nothing in the tables matches that.</p>
+            <Button
+              variant="outline"
+              className="border-banner-ink/50 bg-transparent text-banner-ink hover:bg-banner-ink/10 hover:text-banner-ink"
+              onClick={() => update({ ...emptyQuery, view: query.view })}
+            >
+              Clear search and filters
+            </Button>
+          </div>
+        ) : shown.view === 'item' ? (
+          <ItemView groups={items} bare={shown.dungeon !== ''} mark={mark} itemHref={itemHref} />
+        ) : (
+          <FloorView groups={floors} notes={!isSearching(shown)} mark={mark} itemHref={itemHref} />
+        )}
+      </div>
+
+      {(sheetWanted || itemId !== null) && (
+        <Suspense fallback={null}>
+          <ItemSheet
+            itemId={itemId}
+            backId={itemId === null ? undefined : history.from}
+            itemHref={itemHref}
+            onOpen={openItem}
+            onBack={() => navigate(-1)}
+            onClose={closeItem}
+          />
+        </Suspense>
       )}
 
       <p className="text-xs text-pretty text-ink-muted">

@@ -32,7 +32,8 @@
  {
   "id": "aegis",
   "name": "Aegis",
-  "category": "relic"
+  "category": "relic",
+  "type": "Shield"
  },
  {
   "id": "aeroflux",
@@ -47,27 +48,32 @@
  {
   "id": "aganista-lightcoat",
   "name": "Aganista Lightcoat",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "alluring-boots",
   "name": "Alluring Boots",
-  "category": "misc"
+  "category": "misc",
+  "type": "Legguard"
  },
  {
   "id": "alluring-corset",
   "name": "Alluring Corset",
-  "category": "misc"
+  "category": "misc",
+  "type": "Body Armor"
  },
  {
   "id": "alluring-dress",
   "name": "Alluring Dress",
-  "category": "misc"
+  "category": "misc",
+  "type": "Body Armor"
  },
  {
   "id": "alluring-highboots",
   "name": "Alluring Highboots",
-  "category": "misc"
+  "category": "misc",
+  "type": "Legguard"
  },
  {
   "id": "ancient-bone",
@@ -87,7 +93,8 @@
  {
   "id": "aqua-hammer",
   "name": "Aqua Hammer",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Hammer"
  },
  {
   "id": "aquablast-iv",
@@ -107,17 +114,20 @@
  {
   "id": "asmak",
   "name": "Asmak",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Crossbow"
  },
  {
   "id": "assassin-blade",
   "name": "Assassin Blade",
-  "category": "relic"
+  "category": "relic",
+  "type": "Dagger"
  },
  {
   "id": "asura",
   "name": "Asura",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Katana"
  },
  {
   "id": "avalanche-iv",
@@ -125,39 +135,44 @@
   "category": "spell"
  },
  {
-  "id": "axe",
-  "name": "Axe",
-  "category": "recipe"
- },
- {
   "id": "axe-enchiridion",
   "name": "Axe Enchiridion",
   "category": "recipe"
  },
  {
+  "id": "axe-spear-hammer",
+  "name": "Axe, Spear & Hammer",
+  "category": "recipe"
+ },
+ {
   "id": "bakasura",
   "name": "Bakasura",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Katana"
  },
  {
   "id": "banduq-i-chaqmaqi",
   "name": "Banduq-i-chaqmaqi",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Fusil"
  },
  {
   "id": "barad",
   "name": "Barad",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Crossbow"
  },
  {
   "id": "beadbound-blade",
   "name": "Beadbound Blade",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Katana"
  },
  {
   "id": "bentisca",
   "name": "Bentisca",
-  "category": "relic"
+  "category": "relic",
+  "type": "Spear"
  },
  {
   "id": "black-irons-mark",
@@ -177,7 +192,8 @@
  {
   "id": "bolon",
   "name": "Bolon",
-  "category": "misc"
+  "category": "misc",
+  "type": "2H Instrument"
  },
  {
   "id": "book-of-the-dead",
@@ -187,7 +203,8 @@
  {
   "id": "boreas",
   "name": "Boreas",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Axe"
  },
  {
   "id": "bow-enchiridion",
@@ -197,22 +214,26 @@
  {
   "id": "brimstone-bow",
   "name": "Brimstone Bow",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Bow"
  },
  {
   "id": "cat-o-nine-tails",
   "name": "Cat o’ Nine Tails",
-  "category": "relic"
+  "category": "relic",
+  "type": "Whip"
  },
  {
   "id": "cavaquinho",
   "name": "Cavaquinho",
-  "category": "misc"
+  "category": "misc",
+  "type": "2H Instrument"
  },
  {
   "id": "centeotls-rib",
   "name": "Centeotl’s Rib",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Bow"
  },
  {
   "id": "chiefs-mark",
@@ -227,7 +248,8 @@
  {
   "id": "cloud-shoes",
   "name": "Cloud Shoes",
-  "category": "misc"
+  "category": "misc",
+  "type": "Legguard"
  },
  {
   "id": "codex-of-jewelry-iii",
@@ -252,17 +274,20 @@
  {
   "id": "crescent-sword",
   "name": "Crescent Sword",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Katana"
  },
  {
   "id": "crescente",
   "name": "Crescente",
-  "category": "misc"
+  "category": "misc",
+  "type": "2H Bow"
  },
  {
   "id": "crest-of-fire",
   "name": "Crest of Fire",
-  "category": "unique"
+  "category": "unique",
+  "type": "Jewelry"
  },
  {
   "id": "crossbow-enchiridion",
@@ -292,87 +317,104 @@
  {
   "id": "cursed-1h-katana",
   "name": "Cursed 1H Katana",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "1H Katana"
  },
  {
   "id": "cursed-1h-sword",
   "name": "Cursed 1H Sword",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "1H Sword"
  },
  {
   "id": "cursed-2h-katana",
   "name": "Cursed 2H Katana",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Katana"
  },
  {
   "id": "cursed-2h-sword",
   "name": "Cursed 2H Sword",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Sword"
  },
  {
   "id": "cursed-axe",
   "name": "Cursed Axe",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Axe"
  },
  {
   "id": "cursed-blowgun",
   "name": "Cursed Blowgun",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "Blowgun"
  },
  {
   "id": "cursed-bow",
   "name": "Cursed Bow",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Bow"
  },
  {
   "id": "cursed-crossbow",
   "name": "Cursed Crossbow",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Crossbow"
  },
  {
   "id": "cursed-cudgel",
   "name": "Cursed Cudgel",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Cudgel"
  },
  {
   "id": "cursed-dagger",
   "name": "Cursed Dagger",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "Dagger"
  },
  {
   "id": "cursed-fist",
   "name": "Cursed Fist",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "Fist"
  },
  {
   "id": "cursed-fusil",
   "name": "Cursed Fusil",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Fusil"
  },
  {
   "id": "cursed-hammer",
   "name": "Cursed Hammer",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Hammer"
  },
  {
   "id": "cursed-instrument",
   "name": "Cursed Instrument",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Instrument"
  },
  {
   "id": "cursed-spear",
   "name": "Cursed Spear",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "Spear"
  },
  {
   "id": "cursed-spellbook",
   "name": "Cursed Spellbook",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "2H Spellbook"
  },
  {
   "id": "cursed-whip",
   "name": "Cursed Whip",
-  "category": "cursed"
+  "category": "cursed",
+  "type": "Whip"
  },
  {
   "id": "daedalus-pinion",
@@ -387,7 +429,8 @@
  {
   "id": "dagdas-hammer",
   "name": "Dagda’s Hammer",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Hammer"
  },
  {
   "id": "dagger-enchiridion",
@@ -397,7 +440,8 @@
  {
   "id": "dark-spear",
   "name": "Dark Spear",
-  "category": "relic"
+  "category": "relic",
+  "type": "Spear"
  },
  {
   "id": "deadshot-iv",
@@ -417,7 +461,8 @@
  {
   "id": "dragon-scale",
   "name": "Dragon Scale",
-  "category": "relic"
+  "category": "relic",
+  "type": "Shield"
  },
  {
   "id": "dread-vapor",
@@ -432,12 +477,14 @@
  {
   "id": "durandal",
   "name": "Durandal",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Sword"
  },
  {
   "id": "earthen-greaves",
   "name": "Earthen Greaves",
-  "category": "relic"
+  "category": "relic",
+  "type": "Legguard"
  },
  {
   "id": "earthquake",
@@ -467,22 +514,26 @@
  {
   "id": "euros",
   "name": "Euros",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Hammer"
  },
  {
   "id": "fafnirs-heart",
   "name": "Fafnir’s Heart",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Sword"
  },
  {
   "id": "falcon-feathercoat",
   "name": "Falcon Feathercoat",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "falcon-mail",
   "name": "Falcon Mail",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "familiars-mark",
@@ -492,12 +543,14 @@
  {
   "id": "femakks-blowgun",
   "name": "Femakk’s Blowgun",
-  "category": "relic"
+  "category": "relic",
+  "type": "Blowgun"
  },
  {
   "id": "fire-gauntlets",
   "name": "Fire Gauntlets",
-  "category": "relic"
+  "category": "relic",
+  "type": "Armguard"
  },
  {
   "id": "fire-snake-ii",
@@ -522,7 +575,8 @@
  {
   "id": "flame-flail",
   "name": "Flame Flail",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Hammer"
  },
  {
   "id": "footsoldiers-mark",
@@ -532,7 +586,8 @@
  {
   "id": "fruede-helm",
   "name": "Fruede Helm",
-  "category": "relic"
+  "category": "relic",
+  "type": "Helm"
  },
  {
   "id": "fruit-of-the-seraph",
@@ -557,12 +612,14 @@
  {
   "id": "garb-of-the-sages",
   "name": "Garb of the Sages",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "gerzas-atabaque",
   "name": "Gerza’s Atabaque",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Instrument"
  },
  {
   "id": "gift-of-renewal",
@@ -577,7 +634,8 @@
  {
   "id": "glistening-helm",
   "name": "Glistening Helm",
-  "category": "unique"
+  "category": "unique",
+  "type": "Helm"
  },
  {
   "id": "gloomwyrms-mark",
@@ -592,7 +650,8 @@
  {
   "id": "golok",
   "name": "Golok",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Katana"
  },
  {
   "id": "gorgon-head",
@@ -602,7 +661,8 @@
  {
   "id": "gran-grimoire",
   "name": "Gran Grimoire",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Spellbook"
  },
  {
   "id": "granites-mark",
@@ -612,12 +672,14 @@
  {
   "id": "greased-boots",
   "name": "Greased Boots",
-  "category": "misc"
+  "category": "misc",
+  "type": "Legguard"
  },
  {
   "id": "greased-ring",
   "name": "Greased Ring",
-  "category": "relic"
+  "category": "relic",
+  "type": "Jewelry"
  },
  {
   "id": "hammer-enchiridion",
@@ -662,12 +724,14 @@
  {
   "id": "hoarfrost-greaves",
   "name": "Hoarfrost Greaves",
-  "category": "relic"
+  "category": "relic",
+  "type": "Legguard"
  },
  {
   "id": "holy-crown",
   "name": "Holy Crown",
-  "category": "relic"
+  "category": "relic",
+  "type": "Helm"
  },
  {
   "id": "holy-shield",
@@ -677,7 +741,8 @@
  {
   "id": "huitzilopochtlis-rays",
   "name": "Huitzilopochtli’s Rays",
-  "category": "relic"
+  "category": "relic",
+  "type": "Fist"
  },
  {
   "id": "ice-requiem",
@@ -707,22 +772,26 @@
  {
   "id": "ishana",
   "name": "Ishana",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Sword"
  },
  {
   "id": "jiyglas-bow",
   "name": "Ji’ygla’s Bow",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Bow"
  },
  {
   "id": "jiyglas-bracers",
   "name": "Ji’ygla’s Bracers",
-  "category": "relic"
+  "category": "relic",
+  "type": "Armguard"
  },
  {
   "id": "jiyglas-darkcoat",
   "name": "Ji’ygla’s Darkcoat",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "judgement-iv",
@@ -742,17 +811,20 @@
  {
   "id": "keening-bowgun",
   "name": "Keening Bowgun",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Crossbow"
  },
  {
   "id": "khalmid",
   "name": "Khalmid",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Crossbow"
  },
  {
   "id": "kshuparaka",
   "name": "Kshuparaka",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Axe"
  },
  {
   "id": "legguard-enchiridion",
@@ -762,12 +834,14 @@
  {
   "id": "leilah",
   "name": "Leilah",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Crossbow"
  },
  {
   "id": "leksars-beloved",
   "name": "Leksar’s Beloved",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Sword"
  },
  {
   "id": "lightning-bow-iv",
@@ -777,22 +851,26 @@
  {
   "id": "lightning-gauntlets",
   "name": "Lightning Gauntlets",
-  "category": "relic"
+  "category": "relic",
+  "type": "Armguard"
  },
  {
   "id": "livelas-harp",
   "name": "Livela’s Harp",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Instrument"
  },
  {
   "id": "longgun",
   "name": "Longgun",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Fusil"
  },
  {
   "id": "luminant-gauntlets",
   "name": "Luminant Gauntlets",
-  "category": "relic"
+  "category": "relic",
+  "type": "Armguard"
  },
  {
   "id": "magesteels-mark",
@@ -812,7 +890,8 @@
  {
   "id": "malitzas-staff",
   "name": "Malitza’s Staff",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Cudgel"
  },
  {
   "id": "meteor-strike-iv",
@@ -822,7 +901,8 @@
  {
   "id": "moon-blade",
   "name": "Moon Blade",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Sword"
  },
  {
   "id": "musical-instruments-i",
@@ -837,17 +917,20 @@
  {
   "id": "musty-gauntlets",
   "name": "Musty Gauntlets",
-  "category": "unique"
+  "category": "unique",
+  "type": "Armguard"
  },
  {
   "id": "nathalork-mail",
   "name": "Nathalork Mail",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "nathalork-rockcoat",
   "name": "Nathalork Rockcoat",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "necroprentices-mark",
@@ -862,7 +945,8 @@
  {
   "id": "notos",
   "name": "Notos",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Sword"
  },
  {
   "id": "nullify-strike",
@@ -872,37 +956,44 @@
  {
   "id": "odiferous-waster",
   "name": "Odiferous Waster",
-  "category": "unique"
+  "category": "unique",
+  "type": "1H Sword"
  },
  {
   "id": "ogre-armor",
   "name": "Ogre Armor",
-  "category": "unique"
+  "category": "unique",
+  "type": "Body Armor"
  },
  {
   "id": "ogre-blade",
   "name": "Ogre Blade",
-  "category": "unique"
+  "category": "unique",
+  "type": "2H Sword"
  },
  {
   "id": "ogre-helm",
   "name": "Ogre Helm",
-  "category": "unique"
+  "category": "unique",
+  "type": "Helm"
  },
  {
   "id": "ogre-shield",
   "name": "Ogre Shield",
-  "category": "unique"
+  "category": "unique",
+  "type": "Shield"
  },
  {
   "id": "ogresbane",
   "name": "Ogresbane",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Katana"
  },
  {
   "id": "oracion",
   "name": "Oracion",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Sword"
  },
  {
   "id": "oracles-mark",
@@ -917,7 +1008,8 @@
  {
   "id": "pajra",
   "name": "Pajra",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Bow"
  },
  {
   "id": "palace-guidebook",
@@ -937,32 +1029,38 @@
  {
   "id": "pavana",
   "name": "Pavana",
-  "category": "relic"
+  "category": "relic",
+  "type": "Spear"
  },
  {
   "id": "permafrost-bow",
   "name": "Permafrost Bow",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Bow"
  },
  {
   "id": "petronel",
   "name": "Petronel",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Fusil"
  },
  {
   "id": "phoenix-flamecoat",
   "name": "Phoenix Flamecoat",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "phoenix-mail",
   "name": "Phoenix Mail",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "pinion-blade",
   "name": "Pinion Blade",
-  "category": "relic"
+  "category": "relic",
+  "type": "Dagger"
  },
  {
   "id": "pirates-mark",
@@ -982,7 +1080,8 @@
  {
   "id": "prox",
   "name": "Prox",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Axe"
  },
  {
   "id": "putrify-ii",
@@ -992,27 +1091,32 @@
  {
   "id": "rabanas-kemenche",
   "name": "Rabana’s Kemenche",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Instrument"
  },
  {
   "id": "rabanas-tanbur",
   "name": "Rabana’s Tanbur",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Instrument"
  },
  {
   "id": "raed",
   "name": "Raed",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Crossbow"
  },
  {
   "id": "rahula",
   "name": "Rahula",
-  "category": "relic"
+  "category": "relic",
+  "type": "Blowgun"
  },
  {
   "id": "reeking-armor",
   "name": "Reeking Armor",
-  "category": "unique"
+  "category": "unique",
+  "type": "Body Armor"
  },
  {
   "id": "resurrect-ii",
@@ -1027,12 +1131,14 @@
  {
   "id": "rimfire",
   "name": "Rimfire",
-  "category": "misc"
+  "category": "misc",
+  "type": "1H Fusil"
  },
  {
   "id": "ring-of-clouds",
   "name": "Ring of Clouds",
-  "category": "relic"
+  "category": "relic",
+  "type": "Jewelry"
  },
  {
   "id": "ring-of-the-dead",
@@ -1042,17 +1148,20 @@
  {
   "id": "ripples-rod",
   "name": "Ripple’s Rod",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Cudgel"
  },
  {
   "id": "roodbow",
   "name": "Roodbow",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Crossbow"
  },
  {
   "id": "rune-axe",
   "name": "Rune Axe",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Axe"
  },
  {
   "id": "sacrifice",
@@ -1062,12 +1171,14 @@
  {
   "id": "sagara",
   "name": "Sagara",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Cudgel"
  },
  {
   "id": "sage-staff",
   "name": "Sage Staff",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Cudgel"
  },
  {
   "id": "salamander",
@@ -1102,17 +1213,20 @@
  {
   "id": "shadowed-greaves",
   "name": "Shadowed Greaves",
-  "category": "relic"
+  "category": "relic",
+  "type": "Legguard"
  },
  {
   "id": "shams",
   "name": "Shams",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Crossbow"
  },
  {
   "id": "shaytans-bulova",
   "name": "Shaytan’s Bulova",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Axe"
  },
  {
   "id": "shield-enchiridion",
@@ -1122,37 +1236,44 @@
  {
   "id": "shield-of-sages",
   "name": "Shield of Sages",
-  "category": "relic"
+  "category": "relic",
+  "type": "Shield"
  },
  {
   "id": "shield-of-the-flames",
   "name": "Shield of the Flames",
-  "category": "relic"
+  "category": "relic",
+  "type": "Shield"
  },
  {
   "id": "shield-of-the-loam",
   "name": "Shield of the Loam",
-  "category": "relic"
+  "category": "relic",
+  "type": "Shield"
  },
  {
   "id": "shield-of-the-storm",
   "name": "Shield of the Storm",
-  "category": "relic"
+  "category": "relic",
+  "type": "Shield"
  },
  {
   "id": "shield-of-the-tundra",
   "name": "Shield of the Tundra",
-  "category": "relic"
+  "category": "relic",
+  "type": "Shield"
  },
  {
   "id": "shield-of-the-waves",
   "name": "Shield of the Waves",
-  "category": "relic"
+  "category": "relic",
+  "type": "Shield"
  },
  {
   "id": "shield-of-the-winds",
   "name": "Shield of the Winds",
-  "category": "relic"
+  "category": "relic",
+  "type": "Shield"
  },
  {
   "id": "shieldcraft",
@@ -1162,7 +1283,8 @@
  {
   "id": "shimmer-sword",
   "name": "Shimmer Sword",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Katana"
  },
  {
   "id": "shriving-dance",
@@ -1172,37 +1294,44 @@
  {
   "id": "sidhe-ring",
   "name": "Sidhe Ring",
-  "category": "relic"
+  "category": "relic",
+  "type": "Jewelry"
  },
  {
   "id": "sidhe-shoes",
   "name": "Sidhe Shoes",
-  "category": "misc"
+  "category": "misc",
+  "type": "Legguard"
  },
  {
   "id": "sirocco-bow",
   "name": "Sirocco Bow",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Bow"
  },
  {
   "id": "skull-mask",
   "name": "Skull Mask",
-  "category": "relic"
+  "category": "relic",
+  "type": "Helm"
  },
  {
   "id": "snipe-bracers",
   "name": "Snipe Bracers",
-  "category": "relic"
+  "category": "relic",
+  "type": "Armguard"
  },
  {
   "id": "snipe-gators",
   "name": "Snipe Gators",
-  "category": "relic"
+  "category": "relic",
+  "type": "Legguard"
  },
  {
   "id": "snub-fusil",
   "name": "Snub Fusil",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Fusil"
  },
  {
   "id": "somber-chacarera",
@@ -1212,12 +1341,14 @@
  {
   "id": "sparkguard-boots",
   "name": "Sparkguard Boots",
-  "category": "misc"
+  "category": "misc",
+  "type": "Legguard"
  },
  {
   "id": "sparkguard-ring",
   "name": "Sparkguard Ring",
-  "category": "relic"
+  "category": "relic",
+  "type": "Jewelry"
  },
  {
   "id": "sparksphere-iv",
@@ -1267,12 +1398,14 @@
  {
   "id": "supple-whip",
   "name": "Supple Whip",
-  "category": "relic"
+  "category": "relic",
+  "type": "Whip"
  },
  {
   "id": "sweepblade",
   "name": "Sweepblade",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Katana"
  },
  {
   "id": "sword-enchiridion",
@@ -1292,7 +1425,8 @@
  {
   "id": "tempest-bow",
   "name": "Tempest Bow",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Bow"
  },
  {
   "id": "tempest-ii",
@@ -1302,12 +1436,14 @@
  {
   "id": "thanatos-armor",
   "name": "Thanatos Armor",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "the-awakener",
   "name": "The Awakener",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Katana"
  },
  {
   "id": "the-blade",
@@ -1337,7 +1473,8 @@
  {
   "id": "thunder-bow",
   "name": "Thunder Bow",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Bow"
  },
  {
   "id": "thunderbird-ii",
@@ -1357,7 +1494,8 @@
  {
   "id": "thunderfire",
   "name": "Thunderfire",
-  "category": "relic"
+  "category": "relic",
+  "type": "1H Katana"
  },
  {
   "id": "thunderflare-iv",
@@ -1367,12 +1505,14 @@
  {
   "id": "titania-mail",
   "name": "Titania Mail",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "tlalocs-bolt",
   "name": "Tlaloc’s Bolt",
-  "category": "relic"
+  "category": "relic",
+  "type": "Spear"
  },
  {
   "id": "tornado-iv",
@@ -1392,42 +1532,50 @@
  {
   "id": "ur-whale-mail",
   "name": "Ur-Whale Mail",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "vainateyas-talons",
   "name": "Vainateya’s Talons",
-  "category": "relic"
+  "category": "relic",
+  "type": "Fist"
  },
  {
   "id": "vaisravana",
   "name": "Vaisravana",
-  "category": "relic"
+  "category": "relic",
+  "type": "Fist"
  },
  {
   "id": "veritas",
   "name": "Veritas",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Hammer"
  },
  {
   "id": "vikrant-icecoat",
   "name": "Vikrant Icecoat",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "vikrant-mail",
   "name": "Vikrant Mail",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "viraats-mail",
   "name": "Viraat’s Mail",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "viraats-thundercoat",
   "name": "Viraat’s Thundercoat",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "vortex-ii",
@@ -1452,7 +1600,8 @@
  {
   "id": "watery-greaves",
   "name": "Watery Greaves",
-  "category": "relic"
+  "category": "relic",
+  "type": "Legguard"
  },
  {
   "id": "wendigo-ii",
@@ -1462,7 +1611,8 @@
  {
   "id": "whale-whiskercoat",
   "name": "Whale Whiskercoat",
-  "category": "relic"
+  "category": "relic",
+  "type": "Body Armor"
  },
  {
   "id": "whip-enchiridion",
@@ -1482,17 +1632,20 @@
  {
   "id": "winged-boots",
   "name": "Winged Boots",
-  "category": "misc"
+  "category": "misc",
+  "type": "Legguard"
  },
  {
   "id": "winged-ring",
   "name": "Winged Ring",
-  "category": "relic"
+  "category": "relic",
+  "type": "Jewelry"
  },
  {
   "id": "wisemans-staff",
   "name": "Wiseman’s Staff",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Cudgel"
  },
  {
   "id": "wisplight-ii",
@@ -1512,21 +1665,25 @@
  {
   "id": "xolotls-canine",
   "name": "Xolotl’s Canine",
-  "category": "relic"
+  "category": "relic",
+  "type": "Dagger"
  },
  {
   "id": "yama",
   "name": "Yama",
-  "category": "relic"
+  "category": "relic",
+  "type": "Dagger"
  },
  {
   "id": "ysaar",
   "name": "Ysaar",
-  "category": "relic"
+  "category": "relic",
+  "type": "2H Crossbow"
  },
  {
   "id": "zephyros",
   "name": "Zephyros",
-  "category": "relic"
+  "category": "relic",
+  "type": "Spear"
  }
 ]

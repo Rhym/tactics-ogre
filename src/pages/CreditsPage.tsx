@@ -48,6 +48,12 @@ const groups: { title: string; sources: Source[] }[] = [
           'A community spreadsheet of dungeon drops whose colour legend says which items are relics, uniques, cursed weapons, recipes and spells. The Loot page’s item categories and their colours follow it.',
         url: 'https://docs.google.com/spreadsheets/d/1bh5rwYBDPVEyt1JXOcvCaOZpSdfI-EGrE8bhI4UFSsU',
       },
+      {
+        name: 'Equipment spreadsheet',
+        detail:
+          'A community spreadsheet of every weapon and piece of armour, with stats, effects, set bonuses and recipes. The item drawer’s stats, sets and crafting lists come from it. Changed here: cut down to what drops, and the set bonuses reworded.',
+        url: 'https://docs.google.com/spreadsheets/d/1QeEj1TD5eIze9i-HIl4DO6pZ9J3WClmg6n1316MlJts',
+      },
     ],
   },
   {

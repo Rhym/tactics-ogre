@@ -1,0 +1,161 @@
+Armor Type,Rarity,Name,Physical Bonus,Elemental Bonus,Racial Bonus,Range,WT,RT,ATK,DEF,HP,MP,LUK,STR,VIT,DEX,AGI,AVD,INT,MND,RES,Resistance/Cap,Crush,Slash,Pierce,Air,Earth,Lightning,Water,Fire,Ice,Light,Dark,Human,Beast,Reptile,Dragon,Divine,Umbra,Faerie,Phantom,Golem,Skill Bonus,On-Use Effect,Battle Ability,Move Type,Hidden Effect,Class Access,Obtain From,Craft From,Ingredient 1,Ingredient 2,Ingredient 3,Ingredient 4
+Shield,Crafted,Buckler +1,1 Crushing,,,1,4,16,28,10,,,,,1,1,,3,,,,,3,4,3,,,,,,,,,,,,,,,,,,,,,,,34 Classes,,Smithing Armor I,Buckler x1,Toneriwood x1,Bronze Ingot x1,Illumina Nectar x1
+Shield,Crafted,Pelta +1,1 Crushing,,,1,4,16,30,12,5,,,,1,1,,2,,,,,4,4,3,,,,,,,,,,,,,,,,,,,,,,,19 Classes,,Smithing Armor I,Pelta x1,Birnewood x1,Bronze Ingot x1,Zena Wine x1
+Shield,Crafted,Aspis +1,2 Crushing,,,1,4,16,32,13,,,,2,,1,1,2,,,,,5,2,4,,,,,,,,,,,,,,,,,,,,,,,19 Classes,,Smithing Armor I,Aspis x1,Bronze Ingot x1,Iron Ingot x1,Zolia Draught x1
+Shield,Crafted,Tower Shield +1,2 Crushing,,,1,4,17,34,15,4,,,1,,1,,3,,,,,2,5,4,,,,,,,,,,,,,,,,,,,,,,,13 Classes,,Smithing Armor I,Tower Shield x1,Iron Ingot x1,Silver Ingot x1,Zolia Draught x1
+Shield,Crafted,Spiked Shield +1,3 Crushing,,,1,4,17,36,16,2,,,,,2,2,4,,,,,6,2,4,,,,,,,,,1,,,,,,,,,,,,,,19 Classes,,Smithing Armor I,Spiked Shield x1,Iron Ingot x2,Macca Antidote x1,-
+Shield,Crafted,Baldur Shield +1,3 Crushing,,,1,4,18,38,18,,5,-1,,2,1,,2,4,,,,2,6,5,3,3,3,3,3,3,3,3,,,,,3,3,3,3,,,,,,Anti-Undead,34 Classes,,Smithing Armor II,Baldur Shield x1,Silver Ingot x1,Baldur Ingot x1,Boon of Swiftness x1
+Shield,Crafted,Heater Shield +1,4 Crushing,,,1,4,18,40,20,5,,,,4,2,,2,,,,,6,5,3,4,4,4,4,4,4,4,4,3,,,,,,,,,,,,,,13 Classes,,Smithing Armor II,Heater Shield x1,Iron Ingot x1,Steel Ingot x1,White Gems x1
+Shield,Crafted,Damascus Shield +1,4 Crushing,,,1,4,18,42,21,3,,,1,2,2,,1,,1,,,5,3,6,5,5,5,5,5,5,5,5,,,,,,,,,3,,,,,,14 Classes,,Shieldcraft,Damascus Shield x1,Steel Ingot x1,Wootz Steel x1,Fiery Gems x1
+Shield,Crafted,Ancient Dragon Scale,5 Crushing,,10 Dragon,1,4,19,44,23,,,,,4,2,,5,,,,,2,7,5,6,6,6,6,6,6,6,6,,,,5,,,,,,,Poison Cloud x1,,,Dragonslayer Set,14 Classes,,Shieldcraft,Damascus Shield +1 x1,Wyrm Scale x1,Wyrm Whisker x1,Fire Krystallos x1
+Shield,Crafted,Rozenzi Shield,5 Crushing,,,1,4,19,45,23,8,8,,,1,4,,6,8,,,,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,,,,,,14 Classes,Dungeon Enemies,Shield Enchiridion,Damascus Shield +1 x1,Wootz Steel x1,Ancient Wood x1,Gale Orb x1
+Shield,Crafted,Dread Shield,5 Crushing,,,1,4,19,46,25,8,8,,,1,4,,6,8,,,,6,4,5,5,5,5,5,5,5,5,5,1,1,1,1,1,1,1,1,1,,,,,,9 Classes,,Shield Enchiridion,Rozenzi Shield x1,Wootz Steel x1,Ancient Bone x1,Gloom Orb x1
+Shield,Crafted,Medusa Shield,8 Crushing,15 Light,,1,5,21,56,38,15,8,,,5,4,,5,,5,10,,5,4,8,25,25,25,25,25,25,25,25,5,5,5,5,5,5,5,5,5,,Evil Eye x1,,,,8 Classes,,Secrets of the Master,Dread Shield x1,Daedalus Pinion x1,Orichalcum x1,Gorgon Head x1
+Shield,Relic,Dragon Scale,5 Crushing,,5 Dragon,1,4,19,43,21,,,,,4,2,,5,,,,,,15,13,14,14,14,14,14,14,14,14,,,,15,,,,,,,,,,Dragonslayer Set,14 Classes,Palace of the Dead,,,,,
+Shield,Relic,Shield of the Winds,6 Crushing,10 Air,,1,4,19,47,24,,5,,,2,2,,5,,,6,,14,,15,20,,,,,,,,,,,,,,,,,,,,,,17 Classes,Palace of the Dead,,,,,
+Shield,Relic,Shield of the Loam,6 Crushing,10 Earth,,1,5,20,48,26,,5,,,2,2,,5,,,6,,16,12,17,,20,,,,,,,,,,,,,,,,,,,,,17 Classes,Palace of the Dead,,,,,
+Shield,Relic,Shield of the Storm,6 Crushing,10 Lightning,,1,5,20,49,27,,5,,,2,2,,5,,,6,,12,17,16,,,20,,,,,,,,,,,,,,,,,,,,17 Classes,Palace of the Dead,,,,,
+Shield,Relic,Shield of the Waves,6 Crushing,10 Water,,1,5,20,50,29,,5,,,2,2,,5,,,6,,17,16,12,,,,20,,,,,,,,,,,,,,,,,,,17 Classes,Palace of the Dead,,,,,
+Shield,Relic,Shield of the Flames,7 Crushing,10 Fire,,1,5,20,51,30,,5,,,2,2,,5,,,6,,13,15,17,,,,,20,,,,,,,,,,,,,,,,,,17 Classes,Palace of the Dead,,,,,
+Shield,Relic,Shield of the Tundra,7 Crushing,10 Ice,,1,5,20,52,32,,5,,,2,2,,5,,,6,,15,17,13,,,,,,20,,,,,,,,,,,,,,,,,17 Classes,Palace of the Dead,,,,,
+Shield,Relic,Shield of Sages,7 Crushing,10 Light,,1,5,21,53,34,,5,,,4,3,,6,,,6,,17,15,13,,,,,,,20,,,,,,15,,,,,,,,,Anti-Undead,5 Classes,Palace of the Dead,,,,,
+Shield,Relic,Aegis,8 Crushing,15 Light,,1,5,21,55,37,15,8,,,5,4,,5,,5,10,,18,17,12,25,25,25,25,25,25,50,50,15,15,15,15,15,15,15,15,15,,,,,,8 Classes,Palace of the Dead,,,,,
+Shield,Unique,Ogre Shield,7 Crushing,10 Dark,15 Human,1,5,21,54,35,15,15,-5,5,4,3,,6,2,,6,,5,5,5,,,,,,,,10,,,,,3,3,3,3,3,,,,,Ogre Set,5 Classes,Palace of the Dead,,,,,
+Helm,Crafted,Circlet +1,,,,,3,,,10,,10,,,1,,,,2,2,3,,2,2,2,8,8,8,8,8,8,8,8,,,,,,,,,,,,,,,21 Classes,,Smithing Armor I,Circlet x1,Bronze Ingot x2,Illumina Nectar x1,-
+Helm,Crafted,Bronze Helm +1,,,,,3,,,14,5,,,1,2,,,,,,,,3,1,2,,,,,,,,,1,1,1,1,1,1,1,1,1,,,,,,22 Classes,,Smithing Armor I,Bronze Helm x1,Bronze Ingot x1,Iron Ingot x1,Zena Wine x1
+Helm,Crafted,Baldur Helm +1,,,,,4,,,17,,5,-1,,2,1,,,4,,,,2,4,1,,,,,,,,5,,,,,3,3,3,3,,,,,,,23 Classes,,Smithing Armor II,Baldur Helm x1,Silver Ingot x1,Baldur Ingot x1,Zolia Draught x1
+Helm,Crafted,Wizard's Hat +1,,,,,4,,,22,,13,-3,,,3,,,8,9,,,2,2,2,,,,,,,,,,,,,,,,5,,,,,,,14 Classes,,Smithing Armor II,Wizard's Hat x1,Flannel x1,Golden Thread x1,Baldur Ingot x1
+Helm,Crafted,Damascus Helm +1,,,,,4,,,27,,,,,4,,,2,,,,,1,3,4,,,,,,,,,,,,,,,,,5,,,,,,22 Classes,,Armorcraft,Damascus Helm x1,Steel Ingot x1,Wootz Steel x1,Enchanted Feather x1
+Helm,Crafted,Wyrmscale Helm,,,,,4,,,29,,,,3,,1,,,,,2,,3,1,4,,,,,,,,,,3,1,5,,,,,,,,,,Dragonslayer Set,14 Classes,,Helm Enchiridion,Damascus Helm +1 x1,Wyrm Scale x1,Wyrm Horn x1,Wyrm Whisker x1
+Helm,Relic,Holy Crown,,,,,4,,,29,,,,3,,1,,,11,11,2,,12,12,12,13,13,13,13,13,13,13,13,,,,,15,,,15,,,,,,,14 Classes,Palace of the Dead,,,,,
+Helm,Relic,Skull Mask,,,,,4,,,41,,,-5,,3,5,8,4,,2,,,14,13,11,,,,,,,,25,15,,,,,,,,,,,,,Evil Deeds Set,3 Classes,Palace of the Dead,,,,,
+Helm,Relic,Fruede Helm,,,,,4,,,45,,,,5,4,,3,,1,,10,,14,13,13,,,,,,,40,,,,,,15,,13,,,,,,,,9 Classes,Palace of the Dead,,,,,
+Helm,Unique,Glistening Helm,,,,,4,,,35,,,-5,,,,,8,,6,,,4,1,3,,,,,,,,,,,,,,,,,,,,,,Reeking Set,29 Classes,Palace of the Dead,,,,,
+Helm,Unique,Ogre Helm,,,,,4,,,37,5,5,-5,3,7,2,3,,3,8,6,,1,4,3,,,,,,,,30,,,,,3,3,3,3,3,,Torpor x3,,,Ogre Set,11 Classes,Palace of the Dead,,,,,
+Body Armor,Crafted,Robe +1,,,,,3,,,10,,,,,1,,,,1,1,2,,2,1,,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,11 Classes,,Smithing Armor I,Robe x1,Linen x2,Hempen Thread x1,-
+Body Armor,Crafted,Leather Armor +1,,,,,3,,,13,2,,,,1,3,,2,,,,,1,3,2,,,,,,,,,,,,,,,,,,,,,,,25 Classes,,Smithing Armor I,Leather Armor x1,Leather x2,Hempen Thread x1,-
+Body Armor,Crafted,Chainmail +1,,,,,3,,,16,,,,1,2,,,,,,-1,,3,3,2,,,,,,,,,,,,,,,,,,,,,,,25 Classes,,Smithing Armor I,Chainmail x1,Bronze Ingot x1,Iron Ingot x2,-
+Body Armor,Crafted,Magus Robe +1,,,,,4,,,17,,9,,,2,,,,3,1,4,,4,3,2,6,6,6,6,6,6,6,6,,,,,,,,,,,,Wade I,,,11 Classes,,Smithing Armor I,Magus Robe x1,Pincord x1,Woolen Thread x1,Cotton Thread x1
+Body Armor,Crafted,Baldur Armor +1,,,,,4,,,22,,5,-1,,2,1,,,4,,,,1,3,5,,,,,,,,5,,,,,3,3,3,3,,,,Wade I,,,25 Classes,,Smithing Armor II,Baldur Armor x1,Silver Ingot x1,Baldur Ingot x2,-
+Body Armor,Crafted,Brigandine +1,,,,,4,,,27,,,,,,5,,2,,,,,4,1,4,,,,,,,,,,,,,,,,,,,,Wade I,,,25 Classes,,Smithing Armor II,Brigandine x1,Iron Ingot x1,Steel Ingot x1,Leather x1
+Body Armor,Crafted,Sorcerer's Robe +1,,,,,4,,,24,,10,,,1,,,,6,4,,,2,4,5,8,8,8,8,8,8,8,8,,,,,,,,,,,,Wade I,,,11 Classes,,Smithing Armor II,Sorcerer's Robe x1,Flannel x1,Velvet x1,Golden Thread x1
+Body Armor,Crafted,Damascus Mail +1,,,,,4,,,32,3,,,3,,,2,,,,6,,5,4,3,,,,,,,,,,,,,,,,,,,,Wade I,,,25 Classes,,Armorcraft,Damascus Mail x1,Wootz Steel x2,Platinum Ingot x1,-
+Body Armor,Crafted,Wyrmscale Armor,,,,,4,,,34,,,,3,6,,,,,5,2,,2,5,4,,,,,,,,,,,,5,,,,,,,,Wade I,,Dragonslayer Set,22 Classes,Dungeon Enemies,Armorcraft,Damascus Mail +1 x1,Wyrm Scale x2,Wyrm Whisker x1,-
+Body Armor,Crafted,Robes of the Gale,,,,,4,,,26,,10,,,2,,,,6,5,,,3,4,1,10,,,,,,,,,,,,,,,5,,,,Wade I,,,11 Classes,,Body Armor Enchiridion,Sorcerer's Robe +1 x1,Satin x1,Golden Thread x1,Gale Orb x1
+Body Armor,Crafted,Robes of the Dust,,,,,4,,,26,,10,,,2,,,,6,5,,,1,3,4,,10,,,,,,,,,,,,,,5,,,,Wade I,,,11 Classes,,Body Armor Enchiridion,Sorcerer's Robe +1 x1,Satin x1,Golden Thread x1,Dust Orb x1
+Body Armor,Crafted,Robes of the Storm,,,,,4,,,26,,10,,,2,,,,6,5,,,4,3,1,,,10,,,,,,,,,,,,,5,,,,Wade I,,,11 Classes,,Body Armor Enchiridion,Sorcerer's Robe +1 x1,Satin x1,Golden Thread x1,Storm Orb x1
+Body Armor,Crafted,Robes of the Cataract,,,,,4,,,26,,10,,,2,,,,6,5,,,3,4,1,,,,10,,,,,,,,,,,,5,,,,Wade I,,,11 Classes,,Body Armor Enchiridion,Sorcerer's Robe +1 x1,Satin x1,Golden Thread x1,Cataract Orb x1
+Body Armor,Crafted,Robes of the Inferno,,,,,4,,,26,,10,,,2,,,,6,5,,,1,3,4,,,,,10,,,,,,,,,,,5,,,,Wade I,,,11 Classes,,Body Armor Enchiridion,Sorcerer's Robe +1 x1,Satin x1,Golden Thread x1,Inferno Orb x1
+Body Armor,Crafted,Robes of Black Ice,,,,,4,,,26,,10,,,2,,,,6,5,,,4,3,1,,,,,,10,,,,,,,,,,5,,,,Wade I,,,11 Classes,,Body Armor Enchiridion,Sorcerer's Robe +1 x1,Satin x1,Golden Thread x1,Black Ice Orb x1
+Body Armor,Crafted,Robes of Radiance,,,,,4,,,26,,12,,,2,,,,6,5,,,4,5,2,,,,,,,10,,,,,,3,3,3,3,3,,,Wade I,,,11 Classes,,Body Armor Enchiridion,Sorcerer's Robe +1 x1,Satin x1,Golden Thread x1,Radiant Orb x1
+Body Armor,Crafted,Robes of Gloom,,,,,4,,,26,,12,,,2,,,,6,5,,,2,4,5,,,,,,,,10,,,,,,,,,,,,Wade I,,,11 Classes,,Body Armor Enchiridion,Sorcerer's Robe +1 x1,Satin x1,Golden Thread x1,Gloom Orb x1
+Body Armor,Rare,Alluring Dress,,,,,4,,,25,,5,15,,,6,,,7,5,,,,4,6,,,,,,,,10,5,,3,,,,,,,,,Wade I,,,28 Classes,Palace of the Dead,,,,,
+Body Armor,Rare,Alluring Corset,,,,,4,,,25,,,15,,,,,,,,,,,6,4,,,,,,,,8,,,,,,,,,,,,Wade I,,,23 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Falcon Feathercoat,,,,,4,,,37,5,,,2,,8,3,,,,2,,14,12,15,20,,,,,,,,,15,,,,,,,,,,Wade I,,,12 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Nathalork Rockcoat,,,,,4,,,37,5,,,2,,8,3,,,,2,,15,14,12,,20,,,,,,,,15,,,,,,,,,,Wade I,,,12 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Viraat's Thundercoat,,,,,4,,,37,5,,,2,,8,3,,,,2,,12,15,14,,,20,,,,,,,15,,,,,,,,,,Wade I,,,12 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Whale Whiskercoat,,,,,4,,,37,5,,,2,,8,3,,,,2,,14,12,15,,,,20,,,,,,15,,,,,,,,,,Wade I,,,12 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Phoenix Flamecoat,,,,,4,,,37,5,,,2,,8,3,,,,2,,15,14,12,,,,,20,,,,,15,,,,,,,,,,Wade I,,,12 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Vikrant Icecoat,,,,,4,,,37,5,,,2,,8,3,,,,2,,12,15,14,,,,,,20,,,,15,,,,,,,,,,Wade I,,,12 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Aganista Lightcoat,,,,,4,,,45,5,,,2,,8,3,,,,2,,15,13,16,,,,,,,20,,,,,,13,15,13,15,13,,,Wade I,,,12 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Ji'ygla's Darkcoat,,,,,4,,,45,5,,,2,,8,3,,,,2,,16,15,13,,,,,,,,20,,,,,,,,,,,,Wade II,,Ji'ygla Set,3 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Falcon Mail,,,,,4,,,43,,,,2,3,,2,,,,5,,16,11,14,20,,,,,,,,16,,,,,,,,,,,Wade I,,,13 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Nathalork Mail,,,,,4,,,43,6,,,,2,2,,2,5,,2,,14,16,11,,20,,,,,,,,,18,,,,,,,,,Wade I,,,13 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Viraat's Mail,,,,,4,,,43,2,4,,1,4,4,,,,3,1,,11,14,16,,,20,,,,,,,,,,,,,,,,,Wade I,,,13 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Ur-Whale Mail,,,,,4,,,43,8,,,5,5,,2,,,,1,,16,11,14,,,,20,,,,,,,,16,,15,,,,,,Wade I,,,13 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Phoenix Mail,,,,,4,,,43,10,,,2,3,,,3,,4,1,,14,16,11,,,,,20,,,,,,,,,,,,,,,Wade I,,,13 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Vikrant Mail,,,,,4,,,43,1,5,,,6,2,,,3,,2,,11,14,16,,,,,,20,,,14,,,,,,,13,,,,Wade I,,,13 Classes,Palace of the Dead,,,,,
+Body Armor,Relic,Titania Mail,,,,,4,,,47,12,,,,2,5,,,,4,2,,18,11,15,,,,,,,20,,,,,,,,,,,,,Wade I,,,9 Classes,Ruins of San Bronsa,,,,,
+Body Armor,Relic,Thanatos Armor,,,,,5,,,50,6,,,2,4,3,,4,,,,,15,11,18,,,,,,,,20,,,,,,,,,,,,Wade II,,Evil Deeds Set,3 Classes,Ruins of San Bronsa,,,,,
+Body Armor,Relic,Garb of the Sages,,,,,4,,,37,,3,,6,5,,1,,8,8,1,,14,14,14,,,,,,,20,20,,,,,,,,,,,,Wade I,,,10 Classes,Ruins of San Bronsa,,,,,
+Body Armor,Unique,Reeking Armor,,,,,4,,,39,15,5,-5,,2,,8,10,,,,,3,3,3,,,,,,,,,3,3,3,3,,,,,,,,Wade II,,Reeking Set,29 Classes,Palace of the Dead,,,,,
+Body Armor,Unique,Ogre Armor,,,,,5,,,55,15,10,-5,4,8,3,,-5,6,2,4,,5,5,5,10,10,10,10,10,10,10,10,,,,,3,5,3,5,3,,Paralytic Wave x3,Wade II,,Ogre Set,11 Classes,Palace of the Dead,,,,,
+Armguard,Crafted,Leather Gloves +1,,,,,3,,,12,,,,,,,,,,,,,3,1,,4,4,4,4,4,4,4,4,,,,,,,,,,,,Jump I,,,All Classes,,Smithing Armor I,Leather Gloves x1,Leather x2,Hempen Thread x1,-
+Armguard,Crafted,Leather Sleeves +1,,,,,3,,,15,,,,,,2,1,,,,,,,2,4,,,,,,,,,1,1,1,1,1,1,1,1,1,,,Jump I,,,22 Classes,,Smithing Armor I,Leather Sleeves x1,Leather x2,Bronze Ingot x1,-
+Armguard,Crafted,Gauntlets +1,,,,,4,,,18,,,,2,1,,,,,,3,,4,1,2,,,,,,,,,,,,,,,,,,,,Jump I,,,18 Classes,,Smithing Armor I,Gauntlets x1,Iron Ingot x2,Leather x1,-
+Armguard,Crafted,Baldur Gauntlets +1,,,,,4,,,21,,5,-1,,2,1,,,4,,,,2,3,4,,,,,,,,,,,,,3,3,3,3,,,,Jump I,,,19 Classes,,Smithing Armor II,Baldur Gauntlets x1,Silver Ingot x1,Baldur Ingot x2,-
+Armguard,Crafted,Nomad Bracers +1,,,,,4,,,25,,,,,,8,,1,,,,,2,5,3,,,,,,,,,,,,,,,,,,,,Jump I,,,3 Classes,,Smithing Armor II,Nomad Bracers x1,Iron Ingot x1,Enchanted Feather x1,Leather x1
+Armguard,Crafted,Overguards +1,,,,,4,,,28,5,,,2,5,-1,,,,,2,,5,3,2,,,,,,,,,,,,,,,,,,,,Jump I,,,13 Classes,,Smithing Armor II,Overguards x1,Iron Ingot x1,Steel Ingot x2,-
+Armguard,Crafted,Damascus Mitts +1,,,,,4,,,32,2,,,,3,,,-1,,4,,,2,5,3,,,,,,,,,,,3,,,,,,5,,,Jump I,,,19 Classes,,Armorcraft,Damascus Mitts x1,Steel Ingot x1,Wootz Steel x2,-
+Armguard,Crafted,Arkhiatros Mitts,,,,,4,,,25,,12,,,3,,,,2,10,,,3,2,3,,,,,,,,,,,,,,,,,,,,Jump I,,,4 Classes,Dungeon Enemies,Armguard Enchiridion,Velvet x2,Silver Thread x1,Radiant Orb x1,-
+Armguard,Crafted,Mage's Mitts,,,,,4,,,23,,12,,,3,,,,10,2,,,3,2,3,,,,,,,,,2,,,,,,,,,,,Jump I,,,10 Classes,Dungeon Enemies,Armguard Enchiridion,Velvet x2,Silver Thread x1,Gloom Orb x1,-
+Armguard,Crafted,Wyrmscale Sleeves,,,,,4,,,34,14,,,3,5,,,-1,,,,,5,,6,,,,,,,,,,,,5,,,,,,,,Jump I,,Dragonslayer Set,18 Classes,Dungeon Enemies,Armguard Enchiridion,Overguards +1 x1,Wyrm Scale x2,Wyrm Whisker x1,-
+Armguard,Crafted,Daedalus Gauntlets,,,,,4,,,45,10,,,8,3,,2,,,4,,,7,,4,,,,,,,,,,,,,2,,,,6,,,Jump II,,,23 Classes,,Secrets of the Master,Damascus Mitts +1 x1,Daedalus Pinion x1,Daedalus Rack x1,Orichalcum x1
+Armguard,Relic,Ji'ygla's Bracers,,,,,4,,,39,,,,4,,,2,,3,,7,,17,14,,,,,,,,,20,,13,,,,,,,,,,Jump II,,Ji'ygla Set,3 Classes,Palace of the Dead,,,,,
+Armguard,Relic,Snipe Bracers,,,,,4,,,40,,,,,-3,15,6,,,,5,,,17,,,,,,,,,,13,,,,,,,,18,,Paralytic Wave x3,Jump II,,,4 Classes,Ruins of San Bronsa,,,,,
+Armguard,Relic,Lightning Gauntlets,,,,,4,,,40,,5,,,,,,,,,6,,16,15,,,,20,,,,,,,14,,,,,,15,,,,Jump I,,,15 Classes,Palace of the Dead,,,,,
+Armguard,Relic,Fire Gauntlets,,,,,4,,,41,,5,,,2,,,,2,,6,,15,,16,,,,,20,,,,,,,,14,,,,11,,,Jump I,,,15 Classes,Palace of the Dead,,,,,
+Armguard,Relic,Luminant Gauntlets,,,,,4,,,43,,5,,,4,,,,3,,6,,,16,15,,,,,,,20,,,,16,,,12,,,,,Boon of Swiftness x3,Jump II,,,15 Classes,Palace of the Dead,,,,,
+Armguard,Unique,Musty Gauntlets,,,,,4,,,37,,,-5,,4,-1,,,,,,,,5,6,,,,,,,,,,,,,,,5,,,,,Jump II,,Reeking Set,29 Classes,Palace of the Dead,,,,,
+Legguard,Crafted,Linen Slops +1,,,,,3,,,10,,,,,,2,,,,,,,2,1,,4,4,4,4,4,4,4,4,,,,,,,,,,,,Swiftfoot I,,,All Classes,,Smithing Armor I,Linen Slops x1,Linen x2,Hempen Thread x1,-
+Legguard,Crafted,Leather Leggings +1,,,,,4,,,14,,,,,,,,1,,,1,,1,2,4,,,,,,,,,1,1,1,1,1,1,1,1,1,,,Swiftfoot I,,,24 Classes,,Smithing Armor I,Leather Leggings x1,Leather x2,Woolen Thread x1,-
+Legguard,Crafted,Chain Leggings +1,,,,,4,,,18,5,,,1,2,,,,,,,,3,4,1,,,,,,,,,,,,,,,,,,,,Swiftfoot I,,,24 Classes,,Smithing Armor I,Chain Leggings x1,Bronze Ingot x2,Iron Ingot x1,-
+Legguard,Crafted,Baldur Leggings +1,,,,,4,,,22,,5,-1,,2,1,,,4,,,,2,3,4,,,,,,,,,,,,,3,3,3,3,,,,Swiftfoot I,,,13 Classes,,Smithing Armor II,Baldur Leggings x1,Silver Ingot x1,Baldur Ingot x2,-
+Legguard,Crafted,Damascus Leggings +1,,,,,4,,,32,10,,,,3,,,,,,3,,3,2,4,,,,,,,,,,,,,,,,,,,,Swiftfoot I,,,13 Classes,,Armorcraft,Damascus Leggings x1,Steel Ingot x1,Wootz Steel x2,-
+Legguard,Crafted,Arkhiatros Trousers,,,,,4,,,12,,10,,,2,,,,3,10,,,3,2,,,,,,,,,,6,,,,,,2,,,,,Swiftfoot I,,,3 Classes,,Legguard Enchiridion,Linen Slops +1 x1,Pincord x1,Silver Thread x1,Radiant Orb x1
+Legguard,Crafted,Mage Trousers,,,,,4,,,12,,10,,,2,,,,10,3,,,,3,2,,,,,,,,,,,,,,,,,,,,Swiftfoot I,,,10 Classes,,Legguard Enchiridion,Linen Slops +1 x1,Flannel x1,Golden Thread x1,Gloom Orb x1
+Legguard,Rare,Cloud Shoes,,,,,4,,,27,,,,,,3,5,,,,,,1,,,,,,,,,,,,,,,,4,,,6,,,Swiftfoot I,Cloudwalk,,All Classes,Palace of the Dead,,,,,
+Legguard,Rare,Winged Boots,,,,,4,,,23,,,,,,2,,6,,,,,,1,,,,,,,,,,,3,,,,2,,3,,,,Swiftfoot I,Windwalk,,All Classes,Palace of the Dead,,,,,
+Legguard,Rare,Sidhe Shoes,,,,,4,,,29,,,,,3,,4,,,,,,,,1,,,,,,,,,,,,4,,,,,,,,Swiftfoot I,Blinkwalk,,All Classes,Palace of the Dead,,,,,
+Legguard,Rare,Sparkguard Boots,,,,,4,,,25,,,,,5,,,,,2,5,,,1,,,,,,10,,,,,,,,,,,,,,,Swiftfoot I,Lavawalk,Dragonslayer Set,23 Classes,Palace of the Dead,,,,,
+Legguard,Rare,Greased Boots,,,,,4,,,19,,,,2,,,,5,,,3,,1,,,,,,,,,,,,,,8,,,4,,,,,Swiftfoot I,Waterwalk,,All Classes,Palace of the Dead,,,,,
+Legguard,Rare,Alluring Highboots,,,,,4,,,30,,,15,,,,,,,,,,5,4,,,,,,,,,10,,2,,,,,1,,,,,Swiftfoot I,,,28 Classes,Palace of the Dead,,,,,
+Legguard,Rare,Alluring Boots,,,,,4,,,30,,,15,,2,,,,5,3,,,,4,3,,,,,,,,8,,,,,,,,,,,,Swiftfoot I,,,23 Classes,Palace of the Dead,,,,,
+Legguard,Relic,Earthen Greaves,,,,,4,,,37,,,,4,,3,,5,2,,,,13,12,,,20,,,,,,,14,16,,,,11,,,,,,Swiftfoot I,,,All Classes,Palace of the Dead,,,,,
+Legguard,Relic,Watery Greaves,,,,,4,,,40,,5,,,4,,,,3,,2,,,13,12,,,,20,,,,,14,,,,12,,,12,,,,Swiftfoot I,,,All Classes,Palace of the Dead,,,,,
+Legguard,Relic,Snipe Gators,,,,,4,,,41,,,,,,15,,10,,,,,15,,13,,,,,,,,,,,,13,,13,,,,,Boon of Swiftness x3,Swiftfoot II,,,4 Classes,Ruins of San Bronsa,,,,,
+Legguard,Relic,Hoarfrost Greaves,,,,,4,,,44,,,,3,,1,2,,2,2,,,12,,13,,,,,,20,,,,,13,,,,13,,12,,,Swiftfoot I,,,All Classes,Palace of the Dead,,,,,
+Legguard,Relic,Shadowed Greaves,,,,,4,,,47,10,,-5,,8,,,6,,,,,,14,15,,,,,,,,20,14,,,,11,,,,,,Paralytic Wave x3,Swiftfoot I,,,16 Classes,Ruins of San Bronsa,,,,,
+Jewelry,Crafted,Warrior's Ring +1,,,,,1,,6,,,,,,,,,,,,,,3,3,3,,,,,,,,,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Silver Ingot x1,Golden Ingot x1,Platinum Ingot x1
+Jewelry,Crafted,Defender's Ring +1,,,,,1,,,6,,,,,,,,,,,,,3,3,3,,,,,,,,,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Defender's Ring x1,Silver Ingot x1,Golden Ingot x1,Platinum Ingot x1
+Jewelry,Crafted,Ring of the Horde,,,,,1,,4,4,,,,5,,,,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Defender's Ring x1,Iron Ingot x1,White Gems x1
+Jewelry,Crafted,Ring of the Horde +1,,,,,1,,4,4,,,,10,,,,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry II,Ring of the Horde x1,Iron Ingot x2,White Gems x1,-
+Jewelry,Crafted,Ring of Vitality,,,,,1,,4,4,,,,,5,,,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Defender's Ring x1,Silver Ingot x1,Wyrm Fang x1
+Jewelry,Crafted,Ring of Vitality +1,,,,,1,,4,4,,,,,10,,,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry II,Ring of Vitality x1,Silver Ingot x2,Wyrm Fang x1,-
+Jewelry,Crafted,Ring of Deftness,,,,,1,,4,4,,,,,,5,,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Defender's Ring x1,Golden Ingot x1,Fiery Gems x1
+Jewelry,Crafted,Ring of Deftness +1,,,,,1,,4,4,,,,,,10,,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry II,Ring of Deftness x1,Golden Ingot x2,Fiery Gems x1,-
+Jewelry,Crafted,Ring of Alacrity,,,,,1,,4,4,,,,,,,5,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Defender's Ring x1,Silver Ingot x1,Beast Fang x1
+Jewelry,Crafted,Ring of Alacrity +1,,,,,1,,4,4,,,,,,,10,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry II,Ring of Alacrity x1,Silver Ingot x2,Beast Fang x1,-
+Jewelry,Crafted,Ring of Evasion,,,,,1,,4,4,,,,,,,,5,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Defender's Ring x1,Steel Ingot x1,Verdant Gems x1
+Jewelry,Crafted,Ring of Evasion +1,,,,,1,,4,4,,,,,,,,10,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry II,Ring of Evasion x1,Steel Ingot x2,Verdant Gems x1,-
+Jewelry,Crafted,Ring of Intellect,,,,,1,,4,4,,,,,,,,,5,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Defender's Ring x1,Baldur Ingot x1,Regal Gems x1
+Jewelry,Crafted,Ring of Intellect +1,,,,,1,,4,4,,,,,,,,,10,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry II,Ring of Intellect x1,Baldur Ingot x2,Regal Gems x1,-
+Jewelry,Crafted,Ring of the Mind,,,,,1,,4,4,,,,,,,,,,5,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Defender's Ring x1,Baldur Ingot x1,Verdant Gems x1
+Jewelry,Crafted,Ring of the Mind +1,,,,,1,,4,4,,,,,,,,,,10,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry II,Ring of the Mind x1,Baldur Ingot x2,Verdant Gems x1,-
+Jewelry,Crafted,Magebane Band,,,,,1,,4,4,,,,,,,,,,,5,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Defender's Ring x1,Platinum Ingot x1,Black Gems x1
+Jewelry,Crafted,Magebane Band +1,,,,,1,,4,4,,,,,,,,,,,10,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry II,Magebane Band x1,Platinum Ingot x2,Black Gems x1,-
+Jewelry,Crafted,Band of Fortune,,,,,1,,4,4,,,10,,,,,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry I,Warrior's Ring x1,Defender's Ring x1,Platinum Ingot x1,Black Gems x1
+Jewelry,Crafted,Band of Fortune +1,,,,,1,,4,4,,,20,,,,,,,,,,1,1,1,5,5,5,5,5,5,5,5,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry II,Band of Fortune x1,Platinum Ingot x2,Black Gems x1,-
+Jewelry,Crafted,Beast's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Fists +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Beast Horn x1,Dark Krystallos x1
+Jewelry,Crafted,Wasp's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Daggers +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Enchanted Feather x1,Air Krystallos x1
+Jewelry,Crafted,Guardsman's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,1H Swords +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Beast Fang x1,Air Krystallos x1
+Jewelry,Crafted,Swordsman's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,2H Swords +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Unicorn Horn x1,Lightning Krystallos x1
+Jewelry,Crafted,Barbarian's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Axes +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Wyrm Scale x1,Water Krystallos x1
+Jewelry,Crafted,Spearman's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Spears +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Wyrm Claw x1,Fire Krystallos x1
+Jewelry,Crafted,Temblor Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Hammers +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Tooth & Claw x1,Ice Krystallos x1
+Jewelry,Crafted,Crescent Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,1H Katanas +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Wyrm Thighbone x1,Earth Krystallos x1
+Jewelry,Crafted,Sunfire Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,2H Katanas +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Ancient Wood x1,Fire Krystallos x1
+Jewelry,Crafted,Saint's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Cudgels +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Wyrm Thighbone x1,Light Krystallos x1
+Jewelry,Crafted,Earring of the Snake,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Whips +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Ancient Wood x1,Water Krystallos x1
+Jewelry,Crafted,Scrivener's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Spellbooks +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Ancient Bone x1,Air Krystallos x1
+Jewelry,Crafted,Canso Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Instruments +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Enchanted Feather x1,Earth Krystallos x1
+Jewelry,Crafted,Earring of Stillness,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Blowguns +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Unicorn Horn x1,Earth Krystallos x1
+Jewelry,Crafted,Stalker's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Bows +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Wyrm Whisker x1,Dark Krystallos x1
+Jewelry,Crafted,Archer's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Crossbows +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Wyrm Whisker x1,Light Krystallos x1
+Jewelry,Crafted,Farseer's Earring,,,,,1,,5,5,15,,,,,,,,,,,,2,2,2,,,,,,,,,5,5,5,5,5,5,5,5,5,Fusils +20,,,,,All Classes,,Codex of Jewelry IV,Warrior's Ring x1,Defender's Ring x1,Orichalcum x1,Air Krystallos x1
+Jewelry,Crafted,Gale Choker,,,,,3,,6,4,,15,,,,,,,,,,,3,3,3,10,,,,,,,,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry III,Golden Ingot x1,Platinum Ingot x1,Air Krystallos x1,Gale Orb x1
+Jewelry,Crafted,Dust Choker,,,,,3,,6,4,,15,,,,,,,,,,,3,3,3,,10,,,,,,,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry III,Golden Ingot x1,Platinum Ingot x1,Earth Krystallos x1,Dust Orb x1
+Jewelry,Crafted,Storm Choker,,,,,3,,6,4,,15,,,,,,,,,,,3,3,3,,,10,,,,,,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry III,Golden Ingot x1,Platinum Ingot x1,Lightning Krystallos x1,Storm Orb x1
+Jewelry,Crafted,Cataract Choker,,,,,3,,6,4,,15,,,,,,,,,,,3,3,3,,,,10,,,,,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry III,Golden Ingot x1,Platinum Ingot x1,Water Krystallos x1,Cataract Orb x1
+Jewelry,Crafted,Firewyrm Choker,,,,,3,,6,4,,15,,,,,,,,,,,3,3,3,,,,,10,,,,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry III,Golden Ingot x1,Platinum Ingot x1,Fire Krystallos x1,Inferno Orb x1
+Jewelry,Crafted,Black Ice Choker,,,,,3,,6,4,,15,,,,,,,,,,,3,3,3,,,,,,10,,,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry III,Golden Ingot x1,Platinum Ingot x1,Ice Krystallos x1,Black Ice Orb x1
+Jewelry,Crafted,Saint King's Choker,,,,,3,,6,4,,15,,,,,,,,,,,3,3,3,,,,,,,10,,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry III,Golden Ingot x1,Platinum Ingot x1,Light Krystallos x1,Radiant Orb x1
+Jewelry,Crafted,Ghast's Choker,,,,,3,,6,4,,15,,,,,,,,,,,3,3,3,,,,,,,,10,,,,,,,,,,,,,,,All Classes,,Codex of Jewelry III,Golden Ingot x1,Platinum Ingot x1,Dark Krystallos x1,Gloom Orb x1
+Jewelry,Relic,Sparkguard Ring,,,,,1,,3,3,,,,,,,,,,,,,11,11,11,,,,,,,,,,,,,,,,,,,,,Lavawalk,,All Classes,Palace of the Dead,,,,,
+Jewelry,Relic,Greased Ring,,,,,1,,3,3,,,,,,,,,,,,,11,11,11,,,,,,,,,,,,,,,,,,,,,Waterwalk,,All Classes,Palace of the Dead,,,,,
+Jewelry,Relic,Ring of Clouds,,,,,1,,3,3,,,,,,,,,,,,,11,11,11,,,,,,,,,,,,,,,,,,,,,Cloudwalk,,All Classes,Palace of the Dead,,,,,
+Jewelry,Relic,Winged Ring,,,,,1,,3,3,,,,,,,,,,,,,11,11,11,,,,,,,,,,,,,,,,,,,,,Windwalk,,All Classes,Palace of the Dead,,,,,
+Jewelry,Relic,Sidhe Ring,,,,,1,,3,3,,,,,,,,,,,,,11,11,11,,,,,,,,,,,,,,,,,,,,,Blinkwalk,,All Classes,Palace of the Dead,,,,,
+Jewelry,Unique,Azure Necklace,,,,,2,,,1,10,,10,5,5,,,,,,5,,1,1,1,,,,,,,,,,,,,,,,,,,,,,,All Classes,-,,,,,
+Jewelry,Unique,Crimson Necklace,,,,,2,,,1,,10,10,,,,,,5,5,5,,1,1,1,,,,,,,,,,,,,,,,,,,,,,,Catiua Only,-,,,,,
+Jewelry,Unique,Crest of Fire,,,,,-7,,5,5,50,50,10,10,10,10,10,10,10,10,10,,25,25,25,25,25,25,25,25,25,25,25,5,5,5,5,5,5,5,5,5,,,,,,All Classes,Palace of the Dead,,,,,
