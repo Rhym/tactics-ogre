@@ -39,12 +39,9 @@ export function RoutePage() {
   function jumpToNext() {
     if (!next) return
     setOpen((o) => (o.includes(next.step.id) ? o : [...o, next.step.id]))
-    // Wait for the accordion to open before scrolling.
+    // Wait for the step to open before jumping to it.
     window.setTimeout(() => {
-      document.getElementById(taskDomId(next.task.id))?.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start',
-      })
+      document.getElementById(taskDomId(next.task.id))?.scrollIntoView({ block: 'start' })
     }, 60)
   }
 

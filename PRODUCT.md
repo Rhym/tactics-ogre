@@ -32,4 +32,4 @@ Faithful, calm, game-adjacent. It should feel like the guide came to life: same 
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA contrast for text; status is never shown by colour alone (icons and text too); full keyboard support; respects reduced motion.
+WCAG 2.2 AA contrast for text; status is never shown by colour alone (icons and text too); full keyboard support; no motion at all, so nothing to reduce.

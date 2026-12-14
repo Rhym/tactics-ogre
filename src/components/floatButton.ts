@@ -8,7 +8,7 @@ import { cva } from 'class-variance-authority'
  * placed in the sheet.
  */
 export const floatButtonVariants = cva(
-  'right-3 grid size-11 place-items-center rounded-full border border-slate-ink/15 bg-slate bg-(image:--stone-tex-dark) text-slate-ink shadow-[0_2px_8px_oklch(0_0_0/0.35)] transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.25,1,0.5,1)] outline-none hover:brightness-110 focus-visible:ring-3 focus-visible:ring-ring/50 active:brightness-95 md:right-6 md:bottom-6',
+  'right-3 grid size-11 place-items-center rounded-full border border-slate-ink/15 bg-slate bg-(image:--stone-tex-dark) text-slate-ink shadow-[0_2px_8px_oklch(0_0_0/0.35)] outline-none hover:brightness-110 focus-visible:ring-3 focus-visible:ring-ring/50 active:brightness-95 md:right-6 md:bottom-6',
   {
     variants: {
       anchor: {
@@ -16,8 +16,8 @@ export const floatButtonVariants = cva(
         sheet: 'absolute bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-10',
       },
       shown: {
-        true: 'translate-y-0 opacity-100',
-        false: 'pointer-events-none translate-y-2 opacity-0',
+        true: '',
+        false: 'pointer-events-none opacity-0',
       },
     },
     defaultVariants: { anchor: 'page', shown: true },

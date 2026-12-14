@@ -287,13 +287,15 @@
   paint-order: stroke fill;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/*
+ * No animation anywhere: things appear, change and go at once, and scrolls jump. This covers the
+ * classes the shadcn components ship with, so they needn't be stripped one by one. Radix sees no
+ * animation and unmounts a closing sheet or menu straight away.
+ */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }

@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority'
-import { useId, useState, type CSSProperties, type ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 import gearIcons from '@/assets/art/gear-icons.webp?inline'
 import {
   Sheet,
@@ -81,10 +81,7 @@ export interface ItemSheetProps {
 }
 
 export default function ItemSheet({ itemId, itemHref, onOpen, onClose }: ItemSheetProps) {
-  // The last item stays on show while the drawer slides shut.
-  const [last, setLast] = useState(itemId)
-  if (itemId !== null && itemId !== last) setLast(itemId)
-  const id = itemId ?? last
+  const id = itemId
   const item = id ? findsById[id] : undefined
   const itemGear = item && gear.items[item.id]
 

@@ -42,4 +42,4 @@ Strategy: restrained. Stone neutrals carry the surface; gold and blood mark stat
 
 ## Motion
 
-150–220 ms ease-out-quart on state changes (check, expand). No load choreography. Reduced motion respected globally.
+None. Nothing animates or transitions: sheets, menus and dialogs open and close at once, state changes (check, expand) are instant, and scrolling jumps rather than glides. One global rule in `index.css` enforces it, so components keep the animation classes shadcn ships with but they do nothing.
