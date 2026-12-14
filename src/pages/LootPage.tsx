@@ -28,16 +28,14 @@ import {
 const OWN = { loot: true }
 
 /**
- * What the page keeps with an open item's entry in the history. `depth` counts the drawer's own
- * entries, so closing can step back past all of them; `deep` says the drawer was opened by a
- * link from elsewhere, so there is nothing of the page's behind it to step back to; `from` is
- * the item a tap-through came from.
+ * What the page keeps with an open item's entry in the history. The drawer has one entry,
+ * however many items are tapped through in it: each takes the last one's place. `opened` says
+ * the page opened it, so closing steps back to the tables; without it the drawer came from a
+ * link, and there is nothing of the page's behind it to step back to.
  */
 interface LootState {
   loot: true
-  depth?: number
-  deep?: boolean
-  from?: string
+  opened?: boolean
 }
 
 /** The item drawer and its stats load on their own, once a finger or the focus nears an item. */
@@ -85,22 +83,19 @@ function Loot() {
   function openItem(id: string) {
     const next = new URLSearchParams(params)
     next.set('item', id)
-    const state: LootState =
-      itemId === null
-        ? { loot: true, depth: 1 }
-        : {
-            loot: true,
-            depth: (history.depth ?? 0) + 1,
-            // Opened by a link from elsewhere when the item before had no depth of its own.
-            deep: history.deep ?? !history.depth,
-            from: itemId,
-          }
-    navigate({ search: `?${next}` }, { state })
+    // From the tables, the drawer gets an entry of its own, so Back closes it. From the drawer,
+    // the new item takes the open one's place: there is no stepping back through items.
+    if (itemId === null) navigate({ search: `?${next}` }, { state: { loot: true, opened: true } })
+    else
+      navigate(
+        { search: `?${next}` },
+        { replace: true, state: { loot: true, opened: history.opened } satisfies LootState },
+      )
   }
 
   function closeItem() {
-    if (history.depth && !history.deep) {
-      navigate(-history.depth)
+    if (history.opened) {
+      navigate(-1)
       return
     }
     const next = new URLSearchParams(params)
@@ -246,14 +241,7 @@ function Loot() {
 
       {(sheetWanted || itemId !== null) && (
         <Suspense fallback={null}>
-          <ItemSheet
-            itemId={itemId}
-            backId={itemId === null ? undefined : history.from}
-            itemHref={itemHref}
-            onOpen={openItem}
-            onBack={() => navigate(-1)}
-            onClose={closeItem}
-          />
+          <ItemSheet itemId={itemId} itemHref={itemHref} onOpen={openItem} onClose={closeItem} />
         </Suspense>
       )}
 

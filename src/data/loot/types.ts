@@ -16,12 +16,21 @@ export interface LootItem {
   id: string
   name: string
   category: LootCategory
-  /** What sort of equipment it is ("2H Sword", "Helm"), where the equipment sheet lists it. */
+  /**
+   * What sort of equipment it is ("2H Sword", "Helm"), where the equipment sheet lists it. Only
+   * equipment has one, so it says which names open a drawer.
+   */
   type?: string
 }
 
 /** A label and its value, as the item drawer lists them: ["WT", 11], ["On use", "Bolt x3"]. */
 export type GearPair = [label: string, value: number | string]
+
+/**
+ * One of an item's effects: its label, what the sheet says, and, where the effect has a line in
+ * docs/reference/equipment/effects.csv, the key to what it does (GearData.effects).
+ */
+export type GearEffect = [label: string, value: string, about?: string]
 
 /**
  * What a piece of equipment is and does, from the community equipment sheet: one entry of
@@ -38,7 +47,7 @@ export interface LootGear {
   bonus: GearPair[]
   /** Armour's resistances, by group, non-zero only. */
   resist?: { physical?: GearPair[]; elemental?: GearPair[]; racial?: GearPair[] }
-  effects: GearPair[]
+  effects: GearEffect[]
   /** Set id. */
   set?: string
 }
@@ -87,6 +96,8 @@ export interface GearData {
   items: Record<string, LootGear>
   /** By set id. */
   sets: Record<string, GearSet>
+  /** What each effect does, by the key an item's effect gives (GearEffect). */
+  effects: Record<string, string>
 }
 
 /** An enemy that drops something: one entry of generated/enemies.json. */

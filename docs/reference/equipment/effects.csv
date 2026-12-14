@@ -1,0 +1,64 @@
+effect,description
+Acid Rain III,"Indirect water spell (range 5, area 3): a corrosive downpour that deals water damage, and may leave those it hits Water Averse."
+Air Averse,The target’s defence against air is lowered for a while (about 200 wait time).
+Anti-Undead,Deals extra damage to undead. How much isn’t confirmed for Reborn.
+Aquablast III,"Missile water spell (range 3 to 6): a jet of water that deals crushing water damage to one target, and may leave it Water Averse."
+Avalanche II,"Indirect ice spell (range 5, area 2): a freezing aura that deals ice damage, and may leave those it hits Ice Averse."
+Blinkwalk,"The wearer teleports, to tiles up to 16 height away, at the cost of extra wait time after moving."
+Bodysnatch,"Your generic unit takes the body of an enemy generic human or demi-human within 2 tiles, keeping its own name, INT, MND and class skills. Named units and monsters can’t be taken."
+Boon of Swiftness,"Indirect divine spell (range 5): Quickens one target, so its turns come round sooner."
+Cloudwalk,"The wearer floats just above the ground, over traps: it crosses water, takes no harm from poison swamps, and climbs or drops 3 height a step."
+Counterattack II,Strikes back when hit by a physical attack: 50% of a normal hit.
+Counterattack III,Strikes back when hit by a physical attack: 75% of a normal hit.
+Counterattack IV,Strikes back when hit by a physical attack: a full normal hit.
+Cursed,"For about 3 turns the target loses 25% of its max HP and MP, can’t parry or counterattack, and takes critical hits more easily."
+Dark Averse,The target’s defence against dark is lowered for a while (about 200 wait time).
+Deadshot III,"Missile air spell (range 3 to 6): a shock wave that deals crushing air damage to one target, and may leave it Air Averse."
+Deadshot IV,"Missile air spell (range 3 to 6), the strongest rank: a shock wave that deals crushing air damage to one target, and may leave it Air Averse."
+Drain Mind,Missile dark spell (range 3 to 5): takes MP from one target for the caster.
+Earth Averse,The target’s defence against earth is lowered for a while (about 200 wait time).
+Escalating Sanat,"Song (area 4 around the singer): gives those nearby Renewal, so they recover HP for a while. No effect on undead."
+Exorcism II,"Indirect divine spell (range 4, area 2): exorcises stilled undead, so they can’t rise again. Left alone, stilled undead come back with full HP after three turns."
+Fire Averse,The target’s defence against fire is lowered for a while (about 200 wait time).
+Firestorm II,"Indirect fire spell (range 5, area 2): a pillar of flame that deals fire damage, and may leave those it hits Fire Averse."
+Firestorm IV,"Indirect fire spell (range 5, area 3), the strongest rank: a pillar of flame that deals fire damage, and may leave those it hits Fire Averse."
+Hellhound,"Indirect dark spell (range 3, area 2): summons the dark spirit Hellhound to deal crushing dark damage, and may leave those it hits Dark Averse."
+Ice Averse,The target’s defence against ice is lowered for a while (about 200 wait time).
+Iceblast III,"Missile ice spell (range 3 to 6): a chilling blast that deals piercing ice damage to one target, and may leave it Ice Averse."
+Judgement III,"Indirect divine spell (range 5, area 3): waves of divine light that deal light damage, and may leave those it hits Light Averse."
+Jump I,+1 to the height the wearer can climb in a step.
+Jump II,+2 to the height the wearer can climb in a step.
+Lavawalk,Lets the wearer walk on and stop on lava.
+Light Averse,The target’s defence against light is lowered for a while (about 200 wait time).
+Lightning Averse,The target’s defence against lightning is lowered for a while (about 200 wait time).
+Lightning Bow III,"Missile lightning spell (range 3 to 6): a thunderbolt that deals piercing lightning damage to one target, and may leave it Lightning Averse."
+Meteor Strike II,"Indirect dark spell (range 5, area 2): a meteorite that deals crushing dark damage, and may leave those it hits Dark Averse."
+Meteor Strike IV,"Indirect dark spell (range 5, area 3), the strongest rank: a meteorite that deals crushing dark damage, and may leave those it hits Dark Averse."
+MP Charge (100),Restores 100 MP.
+Paralytic Wave,"Indirect dark spell (range 5, area 2): coils of dark energy that Stun those they hit. Each time a stunned unit acts, it may stumble and lose the action."
+Parry I,"About a 7% chance to block a basic melee or ranged attack outright, after the usual evade. Guns ignore it. Ranks on both hands don’t add up."
+Parry II,"About a 14% chance to block a basic melee or ranged attack outright, after the usual evade. Guns ignore it. Ranks on both hands don’t add up."
+Parry III,"About a 21% chance to block a basic melee or ranged attack outright, after the usual evade. Guns ignore it. Ranks on both hands don’t add up."
+Petriburst,"Indirect dark spell (range 4): a fossilising gas that turns one target to stone. A petrified unit can’t move or act, though it takes less damage."
+Poised Arabesque,Song (area 4 around the singer): restores a little HP and MP to allies nearby.
+Skill bonus,"Adds that many levels to the wielder’s skill with the weapon type, for damage. It doesn’t unlock finishers."
+Snapdragon,"A generic unit gives up its life for good to become the weapon: it takes the unit’s name, and its stats are built from the unit’s. Weight 0. Named units can’t."
+Somber Chacarera,"Song (area 4 around the singer): gives enemies nearby Misstep, so they dodge ranged attacks less well."
+Sparksphere III,"Missile fire spell (range 3 to 6): a ball of hellfire that deals crushing fire damage to one target, and may leave it Fire Averse."
+Spell range,Adds that many tiles to the range of spells the wielder casts.
+Spiritsurge III,"Missile divine spell (range 3 to 6): deals piercing light damage to one target, and may leave it Light Averse."
+Stirring Folclore,"Song (area 4 around the singer): gives allies nearby Healcraft, so their healing magic is stronger."
+Stunned,"For about 3 turns, each time the target acts it may stumble and lose the action."
+Swiftfoot I,+1 Move.
+Swiftfoot II,+2 Move.
+Sylphide II,"Indirect air spell (range 4, area 3): summons the air spirit Sylphide to deal crushing air damage, and may leave those it hits Air Averse."
+Taunting Mambo,"Song (area 4 around the singer): Staggers enemies nearby, so they dodge melee attacks less well."
+Tornado II,"Indirect air spell (range 5, area 2): a tornado that deals slashing air damage, and may leave those it hits Air Averse."
+Torpor,"Indirect dark spell (range 5): Slows one target, so its turns come round later."
+Wade I,Lets the wearer move through water at 2 Move a tile.
+Wade II,Lets the wearer move through water at 1 Move a tile.
+Water Averse,The target’s defence against water is lowered for a while (about 200 wait time).
+Waterwalk,Lets the wearer walk across the surface of water instead of wading through it.
+Weakening Joropo,"Song (area 4 around the singer): Weakens enemies nearby, lowering their physical attack."
+Windwalk,"The wearer flies, climbing or dropping up to 32 height, and comes back if knocked into a pit or off the map."
+Word of Pain III,"Missile dark spell (range 3 to 6): an agonising curse that deals slashing dark damage to one target, and may leave it Dark Averse."

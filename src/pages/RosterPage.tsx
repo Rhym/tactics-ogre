@@ -9,6 +9,7 @@ import { TaskItem } from '@/components/TaskItem'
 import { UnitPortrait } from '@/components/UnitPortrait'
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -147,10 +148,10 @@ function UnitSheet({ unit, onClose }: { unit: Unit | null; onClose: () => void }
   const checked = useProgress((s) => s.checked)
   return (
     <Sheet open={unit !== null} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent className="gap-0 overflow-y-auto bg-stone-page data-[side=right]:w-full data-[side=right]:sm:max-w-lg">
+      <SheetContent className="gap-0 overflow-hidden bg-stone-page data-[side=right]:w-full data-[side=right]:sm:max-w-lg">
         {unit && (
-          <>
-            <SheetHeader className="flex-row items-center gap-3 border-b pr-14">
+          <SheetBody>
+            <SheetHeader className="flex-row items-center gap-3 border-b">
               <UnitPortrait unit={unit} size="lg" muted={!isUnitRecruited(checked, unit.id)} />
               <div className="min-w-0">
                 <SheetTitle className="text-emboss font-heading text-lg text-ink uppercase">
@@ -196,7 +197,7 @@ function UnitSheet({ unit, onClose }: { unit: Unit | null; onClose: () => void }
                 </div>
               ))}
             </div>
-          </>
+          </SheetBody>
         )}
       </SheetContent>
     </Sheet>

@@ -311,7 +311,12 @@ function build() {
   // What the equipment among them is and does, for the item drawer. The tables show the type.
   const equipment = (file: string) => readFileSync(path.join(EQUIPMENT, `${file}.csv`), 'utf8')
   const gear = buildGear(
-    { weapons: equipment('weapons'), armour: equipment('armour'), sets: equipment('sets') },
+    {
+      weapons: equipment('weapons'),
+      armour: equipment('armour'),
+      sets: equipment('sets'),
+      effects: equipment('effects'),
+    },
     items,
   )
   for (const item of items) {

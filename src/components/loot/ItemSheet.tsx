@@ -1,9 +1,9 @@
 import { cva } from 'class-variance-authority'
-import { ChevronLeftIcon } from 'lucide-react'
 import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import gearIcons from '@/assets/art/gear-icons.webp?inline'
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -74,30 +74,19 @@ const focusTitle = (el: HTMLElement | null) => el?.focus({ preventScroll: true }
 export interface ItemSheetProps {
   /** The item in the address, or null while the drawer is shut. */
   itemId: string | null
-  /** The item a tap-through came from, for the way back. */
-  backId?: string
   itemHref: ItemHref
-  /** Open another item, from a link in the drawer. */
+  /** Open another item, from a link in the drawer: it takes this one's place. */
   onOpen: (id: string) => void
-  onBack: () => void
   onClose: () => void
 }
 
-export default function ItemSheet({
-  itemId,
-  backId,
-  itemHref,
-  onOpen,
-  onBack,
-  onClose,
-}: ItemSheetProps) {
+export default function ItemSheet({ itemId, itemHref, onOpen, onClose }: ItemSheetProps) {
   // The last item stays on show while the drawer slides shut.
   const [last, setLast] = useState(itemId)
   if (itemId !== null && itemId !== last) setLast(itemId)
   const id = itemId ?? last
   const item = id ? findsById[id] : undefined
   const itemGear = item && gear.items[item.id]
-  const back = backId ? findsById[backId] : undefined
 
   return (
     <Sheet open={itemId !== null} onOpenChange={(open) => !open && onClose()}>
@@ -108,26 +97,19 @@ export default function ItemSheet({
         className="gap-0 overflow-hidden bg-stone-card-hi [background-image:var(--stone-tex-light)] data-[side=right]:w-full data-[side=right]:sm:max-w-lg"
       >
         {/* Keyed by item, so a tap-through starts at the top and focuses its own title. */}
-        <div
+        <SheetBody
           key={id}
-          className="flex-1 overflow-y-auto overscroll-contain"
           onClick={(e) => {
             const next = clickedItem(e)
             if (next) onOpen(next)
           }}
         >
           {item && itemGear ? (
-            <ItemDetails
-              item={item}
-              gear={itemGear}
-              back={back}
-              itemHref={itemHref}
-              onBack={onBack}
-            />
+            <ItemDetails item={item} gear={itemGear} itemHref={itemHref} />
           ) : (
             <Unknown item={item} onClose={onClose} />
           )}
-        </div>
+        </SheetBody>
       </SheetContent>
     </Sheet>
   )
@@ -142,7 +124,7 @@ const titleClass = 'font-sans text-2xl leading-tight font-semibold text-ink outl
 function Unknown({ item, onClose }: { item?: LootFind; onClose: () => void }) {
   return (
     <>
-      <SheetHeader className="px-4 pt-5 pr-14 pb-4">
+      <SheetHeader className="px-4 pt-5 pb-4">
         <SheetTitle ref={focusTitle} tabIndex={-1} className={titleClass}>
           {item ? item.name : 'Item not found'}
         </SheetTitle>
@@ -168,15 +150,11 @@ function Unknown({ item, onClose }: { item?: LootFind; onClose: () => void }) {
 function ItemDetails({
   item,
   gear: g,
-  back,
   itemHref,
-  onBack,
 }: {
   item: LootFind
   gear: LootGear
-  back?: LootFind
   itemHref: ItemHref
-  onBack: () => void
 }) {
   const set = g.set ? gear.sets[g.set] : undefined
   const lines = dropLines(item.rows)
@@ -192,18 +170,7 @@ function ItemDetails({
 
   return (
     <>
-      <SheetHeader className="gap-1 px-4 pt-5 pr-14 pb-4">
-        {back && (
-          <button
-            type="button"
-            onClick={onBack}
-            // 44px to tap, though it takes a line of text's room.
-            className="-mt-3 -mb-2 -ml-1 inline-flex min-h-11 items-center gap-0.5 self-start rounded-xs text-sm text-ink underline decoration-ink/40 underline-offset-3 outline-none hover:decoration-ink focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <ChevronLeftIcon className="size-4" aria-hidden />
-            {back.name}
-          </button>
-        )}
+      <SheetHeader className="gap-1 px-4 pt-5 pb-4">
         <SheetDescription className="flex items-center gap-1.5 text-sm text-ink-muted">
           {/* The category's colour, as the filter chips show it. */}
           <span
@@ -248,7 +215,14 @@ function ItemDetails({
 
       {g.effects.length > 0 && (
         <Part title="Effects">
-          <Facts rows={g.effects} />
+          {/* Each with what it does, from effects.csv, under the sheet's name for it. */}
+          <Facts
+            rows={g.effects.map(([label, value, about]) => [
+              label,
+              value,
+              about && gear.effects[about],
+            ])}
+          />
         </Part>
       )}
 
@@ -306,7 +280,7 @@ function ItemDetails({
 
 const partVariants = cva('space-y-2 border-t border-stone-line px-4 pt-4', {
   variants: {
-    flush: { false: 'pb-4 last:pb-8', true: 'last:border-b' },
+    flush: { false: 'pb-4', true: 'last:border-b' },
   },
 })
 
@@ -345,14 +319,24 @@ function Part({
   )
 }
 
-/** Labelled lines: the label in a narrow column, the value wrapping beside it. */
-function Facts({ rows }: { rows: [string, ReactNode][] }) {
+/**
+ * Labelled lines: the label in a narrow column, the value wrapping beside it, and under the
+ * value, where there is one, a smaller line saying what it does.
+ */
+function Facts({ rows }: { rows: [label: string, value: ReactNode, note?: string][] }) {
   return (
-    <dl className="space-y-1 text-sm">
-      {rows.map(([label, value]) => (
+    <dl className="space-y-2 text-sm">
+      {rows.map(([label, value, note]) => (
         <div key={label} className="grid grid-cols-[6.5rem_1fr] gap-x-2">
           <dt className="text-ink-muted">{label}</dt>
-          <dd className="text-ink">{value}</dd>
+          <dd className="text-ink">
+            {value}
+            {note && (
+              <span className="mt-0.5 block text-xs leading-4 text-pretty text-ink-muted">
+                {note}
+              </span>
+            )}
+          </dd>
         </div>
       ))}
     </dl>

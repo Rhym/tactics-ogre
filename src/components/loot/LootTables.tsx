@@ -302,10 +302,6 @@ function ItemName({ item, href, mark }: { item: LootItem; href: ItemHref; mark: 
   )
 }
 
-/** The kind of equipment, under its name: "2H Sword". */
-const ItemType = ({ type }: { type?: string }) =>
-  type && <span className="block text-xs leading-4 text-ink-muted">{type}</span>
-
 /** Where a drop is, as the By item view and the item drawer write it. */
 export function PlaceLead({ line, bare }: { line: DropLine; bare: boolean }) {
   return (
@@ -370,7 +366,6 @@ function Battle({
             {line.best && <BestMark />}
             <ItemName item={line.item} href={itemHref} mark={mark} />
             <Qty qty={line.qty} />
-            <ItemType type={line.item.type} />
           </>
         )}
       />
@@ -473,9 +468,6 @@ export const ItemView = memo(function ItemView({
                 <div className="flex items-baseline justify-between gap-x-3 border-y border-stone-line px-2 py-0.5 sm:px-4">
                   <h3 className="font-semibold text-ink">
                     <ItemName item={item} href={itemHref} mark={mark} />
-                    {item.type && (
-                      <span className="text-xs font-normal text-ink-muted"> · {item.type}</span>
-                    )}
                   </h3>
                   <span className="shrink-0 text-xs text-ink-muted tabular-nums">
                     {lines.length} {lines.length === 1 ? 'place' : 'places'}

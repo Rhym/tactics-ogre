@@ -39,7 +39,7 @@ const groups: { title: string; sources: Source[] }[] = [
       {
         name: 'Neoseeker’s Tactics Ogre: Reborn guide',
         detail:
-          'The loot table pages by chautemoc, Wurmheart and Baravis, with Jimmy, Tibs, Katak and their commenters: Asvel’s tables in English, plus the notes on shops, special battles and reading positions.',
+          'The loot table pages by chautemoc, Wurmheart and Baravis, with Jimmy, Tibs, Katak and their commenters: Asvel’s tables in English, plus the notes on shops, special battles and reading positions. Its spell and cursed weapon pages describe most of the item drawer’s on-use effects.',
         url: 'https://www.neoseeker.com/tactics-ogre-reborn/guides/Palace_of_the_Dead',
       },
       {
@@ -53,6 +53,18 @@ const groups: { title: string; sources: Source[] }[] = [
         detail:
           'A community spreadsheet of every weapon and piece of armour, with stats, effects, set bonuses and recipes. The item drawer’s stats, sets and crafting lists come from it. Changed here: cut down to what drops, and the set bonuses reworded.',
         url: 'https://docs.google.com/spreadsheets/d/1QeEj1TD5eIze9i-HIl4DO6pZ9J3WClmg6n1316MlJts',
+      },
+      {
+        name: 'gcgx.games and ds-can.com Reborn data',
+        detail:
+          'Japanese data sites for Reborn. What the item drawer says move types, battle abilities, skill bonuses, spell range and status effects do comes mostly from them.',
+        url: 'https://gcgx.games/to_reborn/',
+      },
+      {
+        name: 'Gamer Journalist’s status effects list',
+        detail:
+          'Plain descriptions of every status in Reborn, which fill in what stilled, petrified and stunned units go through in the item drawer’s effects.',
+        url: 'https://gamerjournalist.com/all-status-effects-and-buffs-in-tactics-ogre-reborn/',
       },
     ],
   },

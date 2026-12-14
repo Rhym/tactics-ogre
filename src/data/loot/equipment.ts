@@ -6,6 +6,7 @@
  *                            loot:equipment` fetched them: one row an item, the sheet's own
  *                            column names, the type filled down onto every row
  *   sets.csv                 the sheet's set bonus tab, tidied by hand to one row a set
+ *   effects.csv              kept by hand: what each effect the items name does
  *
  * Only what drops in the loot tables is kept, matched by name with allowance for apostrophes,
  * spacing and case.
@@ -15,6 +16,7 @@ import { slug } from './parse.ts'
 import {
   GEAR_STATS,
   type GearData,
+  type GearEffect,
   type GearPair,
   type GearRef,
   type GearSet,
@@ -34,6 +36,8 @@ export const EQUIPMENT_TABS = [
 ] as const
 
 export const SET_COLUMNS = ['set', 'pieces', 'bonus', 'effect', 'requirement'] as const
+
+export const EFFECT_COLUMNS = ['effect', 'description'] as const
 
 /**
  * Uniques that are not equipment, so the sheet has no row for them: books, a relic and the
@@ -90,9 +94,14 @@ function num(value: string | undefined): number | null {
   return Number.isFinite(n) ? n : null
 }
 
+/** The sheet's misspellings, put right as it is read, so a fresh fetch keeps them right. */
+const SPELLING: Record<string, string> = { Torndado: 'Tornado' }
+
 /** A cell's text, or undefined for a blank or a dash. */
 const text = (value: string | undefined) =>
-  value && value !== '-' && value !== 'N/A' ? value.replace(/\s+x\s+(\d)/g, ' x$1') : undefined
+  value && value !== '-' && value !== 'N/A'
+    ? value.replace(/\s+x\s+(\d)/g, ' x$1').replace(/\w+/g, (word) => SPELLING[word] ?? word)
+    : undefined
 
 /** The sheet's damage words, where they differ from the resistance columns'. */
 const DAMAGE: Record<string, string> = { Crushing: 'Crush', Slashing: 'Slash', Piercing: 'Pierce' }
@@ -151,15 +160,24 @@ function toGear(row: Row, slot: LootGear['slot'], typeColumn: string): LootGear 
     if (Object.keys(resist).length === 0) resist = undefined
   }
 
-  const effects: GearPair[] = []
-  const effect = (label: string, value: string | undefined) => value && effects.push([label, value])
-  effect('Skill bonus', text(row['Skill Bonus']))
+  // Each effect keys its line in effects.csv: the effect's own name for most, without the uses
+  // or the rate; the label for the two whose meaning is the same on every item.
+  const effects: GearEffect[] = []
+  const effect = (label: string, value: string | undefined, about = value) =>
+    value && effects.push(about ? [label, value, about] : [label, value])
+  effect('Skill bonus', text(row['Skill Bonus']), 'Skill bonus')
   // "Spell Range +5" → "+5": the label says the rest.
-  effect('Spell range', text(row['Spell Range'])?.replace(/^Spell Range\s*/i, ''))
+  effect('Spell range', text(row['Spell Range'])?.replace(/^Spell Range\s*/i, ''), 'Spell range')
   const onHit = text(row['On-Hit Effect'])
   const rate = text(row['Infliction Rate'])
-  effect('On hit', onHit && (rate ? `${onHit} (${rate})` : onHit))
-  effect('On use', text(row['On-Use Effect']))
+  effect('On hit', onHit && (rate ? `${onHit} (${rate})` : onHit), onHit)
+  // "Firestorm II x3" → "Firestorm II (3 uses a battle)": the count is per battle, and refills.
+  const onUse = /^(.+?)(?:\s+x(\d+))?$/.exec(text(row['On-Use Effect']) ?? '')
+  if (onUse) {
+    const [, name, uses] = onUse
+    const count = uses && ` (${uses} ${uses === '1' ? 'use' : 'uses'} a battle)`
+    effect('On use', `${name}${count || ''}`, name)
+  }
   effect('Battle ability', text(row['Battle Ability']))
   effect('Move type', text(row['Move Type']))
   const hidden = text(row['Hidden Effect'])
@@ -167,9 +185,9 @@ function toGear(row: Row, slot: LootGear['slot'], typeColumn: string): LootGear 
   if (!set) effect('Hidden effect', hidden)
 
   const access = text(row['Class Access'])
-  // Most items say how many classes can use them, which the drawer leaves out; a class name in
-  // place of a count ("Songstress") is said as an effect.
-  if (access && !/^\d+ Classes?$/i.test(access)) effect('Only for', access)
+  // Most items say how many classes can use them, or "All Classes", which the drawer leaves out;
+  // a class name in their place ("Songstress") is said as an effect.
+  if (access && !/^(\d+ Classes?|All Classes)$/i.test(access)) effect('Only for', access, '')
 
   return {
     slot,
@@ -204,12 +222,28 @@ export function readSets(csv: string): Map<string, Omit<GearSet, 'pieces'> & { p
   return sets
 }
 
+/** effects.csv → what each effect does, by its name. */
+export function readEffects(csv: string): Map<string, string> {
+  const [header, ...rows] = parseCsv(csv)
+  if (header?.join(',') !== EFFECT_COLUMNS.join(','))
+    throw new Error(`effects.csv: the first line has to be\n  ${EFFECT_COLUMNS.join(',')}`)
+  const effects = new Map<string, string>()
+  for (const [i, cells] of rows.entries()) {
+    if (cells.every((c) => c.trim() === '')) continue
+    const [name, description] = cells.map((c) => c.trim())
+    if (!name || !description) throw new Error(`effects.csv, line ${i + 2}: a cell is empty`)
+    if (effects.has(name)) throw new Error(`effects.csv, line ${i + 2}: "${name}" again`)
+    effects.set(name, description)
+  }
+  return effects
+}
+
 /**
- * The equipment sheet, cut down to the loot items: their gear and the sets they belong to.
- * Stops on any name that doesn't add up.
+ * The equipment sheet, cut down to the loot items: their gear, the sets they belong to and what
+ * their effects do. Stops on any name that doesn't add up.
  */
 export function buildGear(
-  files: { weapons: string; armour: string; sets: string },
+  files: { weapons: string; armour: string; sets: string; effects: string },
   items: LootItem[],
 ): GearData {
   const byKey = new Map(items.map((item) => [matchKey(item.name), item]))
@@ -266,7 +300,21 @@ export function buildGear(
         `unique "${item.name}" has no row in the equipment sheet, nor is it in NOT_EQUIPMENT`,
       )
   }
+  // Every effect the items name says what it does, and every line of effects.csv is for one.
+  const known = readEffects(files.effects)
+  const used = new Set(
+    Object.values(gear).flatMap((g) => g.effects.flatMap(([, , about]) => about ?? [])),
+  )
+  const effects: GearData['effects'] = {}
+  for (const about of [...used].sort()) {
+    const description = known.get(about)
+    if (description) effects[about] = description
+    else fail.push(`effects.csv has no line for "${about}"`)
+  }
+  for (const name of known.keys())
+    if (!used.has(name)) fail.push(`effects.csv has a line for "${name}", which no item names`)
+
   if (fail.length > 0) throw new Error(`Equipment:\n  ${fail.join('\n  ')}`)
 
-  return { items: gear, sets }
+  return { items: gear, sets, effects }
 }

@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
-import { Button } from "@/components/ui/button"
+import { floatButtonVariants } from "@/components/floatButton"
 import { XIcon } from "lucide-react"
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
@@ -62,27 +62,30 @@ function SheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "fixed z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=left]:border-t-[length:env(safe-area-inset-top)] data-[side=right]:border-t-[length:env(safe-area-inset-top)] data-[side=left]:border-t-slate data-[side=right]:border-t-slate data-[side=left]:pb-[env(safe-area-inset-bottom)] data-[side=right]:pb-[env(safe-area-inset-bottom)] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
+          "fixed z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=left]:border-t-[length:env(safe-area-inset-top)] data-[side=right]:border-t-[length:env(safe-area-inset-top)] data-[side=left]:border-t-slate data-[side=right]:border-t-slate data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
           className
         )}
         {...props}
       >
         {/*
-          Project changes: the close button comes first, so it is first in tab order, and is a
-          44px target. Side sheets fill a phone, so in the installed iPhone app (viewport-fit=cover)
-          they keep clear of the status bar, with a slate strip behind it for its white lettering,
-          and of the home indicator.
+          Project changes. The close button comes first, so it is first in tab order. It is the
+          round slate button bottom right, where the page's back-to-top button sits, so it covers
+          that button exactly. Side sheets fill a phone, so in the installed iPhone app
+          (viewport-fit=cover) they keep clear of the status bar, with a slate strip behind it for
+          its white lettering. They run to the bottom edge: a side sheet scrolls in a SheetBody,
+          which ends with room to scroll clear of the button, so on Android, where Chrome draws
+          under the gesture bar, nothing is left standing below the scroll.
         */}
         {showCloseButton && (
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
-            <Button
-              variant="ghost"
-              className="absolute top-1 right-1 z-10 size-11"
-              size="icon"
+            <button
+              type="button"
+              title="Close"
+              className={floatButtonVariants({ anchor: "sheet", shown: true })}
             >
-              <XIcon className="size-5" />
+              <XIcon className="size-5" aria-hidden />
               <span className="sr-only">Close</span>
-            </Button>
+            </button>
           </SheetPrimitive.Close>
         )}
         {children}
@@ -96,6 +99,24 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sheet-header"
       className={cn("flex flex-col gap-0.5 p-4", className)}
+      {...props}
+    />
+  )
+}
+
+/**
+ * Project addition: the part of a side sheet that scrolls. It ends with room to scroll the last
+ * line clear of the close button (7.5rem up on a phone, 4.25rem on desktop). The room doesn't
+ * follow the safe-area inset, which Chrome on Android changes as its bottom bar comes and goes.
+ */
+function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="sheet-body"
+      className={cn(
+        "min-h-0 flex-1 overflow-y-auto overscroll-contain pb-32 md:pb-20",
+        className
+      )}
       {...props}
     />
   )
@@ -146,6 +167,7 @@ export {
   SheetClose,
   SheetContent,
   SheetHeader,
+  SheetBody,
   SheetFooter,
   SheetTitle,
   SheetDescription,

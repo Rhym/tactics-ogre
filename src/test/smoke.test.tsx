@@ -143,17 +143,17 @@ describe('the loot page', () => {
     for (const name of ['Palace of the Dead', 'San Bronsa', 'Shrines', 'Pirate’s Graveyard'])
       expect(screen.getByRole('region', { name })).toBeInTheDocument()
     expect(screen.getByText('254 battles')).toBeInTheDocument()
-    // A battle is a block of table rows: each drop with its type, who carries it, their tile,
+    // A battle is a block of table rows: each drop, who carries it, their tile,
     // then the rate, with nothing to open or press but the item's name, and no ore or pumpkins.
     const b64 = screen.getByRole('heading', { name: 'B64' }).closest('tbody')!
     expect(b64).toHaveTextContent(/grab Boreas here/)
     expect(b64).toHaveTextContent(
-      'Relic: Boreas1H AxeIncubus18,735%Gryphon18,12Cockatrice14,14Cyclops13,0',
+      'Relic: BoreasIncubus18,735%Gryphon18,12Cockatrice14,14Cyclops13,0',
     )
     expect(b64).not.toHaveTextContent('Krystallos Ore')
     expect(b64.querySelectorAll('button')).toHaveLength(0)
     const [item, rate] = [...b64.querySelectorAll('[rowspan="4"]')]
-    expect([item.textContent, rate.textContent]).toEqual(['Relic: Boreas1H Axe', '35%'])
+    expect([item.textContent, rate.textContent]).toEqual(['Relic: Boreas', '35%'])
     // The name is a real link to the item's drawer, so it opens in a new tab too.
     expect(within(item as HTMLElement).getByRole('link', { name: 'Boreas' })).toHaveAttribute(
       'href',
@@ -190,7 +190,7 @@ describe('the loot page', () => {
     expect(screen.queryByRole('region', { name: 'San Bronsa' })).not.toBeInTheDocument()
     const palace = screen.getByRole('region', { name: 'Palace of the Dead' })
     // The item once, beside the four enemies that carry it.
-    expect(palace).toHaveTextContent('Relic: Boreas1H AxeIncubus18,735%Gryphon18,12')
+    expect(palace).toHaveTextContent('Relic: BoreasIncubus18,735%Gryphon18,12')
     expect(palace.querySelectorAll('mark')).toHaveLength(1)
     expect(palace).not.toHaveTextContent('Glass Pumpkin')
   })
@@ -252,7 +252,7 @@ describe('the loot page', () => {
     expect(await search()).toHaveValue('boreas')
   })
 
-  it('taps through to another piece of a set, back, and closes all the way', async () => {
+  it('taps through the pieces of a set in place, and closes in one step', async () => {
     renderAt('/loot?q=ogre+blade')
     fireEvent.click((await screen.findAllByRole('link', { name: 'Ogre Blade' }))[0])
     const drawer = await screen.findByRole('dialog', { name: 'Ogre Blade' })
@@ -272,9 +272,8 @@ describe('the loot page', () => {
     fireEvent.click(within(drawer).getByRole('link', { name: 'Ogre Shield' }))
     expect(await screen.findByRole('dialog', { name: 'Ogre Shield' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Ogre Shield' })).toHaveFocus()
-    // A way back that doesn't rely on a back button, which an installed iPhone app lacks.
-    fireEvent.click(screen.getByRole('button', { name: 'Ogre Blade' }))
-    expect(await screen.findByRole('dialog', { name: 'Ogre Blade' })).toBeInTheDocument()
+    // The new item takes the last one's place: there is no stepping back through them.
+    expect(screen.queryByRole('button', { name: 'Ogre Blade' })).not.toBeInTheDocument()
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('link', { name: 'Ogre Helm' }))
     await screen.findByRole('dialog', { name: 'Ogre Helm' })
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
@@ -298,6 +297,20 @@ describe('the loot page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(await screen.findByText('254 battles')).toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('says what each effect does, and how many uses a battle', async () => {
+    renderAt('/loot?item=sparkguard-boots')
+    const boots = await screen.findByRole('dialog', { name: 'Sparkguard Boots' })
+    const effects = within(within(boots).getByRole('region', { name: 'Effects' }))
+    expect(effects.getByText('Lavawalk')).toHaveTextContent(
+      'Lets the wearer walk on and stop on lava.',
+    )
+    expect(effects.getByText('Swiftfoot I')).toHaveTextContent('+1 Move.')
+    cleanup()
+    renderAt('/loot?item=yama')
+    const yama = await screen.findByRole('dialog', { name: 'Yama' })
+    expect(yama).toHaveTextContent('Firestorm II (3 uses a battle)')
   })
 
   it('says when an item link is out of date', async () => {

@@ -527,7 +527,12 @@ describe('the equipment data', () => {
   it('is what the generated gear was built from', () => {
     const items = finds.map(({ id, name, category }) => ({ id, name, category }))
     const built = buildGear(
-      { weapons: file('weapons'), armour: file('armour'), sets: file('sets') },
+      {
+        weapons: file('weapons'),
+        armour: file('armour'),
+        sets: file('sets'),
+        effects: file('effects'),
+      },
       items,
     )
     expect(built).toEqual(gear)
@@ -573,13 +578,32 @@ describe('the equipment data', () => {
       ['Pierce', 12],
     ])
     // The infliction rate goes with its effect, as a percentage.
-    expect(gear.items['ogre-blade'].effects).toContainEqual(['On hit', 'Dark Averse (20%)'])
+    expect(gear.items['ogre-blade'].effects).toContainEqual([
+      'On hit',
+      'Dark Averse (20%)',
+      'Dark Averse',
+    ])
+    // Each effect keys what it does, without the uses or the rate.
+    expect(gear.items['sparkguard-boots'].effects).toContainEqual([
+      'Move type',
+      'Lavawalk',
+      'Lavawalk',
+    ])
+    expect(gear.items.yama.effects).toContainEqual(['On use', expect.any(String), 'Firestorm II'])
+    expect(gear.effects.Lavawalk).toBeTruthy()
+    // The sheet's misspelling is put right.
+    expect(gear.effects['Tornado II']).toBeTruthy()
     expect(gear.items['ogre-blade'].set).toBe('ogre')
   })
 
   it('stops on a name that doesn’t add up', () => {
     const items = finds.map(({ id, name, category }) => ({ id, name, category }))
-    const files = { weapons: file('weapons'), armour: file('armour'), sets: file('sets') }
+    const files = {
+      weapons: file('weapons'),
+      armour: file('armour'),
+      sets: file('sets'),
+      effects: file('effects'),
+    }
     expect(() =>
       buildGear(
         { ...files, weapons: files.weapons.replace(',Aqua Hammer,', ',Aqua Hamer,') },
@@ -589,5 +613,11 @@ describe('the equipment data', () => {
     expect(() =>
       buildGear({ ...files, sets: files.sets.replace('Ogre Helm;', 'Ogre Hat;') }, items),
     ).toThrow(/"Ogre Hat" \(Ogre\) isn't in the equipment sheet/)
+    expect(() =>
+      buildGear({ ...files, effects: files.effects.replace(/^Lavawalk,.*\n/m, '') }, items),
+    ).toThrow(/effects.csv has no line for "Lavawalk"/)
+    expect(() =>
+      buildGear({ ...files, effects: `${files.effects}Moonwalk,Walks backwards.\n` }, items),
+    ).toThrow(/effects.csv has a line for "Moonwalk", which no item names/)
   })
 })
