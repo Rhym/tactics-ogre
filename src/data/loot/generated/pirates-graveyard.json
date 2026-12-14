@@ -9,8 +9,7 @@
   }
  ],
  "notes": [
-  "Every map has more than one line-up of enemies, so check each one for the drop you’re after.",
-  "Positions count from 0: the first number is how far down from the top of the map, the second how far in from the right. Raised tiles can throw the count off, and the guide’s authors call the method unconfirmed."
+  "Every map has more than one line-up of enemies, so check each one for the drop you’re after."
  ],
  "battles": [
   {

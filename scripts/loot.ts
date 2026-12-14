@@ -37,9 +37,6 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const SOURCES = path.join(ROOT, 'docs/reference/loot')
 const OUT = path.join(ROOT, 'src/data/loot/generated')
 
-const COUNT_FROM_TOP =
-  'Positions count from 0: the first number is how far down from the top of the map, the second how far in from the right. Raised tiles can throw the count off, and the guide’s authors call the method unconfirmed.'
-
 /* ── Palace of the Dead ─────────────────────────────────────────────────────────────────── */
 
 /** Floor bands, as the Palace Guidebooks split them. */
@@ -158,7 +155,6 @@ const shrines: DungeonConfig = {
   areas: SHRINES.map(([, temple]) => ({ id: temple.toLowerCase(), title: `Temple of ${temple}` })),
   notes: [
     '**First clear** battles are each shrine’s guardian and boss fights, with guaranteed drops. **Repeat visits** are what you meet there afterwards. The tables don’t name the two; this is the tracker’s reading of them.',
-    COUNT_FROM_TOP,
   ],
   heading: /^(\w+ Fortress|Within the Fortress|Temple of \w+ B\d|Sanctum of \w+)\b/,
   place(title) {
@@ -219,7 +215,6 @@ const piratesGraveyard: DungeonConfig = {
   areas: [{ id: 'graveyard', title: 'Pirate’s Graveyard' }],
   notes: [
     'Every map has more than one line-up of enemies, so check each one for the drop you’re after.',
-    COUNT_FROM_TOP,
   ],
   heading: new RegExp(`^(${GRAVEYARD_MAPS.join('|')})\\b`),
   place(title) {

@@ -96,8 +96,6 @@ export const steps: Step[] = [
             say: ['Why Not?'],
             mustSurvive: true,
             tip: 'If you deny him, he gets one more (final) chance in Chapter 4 Law. He’s an enemy on the Chaos route.',
-            verify:
-              'Exact wording unconfirmed for Reborn: accepting is the first option. One guide places his offer at Almorica Castle after the battle.',
           },
           {
             id: 'law-ch2-arycelle-alive',
