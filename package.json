@@ -1,7 +1,7 @@
 {
   "name": "tactics-ogre-tracker",
   "private": true,
-  "version": "1.0.25",
+  "version": "1.0.26",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,6 +17,7 @@
     "portraits": "node scripts/portraits.ts",
     "assets": "node scripts/assets.ts",
     "og-image": "node scripts/og-image.ts",
+    "screenshots": "node scripts/screenshots.ts",
     "loot": "node scripts/loot.ts",
     "loot:import": "node scripts/loot.ts import",
     "loot:equipment": "node scripts/loot.ts equipment"

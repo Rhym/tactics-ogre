@@ -118,6 +118,8 @@ export default defineConfig({
         background_color: SLATE,
         display: 'standalone',
         orientation: 'portrait',
+        // Says which app this is, whatever address it is installed from.
+        id: '/',
         start_url: '/',
         scope: '/',
         lang: 'en',
@@ -126,6 +128,39 @@ export default defineConfig({
           { name: 'Roster', url: '/roster' },
           { name: 'Side quests', url: '/side-quests' },
           { name: 'Loot', url: '/loot' },
+        ],
+        // What Chrome's install prompt shows, on a phone (narrow) and on desktop (wide). The
+        // files come from `npm run screenshots`. Only the prompt fetches them: they are outside
+        // the precache patterns below, so they add nothing to the offline download.
+        screenshots: [
+          {
+            src: 'screenshots/route.webp',
+            sizes: '780x1688',
+            type: 'image/webp',
+            form_factor: 'narrow',
+            label: 'The Route tab: the checklist, step by step',
+          },
+          {
+            src: 'screenshots/roster.webp',
+            sizes: '780x1688',
+            type: 'image/webp',
+            form_factor: 'narrow',
+            label: 'The Roster: every unit, and who has joined',
+          },
+          {
+            src: 'screenshots/side-quests.webp',
+            sizes: '780x1688',
+            type: 'image/webp',
+            form_factor: 'narrow',
+            label: 'Side quests: the orbs for Deneb',
+          },
+          {
+            src: 'screenshots/desktop.webp',
+            sizes: '1280x800',
+            type: 'image/webp',
+            form_factor: 'wide',
+            label: 'The Route tab on a desktop screen',
+          },
         ],
       },
       workbox: {

@@ -164,7 +164,7 @@ export function CreditsPage() {
                     href={source.tip.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-md bg-slate px-3 py-1.5 text-sm font-semibold text-slate-ink transition-colors duration-150 outline-none hover:bg-slate/90 focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-md bg-slate px-3 py-1.5 text-sm font-semibold text-slate-ink outline-none hover:bg-slate/90 focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     <CoffeeIcon className="size-4 shrink-0" aria-hidden />
                     {source.tip.label}

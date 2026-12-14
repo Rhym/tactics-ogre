@@ -10,13 +10,17 @@ An offline PWA checklist for recruiting every unique unit in _Tactics Ogre: Rebo
 6. Beat the final boss
 7. All the CODAs
 
-There are three tabs:
+There are five tabs:
 
 - **Route**: the step-by-step checklist, with a "Jump to it" button for the next task.
 - **Roster**: all 39 unique units, filterable by status and route. Open one to see every step that leads to them joining. (Felicia, the optional 40th, only appears on the route.)
 - **Side quests**: orbs for Deneb, the Wicce relic, Ancient Temples, Palace of the Dead and class marks.
+- **Loot**: the drop tables for Pirate's Graveyard, the shrines, Palace of the Dead and San Bronsa, searchable by item, enemy or floor. Tap a piece of equipment for its stats.
+- **Credits**: where the information and art come from, and the app's version number.
 
-Progress is saved in the browser (localStorage). Use **Settings → Export backup** to save a JSON file, and **Import backup** to load it on another device.
+Progress is saved in the browser (localStorage). Use **Settings → Export backup** to save a JSON file, and **Import backup** to load it on another device. Tabs open on the same device stay in step with each other.
+
+The Roster's filters and open unit, like the Loot page's search and open item, are kept in the address (`/roster?status=missing&unit=ozma`), so a link or a refresh brings them back and Back closes the sheet.
 
 ## Development
 
@@ -81,6 +85,8 @@ Every mode bakes the portrait's soft drop shadow into the file.
 
 Textures, tints and shadows are baked into these files on purpose: blend modes and filters at paint time make scrolling stutter on phones. The scripts take the theme colours from `scripts/color.ts`, so if you change a stone, slate or banner token in `src/index.css`, update it there too and rerun `npm run assets`.
 
+**Install prompt screenshots** (`npm run screenshots` → `public/screenshots/`) are what Chrome shows when someone installs the app, on a phone and on desktop. The script makes them from the announcement's PNGs in `screenshots/`, as WebP; the manifest in `vite.config.ts` lists them. Rerun it after retaking those PNGs.
+
 **Link preview** (`npm run og-image` → `public/og-image.jpg`) is the 1200 × 630 card shown when the site is shared. It uses the official _Reborn_ logo (`docs/reference/reborn-logo.jpg`, a JPEG on white that the script keys out), plus the generated art and portraits, so rerun it after `assets` or `portraits` if the map, stone or line-up changed. The lettering is Michroma, drawn from the font's glyph outlines by `scripts/font.ts`, because sharp's text rendering ignores font files on macOS.
 
 ## Loot data
@@ -127,7 +133,7 @@ When you deploy a new version, the installed app downloads it in the background 
 
 Recruitment info comes from **Mori's** _Tactics Ogre Reborn Recruitment Guide_ (v1.1), plus community notes from Reddit, GameFAQs, Steam and TheGamer. Game art (portraits, logo, map, icons) © Square Enix, from sheets ripped and shared on The Spriters Resource. This is a personal, non-commercial fan tool.
 
-## Announcment
+## Announcement
 
 Announcement for r/TacticsOgre. Upload the images from `screenshots/` in the order below.
 

@@ -1,6 +1,13 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import {
+  MemoryRouter,
+  useLocation,
+  useNavigate,
+  type Location,
+  type NavigateFunction,
+} from 'react-router'
 import App from '@/App'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { APP_SCROLL_ID } from '@/lib/dom'
 import { useProgress } from '@/store/progress'
 
@@ -124,6 +131,124 @@ it('lists a unit’s lead-up steps in their roster sheet, grouped by section', (
   expect(sheet).not.toHaveTextContent('Joined')
   fireEvent.click(boxes.at(-1)!)
   expect(sheet).toHaveTextContent('Joined')
+})
+
+describe('the roster’s address', () => {
+  /** Stands in for the browser's Back button and address bar. */
+  let navigate: NavigateFunction
+  let location: Location
+  function Probe() {
+    navigate = useNavigate()
+    location = useLocation()
+    return null
+  }
+  const renderRoster = (path: string) =>
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <Probe />
+        <App />
+      </MemoryRouter>,
+    )
+
+  it('keeps the filters, leaving the defaults out', () => {
+    renderRoster('/roster')
+    fireEvent.click(screen.getByRole('radio', { name: 'Missing' }))
+    expect(location.search).toBe('?status=missing')
+    fireEvent.click(screen.getByRole('radio', { name: 'Chaos' }))
+    expect(location.search).toBe('?status=missing&route=chaos')
+    // Cressida is Chaos only; Ozma is Law only.
+    expect(screen.getByRole('button', { name: /cressida/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /ozma/i })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('radio', { name: 'All' }))
+    expect(location.search).toBe('?route=chaos')
+  })
+
+  it('starts from the filters in a link', () => {
+    renderRoster('/roster?status=recruited&route=law')
+    expect(screen.getByRole('radio', { name: 'Recruited' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Law' })).toBeChecked()
+    expect(screen.getByText(/no units match these filters yet/i)).toBeInTheDocument()
+  })
+
+  it('opens a unit from the grid, and Back closes the sheet without leaving the page', () => {
+    renderRoster('/roster?status=missing')
+    fireEvent.click(screen.getByRole('button', { name: /ozma/i }))
+    expect(screen.getByRole('dialog', { name: 'Ozma' })).toBeInTheDocument()
+    expect(location.search).toBe('?status=missing&unit=ozma')
+    act(() => void navigate(-1))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(location.pathname + location.search).toBe('/roster?status=missing')
+  })
+
+  it('closes a sheet it opened by stepping back, so Back never opens it again', () => {
+    renderRoster('/roster')
+    fireEvent.click(screen.getByRole('button', { name: /ozma/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(location.search).toBe('')
+    // The sheet's entry is ahead of this one now, not behind it.
+    act(() => void navigate(1))
+    expect(screen.getByRole('dialog', { name: 'Ozma' })).toBeInTheDocument()
+  })
+
+  it('opens a linked unit, and closes onto the grid', () => {
+    renderRoster('/roster?unit=ravness')
+    const sheet = screen.getByRole('dialog', { name: 'Ravness' })
+    fireEvent.keyDown(sheet, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(location.pathname + location.search).toBe('/roster')
+    expect(screen.getByRole('button', { name: /ravness/i })).toBeInTheDocument()
+  })
+
+  it('ignores a unit or a filter it doesn’t know', () => {
+    renderRoster('/roster?unit=nobody&status=sideways')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'All' })).toBeChecked()
+    expect(screen.getByRole('button', { name: /ozma/i })).toBeInTheDocument()
+  })
+})
+
+describe('when a page throws', () => {
+  function Boom(): never {
+    throw new Error('boom')
+  }
+  const renderBroken = () =>
+    render(
+      <ErrorBoundary>
+        <Boom />
+      </ErrorBoundary>,
+    )
+
+  beforeEach(() => {
+    // React reports the error it caught; the test means it to happen.
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+  afterEach(() => vi.restoreAllMocks())
+
+  it('says so and offers a reload, in place of a blank page', () => {
+    renderBroken()
+    expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong')
+    expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument()
+    // Nothing is ticked, so there is nothing to back up.
+    expect(screen.queryByRole('button', { name: 'Save a backup' })).not.toBeInTheDocument()
+  })
+
+  it('saves a backup of what is in storage', async () => {
+    useProgress.getState().setChecked('canopus', true)
+    useProgress.getState().setChecked('jeunan', true)
+    // jsdom has no blob URLs, and a click on a download link goes nowhere.
+    const blobs: Blob[] = []
+    URL.createObjectURL = (blob: Blob) => (blobs.push(blob), 'blob:backup')
+    URL.revokeObjectURL = () => {}
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+
+    renderBroken()
+    expect(screen.getByRole('alert')).toHaveTextContent('2 tasks ticked')
+    fireEvent.click(screen.getByRole('button', { name: 'Save a backup' }))
+    expect(await screen.findByText('Backup saved.')).toBeInTheDocument()
+    expect(click).toHaveBeenCalledOnce()
+    expect(JSON.parse(await blobs[0].text()).checked).toEqual(['canopus', 'jeunan'])
+  })
 })
 
 it('renders the credits', () => {

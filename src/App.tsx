@@ -42,7 +42,16 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AppShell>
-      <Toaster position="top-center" />
+      {/*
+        The installed iPhone app runs under the status bar (viewport-fit=cover), and sonner keeps
+        no clear of it by itself, so the top offset is the safe area plus a little, and never
+        less than sonner's own (24px, or 16px on a phone).
+      */}
+      <Toaster
+        position="top-center"
+        offset={{ top: 'max(1.5rem, calc(env(safe-area-inset-top) + 0.5rem))' }}
+        mobileOffset={{ top: 'max(1rem, calc(env(safe-area-inset-top) + 0.5rem))' }}
+      />
     </>
   )
 }

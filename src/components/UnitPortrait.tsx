@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import type { Unit } from '@/data'
 
 /** Sizes are widths; height follows the guide's 82:114 portrait shape. */
-const portraitVariants = cva('relative aspect-[82/114] shrink-0 transition-[filter] duration-200', {
+const portraitVariants = cva('relative aspect-[82/114] shrink-0', {
   variants: {
     size: { sm: 'w-9', md: 'w-12', lg: 'w-20' },
     /** Not recruited yet (roster): faded and grey. */

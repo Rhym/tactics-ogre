@@ -17,12 +17,12 @@ import { percent } from '@/lib/progress'
 import { countChecked, useProgress } from '@/store/progress'
 
 const orbCardVariants = cva(
-  'stone-card flex h-full cursor-pointer items-start gap-3 p-3 transition-colors duration-150 hover:bg-stone-card-hi',
+  'stone-card flex h-full cursor-pointer items-start gap-3 p-3 hover:bg-stone-card-hi',
   { variants: { done: { true: 'bg-stone-sunk/70' } } },
 )
 
 /** An unlocked orb's dragon goes grey, like a recruited unit's portrait. */
-const orbDragonVariants = cva('transition-[filter] duration-200', {
+const orbDragonVariants = cva('', {
   variants: { done: { true: 'grayscale' } },
 })
 

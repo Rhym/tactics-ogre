@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority'
 import { CheckIcon, CircleDashedIcon } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { FilterGroup } from '@/components/FilterGroup'
 import { RichText } from '@/components/RichText'
 import { RouteBadge } from '@/components/RouteBadge'
@@ -20,8 +21,26 @@ import { getUnit, rosterUnits, unitTaskGroups, type Chapter, type Unit } from '@
 import { unitProgress } from '@/lib/progress'
 import { isUnitRecruited, useProgress } from '@/store/progress'
 
-type StatusFilter = 'all' | 'missing' | 'recruited'
-type RouteFilter = 'all' | 'law' | 'neutral' | 'chaos'
+/** Each filter's values as the address writes them. The first is the default, and is left out. */
+const statusFilters = ['all', 'missing', 'recruited'] as const
+const routeFilters = ['all', 'law', 'neutral', 'chaos'] as const
+type StatusFilter = (typeof statusFilters)[number]
+type RouteFilter = (typeof routeFilters)[number]
+
+/** A filter's value from the address, or its default for anything the page doesn't know. */
+function oneOf<T extends string>(values: readonly T[], value: string | null): T {
+  return values.find((v) => v === value) ?? values[0]
+}
+
+/**
+ * What the page keeps with an open unit's entry in the history. `opened` says the page opened
+ * the sheet, so closing it steps back to the grid; without it the sheet came from a link, and
+ * there is nothing of the page's behind it to step back to. (The Loot page's drawer does the
+ * same.)
+ */
+interface RosterState {
+  opened?: boolean
+}
 
 const chapterTitles: Record<string, string> = {
   1: 'Chapter 1',
@@ -33,7 +52,7 @@ const chapterTitles: Record<string, string> = {
 const chapterOrder: Chapter[] = [1, 2, 3, 4, 'coda']
 
 const unitCardVariants = cva(
-  'stone-card flex h-full w-full items-center gap-2.5 p-2 text-left transition-colors duration-150 outline-none hover:bg-stone-card-hi focus-visible:ring-3 focus-visible:ring-ring/50',
+  'stone-card flex h-full w-full items-center gap-2.5 p-2 text-left outline-none hover:bg-stone-card-hi focus-visible:ring-3 focus-visible:ring-ring/50',
   { variants: { done: { true: 'bg-stone-sunk/70' } } },
 )
 
@@ -44,10 +63,39 @@ const unitStatusVariants = cva(
 
 export function RosterPage() {
   const checked = useProgress((s) => s.checked)
-  const [status, setStatus] = useState<StatusFilter>('all')
-  const [route, setRoute] = useState<RouteFilter>('all')
-  const [selected, setSelected] = useState<Unit | null>(null)
+  // The filters and the open unit live in the address (`/roster?status=missing&unit=ozma`), so
+  // a refresh or a link brings them back, and Back closes the sheet instead of leaving the page.
+  const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
+  const history = (useLocation().state ?? {}) as RosterState
+  const status = oneOf(statusFilters, params.get('status'))
+  const route = oneOf(routeFilters, params.get('route'))
+  const unitId = params.get('unit')
+  const selected = rosterUnits.find((u) => u.id === unitId) ?? null
   const { recruited, total } = unitProgress(checked)
+
+  function setFilter(key: 'status' | 'route', value: string) {
+    const next = new URLSearchParams(params)
+    if (value === 'all') next.delete(key)
+    else next.set(key, value)
+    setParams(next, { replace: true })
+  }
+
+  function openUnit(id: string) {
+    const next = new URLSearchParams(params)
+    next.set('unit', id)
+    navigate({ search: `?${next}` }, { state: { opened: true } satisfies RosterState })
+  }
+
+  function closeUnit() {
+    if (history.opened) {
+      navigate(-1)
+      return
+    }
+    const next = new URLSearchParams(params)
+    next.delete('unit')
+    setParams(next, { replace: true })
+  }
 
   const groups = useMemo(() => {
     const visible = rosterUnits.filter((u) => {
@@ -70,20 +118,20 @@ export function RosterPage() {
           of {total} units recruited
         </p>
         <div className="flex flex-wrap gap-2">
-          <FilterGroup
+          <FilterGroup<StatusFilter>
             label="Status"
             value={status}
-            onChange={setStatus}
+            onChange={(v) => setFilter('status', v)}
             options={[
               ['all', 'All'],
               ['missing', 'Missing'],
               ['recruited', 'Recruited'],
             ]}
           />
-          <FilterGroup
+          <FilterGroup<RouteFilter>
             label="Route"
             value={route}
-            onChange={setRoute}
+            onChange={(v) => setFilter('route', v)}
             options={[
               ['all', 'Any route'],
               ['law', 'Law'],
@@ -113,7 +161,7 @@ export function RosterPage() {
                 <li key={u.id}>
                   <button
                     type="button"
-                    onClick={() => setSelected(u)}
+                    onClick={() => openUnit(u.id)}
                     className={unitCardVariants({ done })}
                   >
                     <UnitPortrait unit={u} size="md" muted={!done} />
@@ -139,7 +187,7 @@ export function RosterPage() {
         </section>
       ))}
 
-      <UnitSheet unit={selected} onClose={() => setSelected(null)} />
+      <UnitSheet unit={selected} onClose={closeUnit} />
     </div>
   )
 }

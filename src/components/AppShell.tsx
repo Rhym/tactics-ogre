@@ -26,7 +26,7 @@ const nav: { to: string; label: string; icon: LucideIcon }[] = [
 ]
 
 const desktopNavLinkVariants = cva(
-  'flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition-colors duration-150',
+  'flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold',
   {
     variants: {
       active: {
@@ -38,7 +38,7 @@ const desktopNavLinkVariants = cva(
 )
 
 const mobileNavLinkVariants = cva(
-  'relative flex h-full flex-col items-center justify-center gap-1 text-xs font-semibold transition-opacity duration-150',
+  'relative flex h-full flex-col items-center justify-center gap-1 text-xs font-semibold',
   {
     variants: {
       active: {

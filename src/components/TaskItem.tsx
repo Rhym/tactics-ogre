@@ -50,7 +50,7 @@ const checkboxVariants = cva('size-6 rounded-md border-2 [&_svg]:size-4', {
 })
 
 const recruitCardVariants = cva(
-  'stone-card grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3 p-3 transition-colors duration-200 sm:gap-x-4 sm:p-4',
+  'stone-card grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3 p-3 sm:gap-x-4 sm:p-4',
   { variants: { checked: { true: 'bg-stone-sunk/70' } } },
 )
 
@@ -60,7 +60,7 @@ const recruitNameVariants = cva(
   { variants: { checked: { true: 'line-through decoration-ink-muted' } } },
 )
 
-const noteCardVariants = cva('relative flex gap-3 p-3 transition-colors duration-200 sm:px-4', {
+const noteCardVariants = cva('relative flex gap-3 p-3 sm:px-4', {
   variants: {
     tone: {
       slate: 'rounded-lg text-slate-ink shadow-[inset_0_1px_0_oklch(1_0_0/0.08)]',
