@@ -150,7 +150,7 @@ function UnitSheet({ unit, onClose }: { unit: Unit | null; onClose: () => void }
       <SheetContent className="gap-0 overflow-y-auto bg-stone-page data-[side=right]:w-full data-[side=right]:sm:max-w-lg">
         {unit && (
           <>
-            <SheetHeader className="flex-row items-center gap-3 border-b pr-12">
+            <SheetHeader className="flex-row items-center gap-3 border-b pr-14">
               <UnitPortrait unit={unit} size="lg" muted={!isUnitRecruited(checked, unit.id)} />
               <div className="min-w-0">
                 <SheetTitle className="text-emboss font-heading text-lg text-ink uppercase">

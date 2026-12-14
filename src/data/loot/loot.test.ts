@@ -5,7 +5,7 @@ import {
   findsById,
   isBestRate,
   lootRows,
-  GEAR_ATTRS,
+  GEAR_STATS,
   type GearData,
   type LootBattle,
 } from '@/data/loot'
@@ -541,10 +541,7 @@ describe('the equipment data', () => {
   })
 
   it('refers only to items and sets that exist', () => {
-    const refs = [
-      ...Object.values(gear.sets).flatMap((s) => s.pieces),
-      ...Object.values(gear.usedIn).flat(),
-    ]
+    const refs = Object.values(gear.sets).flatMap((s) => s.pieces)
     for (const ref of refs.filter((r) => r.id)) expect(findsById[ref.id!], ref.name).toBeDefined()
     for (const [id, g] of Object.entries(gear.items))
       if (g.set) expect(gear.sets[g.set], id).toBeDefined()
@@ -552,19 +549,24 @@ describe('the equipment data', () => {
 
   it('reads a row as the drawer shows it', () => {
     const aegis = gear.items.aegis
-    expect(aegis).toMatchObject({ slot: 'armour', type: 'Shield', rarity: 'Relic', classes: 8 })
-    expect(aegis.lead).toEqual(['DEF', 37])
-    expect(aegis.meta).toEqual([
-      ['ATK', 55],
-      ['Range', 1],
-      ['WT', 5],
-      ['RT', 21],
+    expect(aegis).toMatchObject({ slot: 'armour', type: 'Shield', rarity: 'Relic' })
+    // Every number keeps its place, null where the item has none. A shield has both ATK and DEF.
+    const stat = (g: typeof aegis, name: (typeof GEAR_STATS)[number]) =>
+      g.stats[GEAR_STATS.indexOf(name)]
+    expect(aegis.stats).toHaveLength(GEAR_STATS.length)
+    expect(stat(aegis, 'DEF')).toBe(37)
+    expect(stat(aegis, 'ATK')).toBe(55)
+    expect(stat(aegis, 'WEIGHT')).toBe(5)
+    expect(stat(aegis, 'RES')).toBe(10)
+    expect(stat(aegis, 'STR')).toBeNull()
+    expect(stat(gear.items['ogre-blade'], 'DEF')).toBeNull()
+    expect(stat(gear.items['ogre-blade'], 'AVD')).toBe(-5)
+    // Bonuses are named as resistances are, so each takes the same icon.
+    expect(aegis.bonus).toEqual([
+      ['Crush', 8],
+      ['Light', 15],
     ])
-    // Every attribute keeps its place, null where the item has none.
-    expect(aegis.attrs).toHaveLength(GEAR_ATTRS.length)
-    expect(aegis.attrs[GEAR_ATTRS.indexOf('RES')]).toBe(10)
-    expect(aegis.attrs[GEAR_ATTRS.indexOf('STR')]).toBeNull()
-    expect(aegis.bonus).toEqual(['Crushing 8', 'Light 15'])
+    expect(gear.items.bentisca.bonus).toContainEqual(['Dragon', expect.any(Number)])
     expect(aegis.resist?.physical).toEqual([
       ['Crush', 18],
       ['Slash', 17],

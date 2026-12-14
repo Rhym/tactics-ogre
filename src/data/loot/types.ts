@@ -32,16 +32,10 @@ export interface LootGear {
   type: string
   /** The sheet's rarity: Relic, Unique, Cursed, Rare or Crafted. */
   rarity?: string
-  /** How many classes can equip it; the sheet doesn't say which. */
-  classes?: number
-  /** The headline number: ATK for a weapon, DEF for armour. */
-  lead?: GearPair
-  /** Range, WT, RT and the rest of the numbers that aren't attributes. */
-  meta: GearPair[]
-  /** The attributes in GEAR_ATTRS order, null where the item has none, so positions hold. */
-  attrs: (number | null)[]
-  /** Damage bonuses, written out: "Slashing 30", "Air 30", "vs Dragon 35". */
-  bonus: string[]
+  /** The numbers in GEAR_STATS order, null where the item has none, so positions hold. */
+  stats: (number | null)[]
+  /** Damage bonuses: physical, elemental, then racial, each named as GEAR_ICONS has it. */
+  bonus: GearPair[]
   /** Armour's resistances, by group, non-zero only. */
   resist?: { physical?: GearPair[]; elemental?: GearPair[]; racial?: GearPair[] }
   effects: GearPair[]
@@ -49,10 +43,19 @@ export interface LootGear {
   set?: string
 }
 
-/** The attributes of a piece of equipment, in the order the game's status screen lists them. */
-export const GEAR_ATTRS = [
+/**
+ * The numbers the item drawer lists, in its order: down the left column, then the right, as the
+ * game's item window has them. The sheet's columns, except WEIGHT (its WT).
+ */
+export const GEAR_STATS = [
+  'RANGE',
+  'WEIGHT',
+  'RT',
+  'ATK',
+  'DEF',
   'HP',
   'MP',
+  'LUK',
   'STR',
   'VIT',
   'DEX',
@@ -61,14 +64,12 @@ export const GEAR_ATTRS = [
   'INT',
   'MND',
   'RES',
-  'LUK',
 ] as const
 
 /** Something named in the equipment data, and its item id where it drops in the loot tables. */
 export interface GearRef {
   name: string
   id?: string
-  qty?: number
 }
 
 export interface GearSet {
@@ -86,8 +87,6 @@ export interface GearData {
   items: Record<string, LootGear>
   /** By set id. */
   sets: Record<string, GearSet>
-  /** By material item id: what it goes into. */
-  usedIn: Record<string, GearRef[]>
 }
 
 /** An enemy that drops something: one entry of generated/enemies.json. */

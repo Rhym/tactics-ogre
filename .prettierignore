@@ -6,3 +6,4 @@ docs/reference
 src/data/loot/generated
 package-lock.json
 pnpm-lock.yaml
+.impeccable

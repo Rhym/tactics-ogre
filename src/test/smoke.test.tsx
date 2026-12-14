@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import App from '@/App'
 import { APP_SCROLL_ID } from '@/lib/dom'
@@ -168,6 +168,8 @@ describe('the loot page', () => {
       'Cape of Spite',
     )
     expect(within(graveyard).queryAllByRole('heading', { level: 4 })).toHaveLength(0)
+    // Only equipment opens a drawer: a classmark's name is plain text.
+    expect(within(graveyard).getAllByText('Footsoldier’s Mark')[0].closest('a')).toBeNull()
     // The cell is coloured for what the item is, and the chips above are the key.
     expect(item).toHaveClass('bg-loot-relic')
     expect(
@@ -240,7 +242,7 @@ describe('the loot page', () => {
     expect(screen.getByRole('heading', { name: 'Boreas' })).toHaveFocus()
     expect(drawer).toHaveTextContent('Relic · 1H Axe')
     // Where to farm it comes first, before any scrolling.
-    expect(drawer).toHaveTextContent('Best: 35% · PoTD B64 · Incubus')
+    expect(drawer).toHaveTextContent('Best rate: 35% · PoTD B64 · Incubus')
     expect(drawer).toHaveTextContent('ATK')
     expect(within(drawer).getByRole('heading', { name: /where it drops/i })).toBeInTheDocument()
     fireEvent.keyDown(drawer, { key: 'Escape' })
@@ -257,6 +259,16 @@ describe('the loot page', () => {
     expect(drawer).toHaveTextContent('Unique · 2H Sword · Ogre set')
     // The open piece isn't a link; the others that drop are.
     expect(within(drawer).queryByRole('link', { name: 'Ogre Blade' })).not.toBeInTheDocument()
+    // Every number in its fixed place, as the game's item window has them, "none" where the
+    // item has nothing.
+    const stats = within(within(drawer).getByRole('region', { name: 'Stats' }))
+    const stat = (name: string) => stats.getByText(name).nextElementSibling?.textContent?.trim()
+    expect([stat('ATK'), stat('DEF'), stat('AVD'), stat('WEIGHT')]).toEqual([
+      '127',
+      'none',
+      '−5',
+      '11',
+    ])
     fireEvent.click(within(drawer).getByRole('link', { name: 'Ogre Shield' }))
     expect(await screen.findByRole('dialog', { name: 'Ogre Shield' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Ogre Shield' })).toHaveFocus()
@@ -271,16 +283,29 @@ describe('the loot page', () => {
   })
 
   it('opens a linked item, and closes onto the tables', async () => {
-    renderAt('/loot?item=orichalcum')
-    const drawer = await screen.findByRole('dialog', { name: 'Orichalcum' })
-    expect(within(drawer).getByRole('heading', { name: 'Used to make' })).toBeInTheDocument()
-    expect(drawer).toHaveTextContent('Daedalus Blade')
+    renderAt('/loot?item=aegis')
+    const drawer = await screen.findByRole('dialog', { name: 'Aegis' })
+    expect(within(drawer).getByRole('heading', { name: 'Bonus' })).toBeInTheDocument()
+    expect(within(drawer).getByRole('heading', { name: 'Resistance' })).toBeInTheDocument()
+    expect(within(drawer).getByText('Golem').nextElementSibling).toHaveTextContent('15')
+    // It drops only in the Palace, so the column says so once and the rows give the floor.
+    expect(within(drawer).getByRole('columnheader', { name: 'PoTD' })).toBeInTheDocument()
+    // The best place carries the tables' star.
+    expect(
+      within(drawer).getByRole('rowheader', { name: /^Best rate anywhere:\s+B112$/ }),
+    ).toBeInTheDocument()
+    expect(drawer).toHaveTextContent('Best rate: 40% · PoTD B112 · Basilisk · 1 of 6 places')
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(await screen.findByText('254 battles')).toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('says when an item link is out of date', async () => {
+    // Only equipment has a drawer, and a material's link says so.
+    renderAt('/loot?item=orichalcum')
+    const material = await screen.findByRole('dialog', { name: 'Orichalcum' })
+    expect(material).toHaveTextContent('Orichalcum isn’t equipment, so it has no item window.')
+    cleanup()
     renderAt('/loot?item=no-such-thing')
     expect(await screen.findByText('That item link is out of date.')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Show all loot' }))

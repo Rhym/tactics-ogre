@@ -261,6 +261,17 @@
     text-shadow: 0 1px 0 oklch(1 0 0 / 0.55);
   }
 
+  /*
+   * The game's item window (Loot page item drawer): wide caps for a stat's name, and a larger,
+   * lighter figure for its number. The figure skips the display face's hairline stroke.
+   */
+  .stat-label {
+    @apply font-heading text-[0.625rem] leading-none tracking-wider text-ink uppercase;
+  }
+  .stat-figure {
+    @apply font-heading text-[0.9375rem] leading-none text-ink tabular-nums;
+  }
+
   /* Black pill like "LAW ROUTE ONLY" */
   .route-pill {
     @apply inline-flex items-center gap-1 rounded-sm bg-slate px-1.5 py-1 font-heading text-[0.625rem] leading-none tracking-wide text-slate-ink uppercase;
@@ -270,7 +281,8 @@
 /* Michroma ships one weight; a hairline stroke gets it closer to the guide's bold caps. */
 .font-heading,
 .section-bar,
-.route-pill {
+.route-pill,
+.stat-label {
   -webkit-text-stroke: 0.035em currentColor;
   paint-order: stroke fill;
 }

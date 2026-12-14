@@ -13,7 +13,7 @@
 import { cell, parseCsv } from './csv.ts'
 import { slug } from './parse.ts'
 import {
-  GEAR_ATTRS,
+  GEAR_STATS,
   type GearData,
   type GearPair,
   type GearRef,
@@ -94,13 +94,18 @@ function num(value: string | undefined): number | null {
 const text = (value: string | undefined) =>
   value && value !== '-' && value !== 'N/A' ? value.replace(/\s+x\s+(\d)/g, ' x$1') : undefined
 
-/** "30 Slashing" → "Slashing 30"; a racial one reads "vs Dragon 35". */
-function bonusText(value: string | undefined, racial = false) {
+/** The sheet's damage words, where they differ from the resistance columns'. */
+const DAMAGE: Record<string, string> = { Crushing: 'Crush', Slashing: 'Slash', Piercing: 'Pierce' }
+
+/** "30 Slashing" → ["Slash", 30]: named as its resistance is, so both take the same icon. */
+function bonusPair(value: string | undefined, column: string): GearPair | undefined {
   const t = text(value)
   if (!t) return undefined
-  const m = /^(-?\d+)\s+(.+)$/.exec(t)
-  if (!m) return t
-  return `${racial ? 'vs ' : ''}${m[2]} ${m[1]}`
+  const m = /^(-?\d+)\s+(\w+)$/.exec(t)
+  const name = m && (DAMAGE[m[2]] ?? m[2])
+  if (!name || !Object.values(RESIST).some((names: readonly string[]) => names.includes(name)))
+    throw new Error(`${column}: can't read "${t}" as a number and a damage, element or race`)
+  return [name, Number(m[1])]
 }
 
 const RESIST = {
@@ -123,22 +128,15 @@ function toGear(row: Row, slot: LootGear['slot'], typeColumn: string): LootGear 
       return n === null ? [] : [[label, n]]
     })
 
-  const lead = slot === 'weapon' ? 'ATK' : 'DEF'
-  const leadValue = num(row[lead])
-  const meta = pairs([
-    ...(slot === 'armour' ? ([['ATK', 'ATK']] as [string, string][]) : []),
-    ['Range', 'Range'],
-    ['WT', 'WT'],
-    ['RT', 'RT'],
-  ])
-  const spellRange = text(row['Spell Range'])
-  if (spellRange) meta.push(['Spell range', spellRange])
+  const column = (stat: (typeof GEAR_STATS)[number]) =>
+    stat === 'RANGE' ? 'Range' : stat === 'WEIGHT' ? 'WT' : stat
 
-  const bonus = [
-    bonusText(row['Physical Bonus/Cap'] ?? row['Physical Bonus']),
-    bonusText(row['Elemental Bonus/Cap'] ?? row['Elemental Bonus']),
-    bonusText(row['Racial Bonus/Cap'] ?? row['Racial Bonus'], true),
-  ].filter((b): b is string => b !== undefined)
+  const bonus = (['Physical', 'Elemental', 'Racial'] as const)
+    .map((kind) => {
+      const name = row[`${kind} Bonus/Cap`] === undefined ? `${kind} Bonus` : `${kind} Bonus/Cap`
+      return bonusPair(row[name], name)
+    })
+    .filter((b) => b !== undefined)
 
   let resist: LootGear['resist']
   if (slot === 'armour') {
@@ -156,6 +154,8 @@ function toGear(row: Row, slot: LootGear['slot'], typeColumn: string): LootGear 
   const effects: GearPair[] = []
   const effect = (label: string, value: string | undefined) => value && effects.push([label, value])
   effect('Skill bonus', text(row['Skill Bonus']))
+  // "Spell Range +5" → "+5": the label says the rest.
+  effect('Spell range', text(row['Spell Range'])?.replace(/^Spell Range\s*/i, ''))
   const onHit = text(row['On-Hit Effect'])
   const rate = text(row['Infliction Rate'])
   effect('On hit', onHit && (rate ? `${onHit} (${rate})` : onHit))
@@ -167,31 +167,20 @@ function toGear(row: Row, slot: LootGear['slot'], typeColumn: string): LootGear 
   if (!set) effect('Hidden effect', hidden)
 
   const access = text(row['Class Access'])
-  const classes = access && /^(\d+) Classes?$/i.exec(access)
-  // A class name in place of a count ("Songstress") is said as an effect.
-  if (access && !classes) effect('Only for', access)
+  // Most items say how many classes can use them, which the drawer leaves out; a class name in
+  // place of a count ("Songstress") is said as an effect.
+  if (access && !/^\d+ Classes?$/i.test(access)) effect('Only for', access)
 
   return {
     slot,
     type: row[typeColumn],
     ...(text(row.Rarity) && { rarity: row.Rarity }),
-    ...(classes && { classes: Number(classes[1]) }),
-    ...(leadValue !== null && { lead: [lead, leadValue] as GearPair }),
-    meta,
-    attrs: GEAR_ATTRS.map((a) => num(row[a])),
+    stats: GEAR_STATS.map((stat) => num(row[column(stat)])),
     bonus,
     ...(resist && { resist }),
     effects,
     ...(set && { set }),
   }
-}
-
-/** "Wyrm Whisker x2" → name and count. */
-function ingredient(value: string): { name: string; qty: number } | undefined {
-  const t = text(value)
-  if (!t) return undefined
-  const m = /^(.+?)\s*x\s*(\d+)$/.exec(t)
-  return m ? { name: m[1], qty: Number(m[2]) } : { name: t, qty: 1 }
 }
 
 /** sets.csv → the sets, by id. */
@@ -216,17 +205,17 @@ export function readSets(csv: string): Map<string, Omit<GearSet, 'pieces'> & { p
 }
 
 /**
- * The equipment sheet, cut down to the loot items: their gear, the sets they belong to, what
- * what the materials go into. Stops on any name that doesn't add up.
+ * The equipment sheet, cut down to the loot items: their gear and the sets they belong to.
+ * Stops on any name that doesn't add up.
  */
 export function buildGear(
   files: { weapons: string; armour: string; sets: string },
   items: LootItem[],
 ): GearData {
   const byKey = new Map(items.map((item) => [matchKey(item.name), item]))
-  const ref = (name: string, qty?: number): GearRef => {
+  const ref = (name: string): GearRef => {
     const id = byKey.get(matchKey(name))?.id
-    return { name: name.replaceAll("'", '’'), ...(id && { id }), ...(qty && qty > 1 && { qty }) }
+    return { name: name.replaceAll("'", '’'), ...(id && { id }) }
   }
 
   const rows = [
@@ -236,7 +225,6 @@ export function buildGear(
   const typeColumn = (slot: LootGear['slot']) => (slot === 'weapon' ? 'Weapon Type' : 'Armor Type')
 
   const gear: GearData['items'] = {}
-  const usedIn: GearData['usedIn'] = {}
   const names = new Map<string, string>()
 
   for (const { row, line, slot } of rows) {
@@ -249,14 +237,6 @@ export function buildGear(
       if (gear[item.id])
         throw new Error(`"${item.name}" matches two rows of the equipment sheet; add an alias`)
       gear[item.id] = toGear(row, slot, typeColumn(slot))
-    }
-
-    const ingredients = ['Ingredient 1', 'Ingredient 2', 'Ingredient 3', 'Ingredient 4']
-      .map((c) => ingredient(row[c]))
-      .filter((x) => x !== undefined)
-    for (const x of ingredients) {
-      const material = byKey.get(matchKey(x.name))
-      if (material) (usedIn[material.id] ??= []).push(ref(row.Name))
     }
   }
 
@@ -288,5 +268,5 @@ export function buildGear(
   }
   if (fail.length > 0) throw new Error(`Equipment:\n  ${fail.join('\n  ')}`)
 
-  return { items: gear, sets, usedIn }
+  return { items: gear, sets }
 }

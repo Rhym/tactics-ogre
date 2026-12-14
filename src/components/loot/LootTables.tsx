@@ -8,6 +8,8 @@ import {
   categoryNames,
   type LootBattle,
   type LootCategory,
+  type LootItem,
+  type LootRow,
   type LootVariant,
 } from '@/data/loot'
 import {
@@ -65,9 +67,6 @@ const dividerClass = 'border-l border-stone-line/60'
 const rowVariants = cva('', {
   variants: {
     first: { true: 'border-t border-stone-line/60', false: '' },
-    // A drop with one carrier gets a row of at least 24px, so its name is room enough to tap
-    // (WCAG target size); with more carriers, their rows add up to that anyway.
-    single: { true: 'h-6', false: '' },
   },
 })
 
@@ -87,7 +86,7 @@ function Marked({ text, mark }: { text: string; mark: RegExp | null }) {
 }
 
 /** Goes ahead of the name it marks, so it can never be left alone on a wrapped line. */
-function BestMark() {
+export function BestMark() {
   return (
     <>
       <span className="inline-block align-[-0.0625rem]" title="Best rate anywhere for this item">
@@ -123,17 +122,22 @@ function BattlePills({ battle, coda }: { battle: LootBattle; coda: boolean }) {
 /**
  * A panel of drops on the page, or in the item drawer (`compact`).
  *
- * On the page, the browser skips laying out and painting cards that are off screen, which
- * roughly halves the time to open the page or clear a search on a phone. They are all still in
- * the page, so find in page still reaches every row. 1500px is a stand-in height until a card
- * is first drawn. The drawer holds one small table, which would only get a wrong scroll height
- * from that, so it opts out.
+ * On the page, a card: the browser skips laying out and painting cards that are off screen,
+ * which roughly halves the time to open the page or clear a search on a phone. They are all
+ * still in the page, so find in page still reaches every row. 1500px is a stand-in height until
+ * a card is first drawn.
+ *
+ * In the drawer, one small table, which would only get a wrong scroll height from that. It lies
+ * flat on the drawer's panel, edge to edge, under a rule (the drawer's next rule closes it).
+ * Its outer cells take the drawer's 16px margin, so the place names line up with everything
+ * above them. (The first cell of a row is a th only on a drop's first row, and the rate cell
+ * always carries a rowspan.)
  */
-const dropTableVariants = cva('stone-card overflow-clip', {
+const dropTableVariants = cva('overflow-clip', {
   variants: {
     compact: {
-      false: '[contain-intrinsic-size:auto_1500px] [content-visibility:auto]',
-      true: '',
+      false: 'stone-card [contain-intrinsic-size:auto_1500px] [content-visibility:auto]',
+      true: '-mx-4 border-t border-stone-line [&_td[rowspan]]:pr-4 [&_thead_th]:pt-1 [&_thead_th:last-child]:pr-4 [&_tr>th:first-child]:pl-4',
     },
   },
   defaultVariants: { compact: false },
@@ -201,6 +205,27 @@ export function DropTable({
   )
 }
 
+/** Who carries a drop: an enemy, and the tile each of its kind starts on. */
+interface Carrier {
+  enemy: LootRow['enemy']
+  spawns: LootRow['spawn'][]
+}
+
+/**
+ * A drop's carriers, one to a row as the source has them, or (`fold`) with the same enemy
+ * standing more than once in a battle said once, as "Boogeyman ×2" with both tiles.
+ */
+function carriers(rows: LootRow[], fold: boolean): Carrier[] {
+  if (!fold) return rows.map(({ enemy, spawn }) => ({ enemy, spawns: [spawn] }))
+  const byEnemy = new Map<string, Carrier>()
+  for (const { enemy, spawn } of rows) {
+    const found = byEnemy.get(enemy.id)
+    if (found) found.spawns.push(spawn)
+    else byEnemy.set(enemy.id, { enemy, spawns: [spawn] })
+  }
+  return [...byEnemy.values()]
+}
+
 /**
  * The rows for some drops. A drop's name and rate are said once, either side of every enemy
  * that carries it, each on a row of its own with the tile it starts on.
@@ -210,6 +235,7 @@ export function DropRows({
   mark,
   lead,
   tint,
+  fold = false,
 }: {
   lines: DropLine[]
   mark: RegExp | null
@@ -217,16 +243,16 @@ export function DropRows({
   lead: (line: DropLine) => ReactNode
   /** The category whose colour the first cell takes, where it is an item's. */
   tint?: (line: DropLine) => LootCategory
+  /** Say an enemy that stands more than once in a battle once (the item drawer). */
+  fold?: boolean
 }) {
-  return lines.map((line, i) =>
-    line.rows.map((row, j) => (
-      <tr
-        key={`${i}.${j}`}
-        className={rowVariants({ first: j === 0 && i > 0, single: line.rows.length === 1 })}
-      >
+  return lines.map((line, i) => {
+    const rows = carriers(line.rows, fold)
+    return rows.map(({ enemy, spawns }, j) => (
+      <tr key={`${i}.${j}`} className={rowVariants({ first: j === 0 && i > 0 })}>
         {j === 0 && (
           <th
-            rowSpan={line.rows.length}
+            rowSpan={rows.length}
             scope="row"
             className={`relative pr-1 pl-2 text-left align-top font-normal wrap-break-word text-ink sm:pl-4 ${tintVariants({ category: tint?.(line) })}`}
           >
@@ -234,14 +260,22 @@ export function DropRows({
           </th>
         )}
         <td className={`px-1.5 align-top wrap-break-word text-ink-muted ${dividerClass}`}>
-          <Marked text={row.enemy.name} mark={mark} />
+          <Marked text={enemy.name} mark={mark} />
+          {spawns.length > 1 && ` ×${spawns.length}`}
         </td>
         <td className={`px-1.5 text-right align-top text-ink-muted tabular-nums ${dividerClass}`}>
-          {positionText(row.spawn) || <span className="sr-only">Not recorded</span>}
+          {/* One tile is plain text, as nearly every row has; only folded rows stack theirs. */}
+          {spawns.length === 1
+            ? positionText(spawns[0]) || <span className="sr-only">Not recorded</span>
+            : spawns.map((spawn, k) => (
+                <span key={k} className="block">
+                  {positionText(spawn) || <span className="sr-only">Not recorded</span>}
+                </span>
+              ))}
         </td>
         {j === 0 && (
           <td
-            rowSpan={line.rows.length}
+            rowSpan={rows.length}
             className={`pr-2 pl-1 text-right align-top font-semibold text-ink tabular-nums sm:pr-4 ${dividerClass}`}
           >
             {line.rate === 0 && <span className="sr-only">Not known</span>}
@@ -249,18 +283,21 @@ export function DropRows({
           </td>
         )}
       </tr>
-    )),
-  )
+    ))
+  })
 }
 
 /**
- * An item's name as a link to its drawer. The click itself is handled once, on the tables'
- * wrapper (see LootPage), so the href is only for opening in a new tab and for the address.
+ * An item's name: a link to its drawer where it is equipment (it has a type), plain text for
+ * everything else. The click itself is handled once, on the tables' wrapper (see LootPage), so
+ * the href is only for opening in a new tab and for the address.
  */
-function ItemLink({ id, href, children }: { id: string; href: ItemHref; children: ReactNode }) {
+function ItemName({ item, href, mark }: { item: LootItem; href: ItemHref; mark: RegExp | null }) {
+  const name = <Marked text={item.name} mark={mark} />
+  if (!item.type) return name
   return (
-    <a href={href(id)} data-item={id} className={itemLinkClass}>
-      {children}
+    <a href={href(item.id)} data-item={item.id} className={itemLinkClass}>
+      {name}
     </a>
   )
 }
@@ -331,9 +368,7 @@ function Battle({
             {/* The colour says what kind of thing it is; so do these words, for a screen reader. */}
             <span className="sr-only">{categoryNames[line.item.category]}: </span>
             {line.best && <BestMark />}
-            <ItemLink id={line.item.id} href={itemHref}>
-              <Marked text={line.item.name} mark={mark} />
-            </ItemLink>
+            <ItemName item={line.item} href={itemHref} mark={mark} />
             <Qty qty={line.qty} />
             <ItemType type={line.item.type} />
           </>
@@ -409,7 +444,7 @@ export const FloorView = memo(function FloorView({
 
 /**
  * The same drops turned round: one table a category, a band for each item, and under it every
- * place the item drops, best rate first. The whole band opens the item's drawer.
+ * place the item drops, best rate first. An equipment band opens the item's drawer.
  */
 export const ItemView = memo(function ItemView({
   groups,
@@ -437,9 +472,7 @@ export const ItemView = memo(function ItemView({
               >
                 <div className="flex items-baseline justify-between gap-x-3 border-y border-stone-line px-2 py-0.5 sm:px-4">
                   <h3 className="font-semibold text-ink">
-                    <ItemLink id={item.id} href={itemHref}>
-                      <Marked text={item.name} mark={mark} />
-                    </ItemLink>
+                    <ItemName item={item} href={itemHref} mark={mark} />
                     {item.type && (
                       <span className="text-xs font-normal text-ink-muted"> · {item.type}</span>
                     )}

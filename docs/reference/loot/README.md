@@ -56,4 +56,4 @@ Every item the dungeon files drop needs a row here, and every row has to be drop
 
 ## Equipment stats
 
-The item drawer's stats, sets and crafting lists come from a separate community spreadsheet, kept in `../equipment/`. The README at the project root explains those files under "Equipment stats". One correction to these tables came from its recipe lists: Tlaloc's first-clear drop at the Sanctum of Greuza, which the source gives as "Axe", is the recipe book "Axe, Spear & Hammer", cut off at its comma.
+The item drawer's stats and sets come from a separate community spreadsheet, kept in `../equipment/`. The README at the project root explains those files under "Equipment stats". One correction to these tables came from its recipe lists: Tlaloc's first-clear drop at the Sanctum of Greuza, which the source gives as "Axe", is the recipe book "Axe, Spear & Hammer", cut off at its comma.

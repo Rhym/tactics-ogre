@@ -70,6 +70,7 @@ Every mode bakes the portrait's soft drop shadow into the file.
 - the gold wordmark (title screen, with the chroma green keyed out),
 - the Valeria world map (Next Up banner), with its tint and fade baked into `map-banner.avif`,
 - the L / N / C alignment emblems (HUD sheet),
+- the item drawer's bonus and resistance icons (`gear-icons.webp`, HUD sheet): the three kinds of physical damage, the eight elements and the nine races, as one strip. `npm run assets -- gear` redraws just this,
 - the nine dragons (`dragon-*.webp`) for the Chapter 3 line-up, the tip boxes and the orb cards, from `monsters.png`. That one is the SNES monsters sheet (ripped by Bimps), which has no red or gold dragon, so those two are the green dragon with its body colours swapped for ramps read off the dragons in Mori's guide,
 - the people the guide marks with a little battle sprite (`person-*.webp`): the first standing frame of each PSP character sheet (`canopus.png`, `jeunan.png` and so on, one sheet per person). To add someone, drop their sheet in `docs/reference/sprites/`, add the name to `PEOPLE` in the script and to `PersonName` in `src/data/types.ts`, then point a task's `art` at `person-<name>`,
 - the stone texture tile, baked into two alpha overlays (`stone-light.webp` for the page and cards, `stone-dark.webp` for slate) that reproduce a soft-light blend over the theme colours,
@@ -99,7 +100,7 @@ Still to add: the campaign battles, Phorampa Wildwood and the Heavenly Generals.
 
 ### Equipment stats
 
-Tapping an item's name opens its drawer: what it is, its stats and effects, where it drops (best rate first), its set, and what a material goes into. The stats come from a community equipment spreadsheet (linked on the Credits page), kept in `docs/reference/equipment/`:
+Tapping a piece of equipment's name opens its drawer, laid out like the game's item window: what it is, its stats, bonuses and resistances, effects, where it drops (best rate first) and its set. Other loot (spells, classmarks, recipe books, materials) has no drawer. The stats come from a community equipment spreadsheet (linked on the Credits page), kept in `docs/reference/equipment/`:
 
 - `weapons.csv` and `armour.csv`: the sheet's Weapon List and Armor List tabs, with the sheet's own column names, one row per item. `npm run loot:equipment` fetches them again (add `--force` to write over the files) and stops if a tab comes back with fewer rows than it had.
 - `sets.csv`: the five set bonuses, tidied by hand to one row per set (`set, pieces, bonus, effect, requirement`, with the pieces separated by semicolons). The sheet spreads each effect over several rows, so this one isn't fetched.

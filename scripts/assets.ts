@@ -45,6 +45,61 @@ const emblems: Record<string, Rect> = {
   chaos: box(342, 415, 359, 432),
 }
 
+/**
+ * The game's bonus and resistance icons (HUD sheet), 22px tiles on a 25px pitch: the three
+ * kinds of physical damage, the eight elements, then the nine races. The sheet's races start at
+ * Reptile and end with Human and Beast; they are put back in the equipment sheet's order here.
+ * The item drawer keeps this order in GEAR_ICONS (src/components/loot/ItemSheet.tsx).
+ */
+const GEAR_ICON = 22
+const gearIcons: [name: string, left: number, top: number][] = [
+  ['crush', 160, 441],
+  ['slash', 185, 441],
+  ['pierce', 210, 441],
+  ['air', 160, 329],
+  ['earth', 185, 329],
+  ['lightning', 210, 329],
+  ['water', 235, 329],
+  ['fire', 260, 329],
+  ['ice', 160, 354],
+  ['light', 185, 354],
+  ['dark', 210, 354],
+  ['human', 210, 409],
+  ['beast', 235, 409],
+  ['reptile', 160, 384],
+  ['dragon', 185, 384],
+  ['divine', 210, 384],
+  ['umbra', 235, 384],
+  ['faerie', 260, 384],
+  ['phantom', 160, 409],
+  ['golem', 185, 409],
+]
+
+/** The icons above as one strip, side by side at twice size: `gear-icons.webp`. */
+async function gearIconStrip(scale = 2) {
+  const size = GEAR_ICON * scale
+  const tiles = await Promise.all(
+    gearIcons.map(([, left, top]) =>
+      sharp(hud)
+        .extract({ left, top, width: GEAR_ICON, height: GEAR_ICON })
+        .resize(size, size, { kernel: 'nearest' })
+        .png()
+        .toBuffer(),
+    ),
+  )
+  await sharp({
+    create: {
+      width: size * tiles.length,
+      height: size,
+      channels: 4,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    },
+  })
+    .composite(tiles.map((input, i) => ({ input, left: i * size, top: 0 })))
+    .webp({ lossless: true })
+    .toFile(path.join(OUT, 'gear-icons.webp'))
+}
+
 async function pixelIcon(src: string, rect: Rect, name: string, scale = 2) {
   await sharp(src)
     .extract(rect)
@@ -541,7 +596,14 @@ async function main() {
 
   mkdirSync(OUT, { recursive: true })
 
+  // `npm run assets -- gear` redraws just the item drawer's bonus and resistance icons.
+  if (process.argv[2] === 'gear') {
+    await gearIconStrip()
+    return console.log(`Wrote the bonus and resistance icons → ${OUT}/gear-icons.webp`)
+  }
+
   for (const [name, rect] of Object.entries(emblems)) await pixelIcon(hud, rect, `emblem-${name}`)
+  await gearIconStrip()
   await dragons()
   await people()
 

@@ -1,5 +1,7 @@
+import { cva } from 'class-variance-authority'
 import { ChevronLeftIcon } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useId, useState, type CSSProperties, type ReactNode } from 'react'
+import gearIcons from '@/assets/art/gear-icons.webp?inline'
 import {
   Sheet,
   SheetContent,
@@ -10,7 +12,7 @@ import {
 import {
   categoryNames,
   findsById,
-  GEAR_ATTRS,
+  GEAR_STATS,
   type GearData,
   type GearPair,
   type GearRef,
@@ -20,21 +22,51 @@ import {
 import gearJson from '@/data/loot/generated/gear.json'
 import { dropLines, rateText } from '@/lib/loot'
 import { clickedItem } from './itemClick'
-import { DropRows, DropTable, PlaceLead, type ItemHref } from './LootTables'
-import { bandTintVariants, itemLinkClass } from './tint'
+import { BestMark, DropRows, DropTable, PlaceLead, type ItemHref } from './LootTables'
+import { itemLinkClass, tintVariants } from './tint'
 
 /*
- * The item drawer. It loads on its own, after the tables (LootPage asks for it as soon as a
- * finger or the focus reaches them), so the equipment stats don't weigh on the page.
+ * The item drawer, laid out like the game's own item window: one pale panel, thin rules between
+ * its parts, every number in a fixed place on a two-column ledger, and the game's icons for
+ * bonuses and resistances. It loads on its own, after the tables (LootPage asks for it as soon
+ * as a finger or the focus reaches them), so the equipment stats don't weigh on the page.
  */
 
 const gear = gearJson as unknown as GearData
 
-/** A number as the game's status screen gives a bonus: +15, −5 with a true minus, or 0. */
-const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0')
+/**
+ * The icons in gear-icons.webp, left to right (scripts/assets.ts cuts them from the game's HUD
+ * sheet): the names bonuses and resistances use.
+ */
+const GEAR_ICONS = [
+  'Crush',
+  'Slash',
+  'Pierce',
+  'Air',
+  'Earth',
+  'Lightning',
+  'Water',
+  'Fire',
+  'Ice',
+  'Light',
+  'Dark',
+  'Human',
+  'Beast',
+  'Reptile',
+  'Dragon',
+  'Divine',
+  'Umbra',
+  'Faerie',
+  'Phantom',
+  'Golem',
+]
+const ICON = 22
 
-/** Labels, then values, with a middle dot between: "Range 1 · WT 11 · RT 46". */
-const pairsText = (pairs: GearPair[]) => pairs.map(([l, v]) => `${l} ${v}`).join(' · ')
+/** The strip is set once on the drawer, so each icon only says where in it to look. */
+const iconStrip = { '--gear-icons': `url(${gearIcons})` } as CSSProperties
+
+/** A number as the game writes it: plain, with a true minus. */
+const figure = (n: number | string) => (typeof n === 'number' && n < 0 ? `−${-n}` : String(n))
 
 /** The drawer's title takes the focus as each item opens, so a screen reader starts there. */
 const focusTitle = (el: HTMLElement | null) => el?.focus({ preventScroll: true })
@@ -64,6 +96,7 @@ export default function ItemSheet({
   if (itemId !== null && itemId !== last) setLast(itemId)
   const id = itemId ?? last
   const item = id ? findsById[id] : undefined
+  const itemGear = item && gear.items[item.id]
   const back = backId ? findsById[backId] : undefined
 
   return (
@@ -71,7 +104,8 @@ export default function ItemSheet({
       <SheetContent
         // The title takes the focus instead (see focusTitle), not the first link.
         onOpenAutoFocus={(e) => e.preventDefault()}
-        className="gap-0 overflow-hidden bg-stone-page data-[side=right]:w-full data-[side=right]:sm:max-w-lg"
+        style={iconStrip}
+        className="gap-0 overflow-hidden bg-stone-card-hi [background-image:var(--stone-tex-light)] data-[side=right]:w-full data-[side=right]:sm:max-w-lg"
       >
         {/* Keyed by item, so a tap-through starts at the top and focuses its own title. */}
         <div
@@ -82,10 +116,16 @@ export default function ItemSheet({
             if (next) onOpen(next)
           }}
         >
-          {item ? (
-            <ItemDetails item={item} back={back} itemHref={itemHref} onBack={onBack} />
+          {item && itemGear ? (
+            <ItemDetails
+              item={item}
+              gear={itemGear}
+              back={back}
+              itemHref={itemHref}
+              onBack={onBack}
+            />
           ) : (
-            <Unknown onClose={onClose} />
+            <Unknown item={item} onClose={onClose} />
           )}
         </div>
       </SheetContent>
@@ -93,180 +133,213 @@ export default function ItemSheet({
   )
 }
 
-/** What the drawer says for an address whose item isn't in the tables. */
-function Unknown({ onClose }: { onClose: () => void }) {
+const titleClass = 'font-sans text-2xl leading-tight font-semibold text-ink outline-none'
+
+/**
+ * What the drawer says for an address it has no window for: an item that drops but isn't
+ * equipment (a spell, a material), or a name the tables don't have at all.
+ */
+function Unknown({ item, onClose }: { item?: LootFind; onClose: () => void }) {
   return (
     <>
-      <SheetHeader className="border-b border-stone-line pr-12">
-        <SheetTitle
-          ref={focusTitle}
-          tabIndex={-1}
-          className="text-emboss font-heading text-lg text-ink uppercase outline-none"
-        >
-          Item not found
+      <SheetHeader className="px-4 pt-5 pr-14 pb-4">
+        <SheetTitle ref={focusTitle} tabIndex={-1} className={titleClass}>
+          {item ? item.name : 'Item not found'}
         </SheetTitle>
-        <SheetDescription className="sr-only">
-          The link names no item in the tables.
+        <SheetDescription className="text-sm text-ink">
+          {item
+            ? `${item.name} isn’t equipment, so it has no item window. Where it drops is in the tables.`
+            : 'That item link is out of date.'}
         </SheetDescription>
       </SheetHeader>
-      <div className="p-4">
-        <div className="banner-card space-y-2 p-4 text-sm">
-          <p>That item link is out of date.</p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="font-semibold underline underline-offset-3"
-          >
-            Show all loot
-          </button>
-        </div>
-      </div>
+      <Part>
+        <button
+          type="button"
+          onClick={onClose}
+          className="-ml-1 inline-flex min-h-11 items-center rounded-xs px-1 text-sm font-semibold text-ink underline decoration-ink/40 underline-offset-3 outline-none hover:decoration-ink focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          Show all loot
+        </button>
+      </Part>
     </>
   )
 }
 
 function ItemDetails({
   item,
+  gear: g,
   back,
   itemHref,
   onBack,
 }: {
   item: LootFind
+  gear: LootGear
   back?: LootFind
   itemHref: ItemHref
   onBack: () => void
 }) {
-  const g: LootGear | undefined = gear.items[item.id]
-  const set = g?.set ? gear.sets[g.set] : undefined
-  const usedIn = gear.usedIn[item.id]
+  const set = g.set ? gear.sets[g.set] : undefined
   const lines = dropLines(item.rows)
   const best = item.rows[0]
-  const ref = (r: GearRef) => <Ref key={r.name} gearRef={r} current={item.id} href={itemHref} />
-
-  const description = [categoryNames[item.category], g?.type, set && `${set.name} set`].filter(
+  // Where every place is in one dungeon, its name heads the column once instead of every row.
+  const oneDungeon = lines.every((line) => line.dungeon === lines[0].dungeon)
+  const description = [categoryNames[item.category], g.type, set && `${set.name} set`].filter(
     Boolean,
+  )
+  const resist = [g.resist?.physical, g.resist?.elemental, g.resist?.racial].filter(
+    (group) => group !== undefined,
   )
 
   return (
     <>
-      <SheetHeader
-        className={`border-b border-stone-line pr-12 ${bandTintVariants({ tone: item.category })}`}
-      >
+      <SheetHeader className="gap-1 px-4 pt-5 pr-14 pb-4">
         {back && (
           <button
             type="button"
             onClick={onBack}
-            className="mb-1 -ml-1 inline-flex items-center gap-0.5 self-start rounded-xs text-sm text-ink underline decoration-ink/40 underline-offset-3 outline-none hover:decoration-ink focus-visible:ring-3 focus-visible:ring-ring/50"
+            // 44px to tap, though it takes a line of text's room.
+            className="-mt-3 -mb-2 -ml-1 inline-flex min-h-11 items-center gap-0.5 self-start rounded-xs text-sm text-ink underline decoration-ink/40 underline-offset-3 outline-none hover:decoration-ink focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <ChevronLeftIcon className="size-4" aria-hidden />
             {back.name}
           </button>
         )}
-        <SheetTitle
-          ref={focusTitle}
-          tabIndex={-1}
-          className="text-emboss font-heading text-lg leading-snug text-ink uppercase outline-none"
-        >
-          {item.name}
-        </SheetTitle>
-        <SheetDescription className="text-sm text-ink-muted">
+        <SheetDescription className="flex items-center gap-1.5 text-sm text-ink-muted">
+          {/* The category's colour, as the filter chips show it. */}
+          <span
+            aria-hidden
+            className={`size-2.5 shrink-0 rounded-xs border border-ink/35 ${tintVariants({ category: item.category })}`}
+          />
           {description.join(' · ')}
         </SheetDescription>
+        <SheetTitle ref={focusTitle} tabIndex={-1} className={titleClass}>
+          {item.name}
+        </SheetTitle>
         {best && (
-          <p className="mt-1 text-sm text-ink">
-            <span className="font-semibold">Best: {rateText(best.drop.rate)}</span>
-            <span className="text-ink-muted">
-              {' · '}
-              {best.dungeon.short} {best.battle.label} · {best.enemy.name}
+          // Where to farm it, before any scrolling, and a word that there is more below.
+          <p className="mt-0.5 text-sm text-ink">
+            <span className="font-semibold">
+              {best.drop.rate > 0 ? `Best rate: ${rateText(best.drop.rate)}` : 'Rate not known'}
             </span>
+            {' · '}
+            {best.dungeon.short} {best.battle.label} · {best.enemy.name}
+            {lines.length > 1 && (
+              <span className="text-ink-muted"> · 1 of {lines.length} places</span>
+            )}
           </p>
         )}
       </SheetHeader>
 
-      <div className="space-y-5 p-4 pb-8">
-        {g && <Stats gear={g} />}
+      <Part title="Stats" caption={false}>
+        <Ledger stats={g.stats} />
+      </Part>
 
-        {g && (g.effects.length > 0 || g.classes) && (
-          <Section title="Effects">
+      {g.bonus.length > 0 && (
+        <Part title="Bonus">
+          <IconLedger groups={[g.bonus]} />
+        </Part>
+      )}
+
+      {resist.length > 0 && (
+        <Part title="Resistance">
+          <IconLedger groups={resist} />
+        </Part>
+      )}
+
+      {g.effects.length > 0 && (
+        <Part title="Effects">
+          <Facts rows={g.effects} />
+        </Part>
+      )}
+
+      <Part
+        title={`Where it drops (${lines.length} ${lines.length === 1 ? 'place' : 'places'})`}
+        flush
+      >
+        <DropTable what={oneDungeon ? lines[0].dungeon.short : 'Place'} compact>
+          <tbody>
+            <DropRows
+              lines={lines}
+              mark={null}
+              fold
+              lead={(line) => (
+                <>
+                  {line.best && <BestMark />}
+                  <PlaceLead line={line} bare={oneDungeon} />
+                </>
+              )}
+            />
+          </tbody>
+        </DropTable>
+      </Part>
+
+      {set && (
+        <Part title={`${set.name} set`}>
+          <div className="space-y-3">
             <Facts
               rows={[
-                ...g.effects.map(([label, value]): [string, ReactNode] => [label, value]),
-                ...(g.classes
-                  ? [
-                      ['Usable by', `${g.classes} ${g.classes === 1 ? 'class' : 'classes'}`] as [
-                        string,
-                        ReactNode,
-                      ],
-                    ]
-                  : []),
+                ['Effect', set.effect],
+                ['Needs', set.requirement],
               ]}
             />
-          </Section>
-        )}
-
-        <Section
-          title={`Where it drops (${lines.length} ${lines.length === 1 ? 'place' : 'places'})`}
-        >
-          <DropTable what="Place" compact>
-            <tbody>
-              <DropRows
-                lines={lines}
-                mark={null}
-                lead={(line) => <PlaceLead line={line} bare={false} />}
-              />
-            </tbody>
-          </DropTable>
-        </Section>
-
-        {set && (
-          <Section title={`${set.name} set`}>
-            <div className="space-y-2 text-sm">
-              <Facts
-                rows={[
-                  ['Bonus', set.bonus],
-                  ['Effect', set.effect],
-                  ['Needs', set.requirement],
-                ]}
-              />
-              <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5">
-                {set.pieces.map((piece) => (
-                  <li
-                    key={piece.name}
-                    aria-current={piece.id === item.id || undefined}
-                    className="text-ink aria-[current=true]:font-semibold"
-                  >
-                    {ref(piece)}
-                    <span className="block text-xs leading-4 font-normal text-ink-muted">
-                      {piece.type}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Section>
-        )}
-
-        {usedIn && (
-          <Section title="Used to make">
-            <p className="text-sm text-ink">
-              {usedIn.map((x, i) => (
-                <span key={x.name}>
-                  {i > 0 && ', '}
-                  {ref(x)}
-                </span>
+            <ul className="grid grid-cols-2 gap-x-4 text-sm">
+              {set.pieces.map((piece) => (
+                <li
+                  key={piece.name}
+                  aria-current={piece.id === item.id || undefined}
+                  // Positioned, so a piece's link covers its type line too.
+                  className="relative py-1 text-ink aria-[current=true]:font-semibold"
+                >
+                  <Ref gearRef={piece} current={item.id} href={itemHref} />
+                  <span className="block text-xs leading-4 font-normal text-ink-muted">
+                    {piece.type}
+                  </span>
+                </li>
               ))}
-            </p>
-          </Section>
-        )}
-      </div>
+            </ul>
+          </div>
+        </Part>
+      )}
     </>
   )
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+const partVariants = cva('space-y-2 border-t border-stone-line px-4 pt-4', {
+  variants: {
+    flush: { false: 'pb-4 last:pb-8', true: 'last:border-b' },
+  },
+})
+
+const captionVariants = cva('', {
+  variants: {
+    shown: { true: 'text-xs font-bold tracking-wide text-ink-muted uppercase', false: 'sr-only' },
+  },
+})
+
+/**
+ * One part of the window: a thin rule above, and a small caption. The first part (the numbers)
+ * shows none, as in the game, but keeps it for a screen reader's list of headings.
+ */
+function Part({
+  title,
+  caption = true,
+  flush = false,
+  children,
+}: {
+  title?: string
+  caption?: boolean
+  /** Ends on something with edges of its own (the drop table): the next rule closes it. */
+  flush?: boolean
+  children: ReactNode
+}) {
+  const id = useId()
   return (
-    <section className="space-y-1.5">
-      <h3 className="text-xs font-bold tracking-wide text-ink-muted uppercase">{title}</h3>
+    <section aria-labelledby={title && id} className={partVariants({ flush })}>
+      {title && (
+        <h3 id={id} className={captionVariants({ shown: caption })}>
+          {title}
+        </h3>
+      )}
       {children}
     </section>
   )
@@ -275,7 +348,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 /** Labelled lines: the label in a narrow column, the value wrapping beside it. */
 function Facts({ rows }: { rows: [string, ReactNode][] }) {
   return (
-    <dl className="space-y-0.5 text-sm">
+    <dl className="space-y-1 text-sm">
       {rows.map(([label, value]) => (
         <div key={label} className="grid grid-cols-[6.5rem_1fr] gap-x-2">
           <dt className="text-ink-muted">{label}</dt>
@@ -287,94 +360,92 @@ function Facts({ rows }: { rows: [string, ReactNode][] }) {
 }
 
 /**
- * The numbers: the headline (ATK or DEF) large, the costs beside it, then every attribute in a
- * fixed grid, so each sits in the same place from item to item; then bonuses and resistances.
+ * Every number the item can have, in the game's two columns: the same place for every item,
+ * and a drawn line where it has none.
  */
-function Stats({ gear: g }: { gear: LootGear }) {
-  const resist: [string, ReactNode][] = []
-  if (g.resist?.physical) resist.push(['Physical', pairsText(g.resist.physical)])
-  if (g.resist?.elemental) resist.push(['Elemental', pairsText(g.resist.elemental)])
-  if (g.resist?.racial) resist.push(['Racial', pairsText(g.resist.racial)])
-  const hasAttrs = g.attrs.some((a) => a !== null)
-
+function Ledger({ stats }: { stats: (number | null)[] }) {
   return (
-    <Section title="Stats">
-      <div className="space-y-2.5">
-        {(g.lead || g.meta.length > 0) && (
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            {g.lead && (
-              <span className="text-ink">
-                <span className="text-sm font-semibold text-ink-muted">{g.lead[0]} </span>
-                <span className="text-2xl leading-none font-bold tabular-nums">{g.lead[1]}</span>
-              </span>
-            )}
-            {g.meta.length > 0 && (
-              <span className="text-sm text-ink-muted tabular-nums">{pairsText(g.meta)}</span>
-            )}
-          </p>
-        )}
+    <dl className="grid grid-flow-col grid-cols-2 grid-rows-8 gap-x-6 sm:gap-x-10">
+      {GEAR_STATS.map((label, i) => (
+        <div key={label} className="flex h-6 items-baseline justify-between gap-2">
+          <dt className="stat-label">{label}</dt>
+          <dd>
+            <Figure value={stats[i]} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
 
-        {hasAttrs && (
-          <dl className="grid grid-cols-6 gap-px overflow-clip rounded-lg border border-stone-line bg-stone-line/70 [&>div:last-child]:col-span-2">
-            {GEAR_ATTRS.map((label, i) => {
-              const value = g.attrs[i]
-              return (
-                <div key={label} className="bg-stone-card px-1 py-1 text-center">
-                  <dt className="text-[0.6875rem] leading-4 font-semibold text-ink-muted">
-                    {label}
-                  </dt>
-                  <dd className="text-[0.9375rem] leading-5 font-semibold text-ink tabular-nums">
-                    {value === null ? (
-                      <>
-                        <span aria-hidden className="text-ink-muted">
-                          {'–'}
-                        </span>
-                        <span className="sr-only">none</span>
-                      </>
-                    ) : (
-                      signed(value)
-                    )}
-                  </dd>
-                </div>
-              )
-            })}
-          </dl>
-        )}
+/** A penalty is a warning, so it takes the blood colour; the minus sign says it too. */
+const figureVariants = cva('stat-figure', {
+  variants: { negative: { true: 'text-blood', false: '' } },
+})
 
-        {(g.bonus.length > 0 || resist.length > 0) && (
-          <Facts
-            rows={[
-              ...(g.bonus.length > 0
-                ? [['Bonus', g.bonus.join(' · ')] as [string, ReactNode]]
-                : []),
-              ...resist,
-            ]}
-          />
-        )}
-      </div>
-    </Section>
+function Figure({ value }: { value: number | null }) {
+  if (value !== null)
+    return <span className={figureVariants({ negative: value < 0 })}>{figure(value)}</span>
+  return (
+    <>
+      {/* A space holds the figure's baseline; the line is drawn across its middle. */}
+      <span
+        aria-hidden
+        className="stat-figure relative inline-block w-8 before:absolute before:inset-x-0 before:top-[45%] before:h-px before:bg-ink/60"
+      >
+        {'\u00a0'}
+      </span>
+      <span className="sr-only">none</span>
+    </>
   )
 }
 
 /**
- * Something the equipment data names: a link to its drawer where it drops in the tables, plain
- * text where it doesn't, and plain for the item already open.
+ * Bonuses or resistances as the game shows them: its icon, the name, the number. Two columns,
+ * like the numbers above, once a phone is 360px wide; "Lightning 25" needs that much.
+ */
+function IconLedger({ groups }: { groups: GearPair[][] }) {
+  return (
+    <div className="space-y-2">
+      {groups.map((pairs) => (
+        <dl key={pairs[0][0]} className="grid gap-x-3 min-[22.5rem]:grid-cols-2 sm:gap-x-10">
+          {pairs.map(([label, value]) => (
+            <div key={label} className="flex h-7 items-center gap-1 sm:gap-1.5">
+              <GearIcon name={label} />
+              <dt className="stat-label">{label}</dt>
+              <dd className="ml-auto pl-1 sm:pl-1.5">
+                <Figure value={typeof value === 'number' ? value : null} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ))}
+    </div>
+  )
+}
+
+/** One of the game's icons, from the strip the drawer carries. Decorative: the name says it. */
+function GearIcon({ name }: { name: string }) {
+  const i = GEAR_ICONS.indexOf(name)
+  if (i < 0) return <span aria-hidden className="size-[22px] shrink-0" />
+  return (
+    <span
+      aria-hidden
+      className="size-[22px] shrink-0 bg-(image:--gear-icons) bg-[length:440px_22px] [image-rendering:pixelated]"
+      style={{ backgroundPosition: `${-i * ICON}px 0` }}
+    />
+  )
+}
+
+/**
+ * A set piece: a link to its drawer where it drops in the tables, plain text where it doesn't,
+ * and plain for the item already open.
  */
 function Ref({ gearRef: r, current, href }: { gearRef: GearRef; current: string; href: ItemHref }) {
-  const qty = r.qty && <span className="text-ink-muted"> ×{r.qty}</span>
-  if (!r.id || r.id === current)
-    return (
-      <>
-        {r.name}
-        {qty}
-      </>
-    )
+  if (!r.id || r.id === current) return r.name
   return (
-    <>
-      <a href={href(r.id)} data-item={r.id} className={`relative ${itemLinkClass}`}>
-        {r.name}
-      </a>
-      {qty}
-    </>
+    <a href={href(r.id)} data-item={r.id} className={itemLinkClass}>
+      {r.name}
+    </a>
   )
 }
