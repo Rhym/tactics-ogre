@@ -138,7 +138,7 @@ function BattlePills({ battle, coda }: { battle: LootBattle; coda: boolean }) {
 function DropTable({ what, children }: { what: string; children: ReactNode }) {
   return (
     <div className="stone-card overflow-clip [contain-intrinsic-size:auto_1500px] [content-visibility:auto]">
-      <table className="w-full table-fixed text-[0.8125rem] leading-6 sm:text-sm">
+      <table className="w-full table-fixed text-[0.8125rem] leading-5 sm:text-sm sm:leading-6">
         <colgroup>
           <col />
           {/* With room to spare, the enemy keeps to a fixed width so its tile stays beside it. */}
@@ -147,7 +147,7 @@ function DropTable({ what, children }: { what: string; children: ReactNode }) {
           <col className="w-[3.125rem] sm:w-20" />
         </colgroup>
         <thead>
-          <tr className="text-left text-xs leading-6 text-ink-muted *:font-semibold">
+          <tr className="text-left text-xs leading-5 text-ink-muted sm:leading-6 *:font-semibold">
             <th scope="col" className="pr-1 pl-2 sm:pl-4">
               {what}
             </th>
