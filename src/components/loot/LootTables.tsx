@@ -138,7 +138,7 @@ function BattlePills({ battle, coda }: { battle: LootBattle; coda: boolean }) {
 function DropTable({ what, children }: { what: string; children: ReactNode }) {
   return (
     <div className="stone-card overflow-clip [contain-intrinsic-size:auto_1500px] [content-visibility:auto]">
-      <table className="w-full table-fixed text-sm leading-6">
+      <table className="w-full table-fixed text-[0.8125rem] leading-6 sm:text-sm">
         <colgroup>
           <col />
           {/* With room to spare, the enemy keeps to a fixed width so its tile stays beside it. */}
@@ -148,7 +148,7 @@ function DropTable({ what, children }: { what: string; children: ReactNode }) {
         </colgroup>
         <thead>
           <tr className="text-left text-xs leading-6 text-ink-muted *:font-semibold">
-            <th scope="col" className="pr-1 pl-2.5 sm:pl-4">
+            <th scope="col" className="pr-1 pl-2 sm:pl-4">
               {what}
             </th>
             <th scope="col" className={`px-1.5 ${dividerClass}`}>
@@ -157,7 +157,7 @@ function DropTable({ what, children }: { what: string; children: ReactNode }) {
             <th scope="col" className={`px-1.5 text-right ${dividerClass}`}>
               Tile
             </th>
-            <th scope="col" className={`pr-2.5 pl-1 text-right sm:pr-4 ${dividerClass}`}>
+            <th scope="col" className={`pr-2 pl-1 text-right sm:pr-4 ${dividerClass}`}>
               Rate
             </th>
           </tr>
@@ -192,7 +192,7 @@ function DropRows({
           <th
             rowSpan={line.rows.length}
             scope="row"
-            className={`pr-1 pl-2.5 text-left align-top font-normal wrap-break-word text-ink sm:pl-4 ${tintVariants({ category: tint?.(line) })}`}
+            className={`pr-1 pl-2 text-left align-top font-normal wrap-break-word text-ink sm:pl-4 ${tintVariants({ category: tint?.(line) })}`}
           >
             {lead(line)}
           </th>
@@ -206,7 +206,7 @@ function DropRows({
         {j === 0 && (
           <td
             rowSpan={line.rows.length}
-            className={`pr-2.5 pl-1 text-right align-top font-semibold text-ink tabular-nums sm:pr-4 ${dividerClass}`}
+            className={`pr-2 pl-1 text-right align-top font-semibold text-ink tabular-nums sm:pr-4 ${dividerClass}`}
           >
             {line.rate === 0 && <span className="sr-only">Not known</span>}
             <span aria-hidden={line.rate === 0}>{rateText(line.rate)}</span>
@@ -234,7 +234,7 @@ function Battle({
     <tbody>
       <tr>
         <th colSpan={4} scope="rowgroup" className={bandVariants({ tone: 'stone' })}>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-y border-stone-line px-2.5 py-0.5 sm:px-4">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-y border-stone-line px-2 py-0.5 sm:px-4">
             <Heading className="font-bold text-ink">{battle.label}</Heading>
             <BattlePills battle={battle} coda={coda} />
           </div>
@@ -244,7 +244,7 @@ function Battle({
         <tr>
           <td
             colSpan={4}
-            className="border-b border-stone-line/60 px-2.5 py-1 leading-snug text-pretty text-ink-muted sm:px-4"
+            className="border-b border-stone-line/60 px-2 py-1 leading-snug text-pretty text-ink-muted sm:px-4"
           >
             {battle.note}
           </td>
@@ -348,7 +348,7 @@ export function ItemView({
           <tbody key={item.id}>
             <tr>
               <th colSpan={4} scope="rowgroup" className={bandVariants({ tone: category })}>
-                <div className="flex items-baseline justify-between gap-x-3 border-y border-stone-line px-2.5 py-0.5 sm:px-4">
+                <div className="flex items-baseline justify-between gap-x-3 border-y border-stone-line px-2 py-0.5 sm:px-4">
                   <h3 className="font-semibold text-ink">
                     <Marked text={item.name} mark={mark} />
                   </h3>
